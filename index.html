@@ -305,6 +305,9 @@ let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
 let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
 let examTimerInterval = null;
 let currentExamQuestions = [];
+let studentName = '';    // <-- добавить
+let studentStatic = '';  // <-- добавить
+
 
 // --- ЛОГИКА ТЕМ ---
 function toggleTheme() {
@@ -461,6 +464,9 @@ function requestAccess() {
     const stat = document.getElementById('exam-static').value;
     
     if (!name || !stat) return alert('Заполните ФИО и Статик!');
+
+    studentName = name;    // <-- добавить
+    studentStatic = stat;  // <-- добавить
     
     // Проверяем, нет ли уже активной заявки
     const existing = requests.find(r => r.static === stat && r.status === 'pending');
