@@ -301,7 +301,7 @@ if (!localStorage.getItem('okUsers')) {
 
 // Хранилище заявок и текущей сессии
 let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
-let examHistory = JSON.parse(LocalStorage.getItem('okHistory')) || [];
+let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
 let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
 let examTimerInterval = null;
 let currentExamQuestions = [];
