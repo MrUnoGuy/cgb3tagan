@@ -301,6 +301,7 @@ if (!localStorage.getItem('okUsers')) {
 
 // Хранилище заявок и текущей сессии
 let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
+let examHistory = JSON.parse(LocalStorage.getItem('okHistory')) || [];
 let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
 let examTimerInterval = null;
 let currentExamQuestions = [];
@@ -348,10 +349,42 @@ function logout() {
 function loadAdminPanel() {
     document.getElementById('admin-role-name').innerText = currentUser.login + (currentUser.role === 'root' ? ' (Начальство)' : ' (Сотрудник)');
     
-    // Показываем блок создания аккаунтов только для Начальства
-    document.getElementById('admin-root-block').style.display = currentUser.role === 'root' ? 'block' : 'none';
+    // Показываем блок управления аккаунтами и кнопку очистки истории только для ROOT
+    const isRoot = currentUser.role === 'root';
+    document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
+    document.getElementById('clear-history-btn').style.display = isRoot ? 'inline-block' : 'none';
     
     renderRequests();
+    if (isRoot) renderAccounts();
+    renderHistory();
+}
+function renderAccounts() {
+    const tbody = document.getElementById('accounts-table');
+    tbody.innerHTML = '';
+    const users = JSON.parse(localStorage.getItem('okUsers'));
+
+    users.forEach((u, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${u.login}</td>
+            <td>${u.role === 'root' ? 'Начальство' : 'Сотрудник'}</td>
+            <td>
+                ${u.login !== 'admin' ? `<button onclick="deleteAccount('${u.login}')" style="background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Удалить</button>` : '—'}
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function deleteAccount(loginToDelete) {
+    if (currentUser.role !== 'root') return;
+    if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
+
+    let users = JSON.parse(localStorage.getItem('okUsers'));
+    users = users.filter(u => u.login !== loginToDelete);
+    localStorage.setItem('okUsers', JSON.stringify(users));
+    
+    renderAccounts(); // Перерисовываем таблицу
 }
 
 function renderRequests() {
@@ -390,7 +423,37 @@ function createStaffAccount() {
     alert('Аккаунт создан!');
     document.getElementById('new-user').value = '';
     document.getElementById('new-pass').value = '';
+    renderAccounts();
 }
+
+function renderHistory() {
+    const tbody = document.getElementById('history-table');
+    tbody.innerHTML = '';
+    
+    // Показываем последние 20 записей (чтобы не было слишком длинно)
+    const recentHistory = [...examHistory].reverse().slice(0, 20);
+
+    recentHistory.forEach(record => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${record.name}</td>
+            <td>${record.static}</td>
+            <td><b>${record.score}%</b></td>
+            <td style="color: ${record.passed ? '#16a34a' : '#dc2626'}">${record.passed ? 'СДАНО' : 'НЕ СДАНО'}</td>
+            <td>${record.date}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+function clearHistory() {
+    if (currentUser.role !== 'root') return;
+    if (confirm('Вы уверены, что хотите полностью очистить историю сдачи экзаменов?')) {
+        examHistory = [];
+        localStorage.setItem('okHistory', JSON.stringify(examHistory));
+        renderHistory();
+    }
+}
+
 
 // --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
 function requestAccess() {
@@ -498,6 +561,16 @@ function submitExam() {
 
     const total = currentExamQuestions.length;
     const score = Math.round((correct / total) * 100);
+    const passed = score >= 90;
+
+    examHistory.push({
+        name: studentName,
+        static: studentStatic,
+        score: score,
+        passed: passed,
+        date: new Date().toLocaleString('ru-RU')
+    });
+    localStorage.setItem('okHistory', JSON.stringify(examHistory));
     
     document.getElementById('result-score').innerText = score + '%';
     document.getElementById('result-score').style.color = score >= 90 ? '#16a34a' : '#dc2626';
