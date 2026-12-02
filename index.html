@@ -247,15 +247,42 @@
             </table>
         </div>
 
-        <!-- Блок только для Начальства -->
-        <div class="admin-panel" id="admin-root-block" style="display: none;">
-            <h3>Создать аккаунт сотрудника ОК</h3>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <input type="text" id="new-user" placeholder="Логин" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
-                <input type="password" id="new-pass" placeholder="Пароль" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
-                <button class="btn btn-blue" style="width: auto; margin: 0; padding: 10px 20px;" onclick="createStaffAccount()">Создать</button>
-            </div>
+        <!-- Блок только для Начальства (Создание и Удаление аккаунтов) -->
+    <div class="admin-panel" id="admin-root-block" style="display: none;">
+        <h3>Управление аккаунтами ОК</h3>
+    
+    <!-- Форма создания -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+            <input type="text" id="new-user" placeholder="Логин" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+            <input type="password" id="new-pass" placeholder="Пароль" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+            <button class="btn btn-blue" style="width: auto; margin: 0; padding: 10px 20px;" onclick="createStaffAccount()">Создать</button>
         </div>
+
+    <!-- Таблица существующих аккаунтов -->
+        <table>
+            <thead>
+                <tr><th>Логин</th><th>Роль</th><th>Действие</th></tr>
+            </thead>
+            <tbody id="accounts-table">
+            <!-- Сюда скрипт добавит аккаунты -->
+            </tbody>
+        </table>
+    </div>
+
+<!-- Блок истории результатов -->
+    <div class="admin-panel">
+        <h3>История сдачи экзаменов</h3>
+        <table>
+            <thead>
+                <tr><th>Имя</th><th>Статик</th><th>Результат</th><th>Вердикт</th><th>Дата</th></tr>
+            </thead>
+            <tbody id="history-table">
+            <!-- Сюда скрипт добавит историю -->
+            </tbody>
+        </table>
+    <!-- Кнопка очистки истории (только для ROOT) -->
+        <button id="clear-history-btn" class="btn btn-yellow" style="width: auto; padding: 10px 20px; margin-top: 15px; display: none;" onclick="clearHistory()">Очистить историю</button>
+    </div>
 
         <button class="btn btn-yellow" style="margin-top: 40px;" onclick="showScreen('screen-home')">← На главную</button>
     </div>
