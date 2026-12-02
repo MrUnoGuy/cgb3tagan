@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦГБ №3 — Система знаний</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        /* --- ПЕРЕМЕННЫЕ ТЕМ --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --card-bg: #1a1a1a;
+            --accent-blue: #00bfff;
+            --accent-yellow: #ffd700;
+            --border-color: #333;
+        }
+
+        .light-theme {
+            --bg-color: #f4f6f8;
+            --text-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --accent-blue: #0056b3;
+            --accent-yellow: #b8860b;
+            --border-color: #ddd;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, color 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- КНОПКИ --- */
+        .btn {
+            background: transparent;
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            margin: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        .btn-blue { border: 3px solid var(--accent-blue); box-shadow: 0 0 15px rgba(0, 191, 255, 0.3); }
+        .btn-blue:hover { background: rgba(0, 191, 255, 0.2); box-shadow: 0 0 30px rgba(0, 191, 255, 0.8); transform: scale(1.02); }
+        
+        .btn-yellow { border: 3px solid var(--accent-yellow); color: var(--accent-yellow); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+        .btn-yellow:hover { background: rgba(255, 215, 0, 0.2); box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); transform: scale(1.02); }
+
+        /* --- ЭКРАНЫ --- */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 { text-align: center; color: var(--text-color); }
+        h1 { font-size: 3rem; margin-bottom: 5px; }
+        h2 { font-size: 2rem; margin-bottom: 30px; color: var(--accent-blue); }
+
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
+        .main-header { text-align: center; margin-bottom: 50px; }
+        .main-header p { font-size: 1.2rem; color: #888; }
+
+        /* --- КАРТОЧКИ --- */
+        .card-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--accent-blue); margin-top: 0; }
+
+        /* --- ФОРМЫ И ТАБЛИЦЫ --- */
+        .input-group { display: flex; flex-direction: column; margin-bottom: 15px; width: 100%; max-width: 400px; }
+        .input-group label { font-weight: bold; margin-bottom: 5px; }
+        .input-group input, .input-group select {
+            padding: 12px; border-radius: 8px; border: 2px solid var(--border-color);
+            background: var(--bg-color); color: var(--text-color); font-size: 1rem; font-family: inherit;
+        }
+
+        /* --- ПАНЕЛЬ УПРАВЛЕНИЯ --- */
+        .admin-panel { background: var(--card-bg); padding: 20px; border-radius: 16px; width: 100%; margin-top: 20px; border: 1px solid var(--border-color); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border-bottom: 1px solid var(--border-color); text-align: left; }
+        th { color: var(--accent-blue); }
+        
+        /* Переключатель темы */
+        .theme-toggle { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 1.5rem; background: none; border: none; color: var(--text-color); }
+    </style>
+</head>
+<body>
+
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕМ -->
+    <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+
+    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+    <div id="screen-home" class="screen active">
+        <div class="main-header">
+            <h1>ЦГБ №3</h1>
+            <p>Система знаний и аттестации сотрудников</p>
+        </div>
+        <div class="card-container">
+            <div class="card" onclick="showScreen('screen-lecture')">
+                <h3>📖 Лекция</h3>
+                <p>Вступительный материал</p>
+            </div>
+            <div class="card" onclick="showScreen('screen-memo')">
+                <h3>📋 Памятка</h3>
+                <p>Устав, ЦП и инструкции</p>
+            </div>
+            <div class="card" onclick="showScreen('screen-exam-start')">
+                <h3>📝 Экзамен</h3>
+                <p>25 вопросов (Порог 90%)</p>
+            </div>
+            <div class="card" onclick="showScreen('screen-login')">
+                <h3>🔐 Панель ОК</h3>
+                <p>Для сотрудников отдела кадров</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: ЛЕКЦИЯ -->
+    <div id="screen-lecture" class="screen">
+        <h2>Вступительная лекция</h2>
+        <div style="max-width: 800px; text-align: left; font-size: 1.2rem; line-height: 1.6;">
+            <p>Добро пожаловать в Центральную городскую больницу №3. Здесь вы найдете базовые правила поведения, медицинские протоколы и информацию о поставках.</p>
+            <p>Помните: личная безопасность приоритетнее оказания ПМП в зоне активного огня. Соблюдайте Устав!</p>
+        </div>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На главную</button>
+    </div>
+
+    <!-- ЭКРАН 3: ПАМЯТКА -->
+    <div id="screen-memo" class="screen">
+        <h2>Общая памятка</h2>
+        <div style="max-width: 800px; text-align: left; font-size: 1.1rem;">
+            <h3 style="color: var(--accent-blue);">Что такое ЦП?</h3>
+            <p>ЦП — это ценная помощь...</p>
+            <h3 style="color: var(--accent-blue);">Как выдавать таблетки?</h3>
+            <p>Спрашиваем противопоказания, если нет — даем.</p>
+        </div>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На главную</button>
+    </div>
+
+    <!-- ЭКРАН 4: ЭКЗАМЕН (ЗАПРОС ДОСТУПА) -->
+    <div id="screen-exam-start" class="screen">
+        <h2>Запрос доступа к экзамену</h2>
+        <div class="input-group">
+            <label>Ваше Имя и Фамилия</label>
+            <input type="text" id="exam-name" placeholder="Иван Иванов">
+        </div>
+        <div class="input-group">
+            <label>Статик (IC)</label>
+            <input type="text" id="exam-static" placeholder="123-456">
+        </div>
+        <button class="btn btn-blue" onclick="requestAccess()">Запросить доступ</button>
+        <p id="access-status" style="margin-top: 15px; font-weight: bold; color: var(--accent-yellow);"></p>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
+    </div>
+
+    <!-- ЭКРАН 5: САМ ЭКЗАМЕН (СЮДА ПОПАДАЕШЬ ПОСЛЕ ОДОБРЕНИЯ) -->
+    <div id="screen-exam-questions" class="screen">
+        <h2>Экзамен (Порог 90%)</h2>
+        <div id="timer" style="font-size: 1.5rem; color: red; margin-bottom: 20px; font-weight: bold;">Осталось: 20:00</div>
+        <form id="exam-form" style="width: 100%; max-width: 800px;"></form>
+        <button class="btn btn-blue" onclick="submitExam()">Завершить</button>
+    </div>
+
+    <!-- ЭКРАН 6: РЕЗУЛЬТАТ -->
+    <div id="screen-result" class="screen">
+        <h2>Результат</h2>
+        <div id="result-score" style="font-size: 4rem; font-weight: bold; margin: 20px 0;">0%</div>
+        <h3 id="result-verdict">НЕ СДАНО</h3>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На главную</button>
+    </div>
+
+    <!-- ЭКРАН 7: АВТОРИЗАЦИЯ В ПАНЕЛЬ -->
+    <div id="screen-login" class="screen">
+        <h2>Вход в панель ОК</h2>
+        <div class="input-group">
+            <label>Логин</label>
+            <input type="text" id="login-user" placeholder="admin">
+        </div>
+        <div class="input-group">
+            <label>Пароль</label>
+            <input type="password" id="login-pass" placeholder="123">
+        </div>
+        <button class="btn btn-blue" onclick="login()">Войти</button>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
+    </div>
+
+    <!-- ЭКРАН 8: ПАНЕЛЬ УПРАВЛЕНИЯ -->
+    <div id="screen-admin" class="screen" style="align-items: flex-start;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+            <h2>Панель управления ОК</h2>
+            <button class="btn btn-yellow" style="width: auto; padding: 10px 20px; font-size: 1rem;" onclick="logout()">Выйти</button>
+        </div>
+        
+        <p>Вы вошли как: <b id="admin-role-name">...</b></p>
+
+        <div class="admin-panel">
+            <h3>Заявки на доступ к экзамену</h3>
+            <table>
+                <thead>
+                    <tr><th>Имя</th><th>Статик</th><th>Статус</th><th>Действие</th></tr>
+                </thead>
+                <tbody id="requests-table">
+                    <!-- Сюда скрипт добавляет заявки -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Блок только для Начальства -->
+        <div class="admin-panel" id="admin-root-block" style="display: none;">
+            <h3>Создать аккаунт сотрудника ОК</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="new-user" placeholder="Логин" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                <input type="password" id="new-pass" placeholder="Пароль" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                <button class="btn btn-blue" style="width: auto; margin: 0; padding: 10px 20px;" onclick="createStaffAccount()">Создать</button>
+            </div>
+        </div>
+
+        <button class="btn btn-yellow" style="margin-top: 40px;" onclick="showScreen('screen-home')">← На главную</button>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ ЛОГИКИ -->
+    <script>
+      // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
+// При первом запуске создаем аккаунт Начальства
+if (!localStorage.getItem('okUsers')) {
+    const defaultUsers = [
+        { login: 'admin', pass: 'admin123', role: 'root' }, // Начальство
+        { login: 'staff', pass: 'staff123', role: 'staff' }  // Сотрудник
+    ];
+    localStorage.setItem('okUsers', JSON.stringify(defaultUsers));
+}
+
+// Хранилище заявок и текущей сессии
+let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
+let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
+let examTimerInterval = null;
+let currentExamQuestions = [];
+
+// --- ЛОГИКА ТЕМ ---
+function toggleTheme() {
+    document.body.classList.toggle('light-theme');
+}
+
+// --- ЛОГИКА НАВИГАЦИИ ---
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    
+    // Если уходим с экзамена — очищаем таймер
+    if (screenId !== 'screen-exam-questions' && examTimerInterval) {
+        clearInterval(examTimerInterval);
+    }
+}
+
+// --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
+function login() {
+    const u = document.getElementById('login-user').value;
+    const p = document.getElementById('login-pass').value;
+    
+    const users = JSON.parse(localStorage.getItem('okUsers'));
+    const found = users.find(user => user.login === u && user.pass === p);
+
+    if (found) {
+        currentUser = found;
+        localStorage.setItem('currentSession', JSON.stringify(currentUser));
+        loadAdminPanel();
+        showScreen('screen-admin');
+    } else {
+        alert('Неверный логин или пароль!');
+    }
+}
+
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentSession');
+    showScreen('screen-home');
+}
+
+function loadAdminPanel() {
+    document.getElementById('admin-role-name').innerText = currentUser.login + (currentUser.role === 'root' ? ' (Начальство)' : ' (Сотрудник)');
+    
+    // Показываем блок создания аккаунтов только для Начальства
+    document.getElementById('admin-root-block').style.display = currentUser.role === 'root' ? 'block' : 'none';
+    
+    renderRequests();
+}
+
+function renderRequests() {
+    const tbody = document.getElementById('requests-table');
+    tbody.innerHTML = '';
+    
+    requests.forEach((req, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${req.name}</td>
+            <td>${req.static}</td>
+            <td style="color: ${req.status === 'approved' ? '#16a34a' : req.status === 'pending' ? '#ffd700' : '#dc2626'}">${req.status}</td>
+            <td>
+                ${req.status === 'pending' ? `<button onclick="approveRequest(${index})" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// --- ЛОГИКА СОЗДАНИЯ АККАУНТОВ ---
+function createStaffAccount() {
+    if (currentUser.role !== 'root') return;
+    
+    const login = document.getElementById('new-user').value;
+    const pass = document.getElementById('new-pass').value;
+    
+    if (!login || !pass) return alert('Заполните все поля!');
+    
+    const users = JSON.parse(localStorage.getItem('okUsers'));
+    if (users.find(u => u.login === login)) return alert('Такой логин уже есть!');
+    
+    users.push({ login, pass, role: 'staff' });
+    localStorage.setItem('okUsers', JSON.stringify(users));
+    
+    alert('Аккаунт создан!');
+    document.getElementById('new-user').value = '';
+    document.getElementById('new-pass').value = '';
+}
+
+// --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
+function requestAccess() {
+    const name = document.getElementById('exam-name').value;
+    const stat = document.getElementById('exam-static').value;
+    
+    if (!name || !stat) return alert('Заполните ФИО и Статик!');
+    
+    // Проверяем, нет ли уже активной заявки
+    const existing = requests.find(r => r.static === stat && r.status === 'pending');
+    if (existing) {
+        document.getElementById('access-status').innerText = 'Заявка уже отправлена, ждите одобрения...';
+        return;
+    }
+
+    requests.push({ name, static: stat, status: 'pending' });
+    localStorage.setItem('okRequests', JSON.stringify(requests));
+    
+    document.getElementById('access-status').innerText = 'Заявка отправлена! Ожидайте одобрения сотрудника ОК.';
+    
+    // Имитация: проверяем каждые 2 секунды, одобрили ли нас (в реальности тут был бы WebSocket)
+    const checkInterval = setInterval(() => {
+        const updatedReqs = JSON.parse(localStorage.getItem('okRequests'));
+        const myReq = updatedReqs.find(r => r.static === stat);
+        if (myReq && myReq.status === 'approved') {
+            clearInterval(checkInterval);
+            startExam();
+        }
+    }, 2000);
+}
+
+// --- ОДОБРЕНИЕ ЗАЯВКИ (Вызывается в панели ОК) ---
+function approveRequest(index) {
+    if (currentUser.role !== 'staff' && currentUser.role !== 'root') return;
+    
+    requests[index].status = 'approved';
+    localStorage.setItem('okRequests', JSON.stringify(requests));
+    renderRequests();
+    
+    // В реальном приложении здесь был бы запрос к серверу.
+    // Примечание: из-за ограничений localStorage, если вы откроете сайт в одной вкладке, 
+    // а панель в другой, авто-переход не сработает. 
+    // Для теста лучше открывать "Экзамен" и "Панель" по очереди в одной вкладке.
+}
+
+// --- ЛОГИКА ЭКЗАМЕНА ---
+const questionsDB = [
+    { q: "Чем оказывается ПМП?", o: ["Дефибриллятором", "Перекисью", "Обезболом"], c: 0 },
+    { q: "Кому приоритетнее оказывать ПМП?", o: ["Силовые структуры", "Граждане", "Криминал"], c: 0 },
+    // ... Добавь остальные 23 вопроса сюда ...
+    // Для примера я добавил только 2, ты просто копируешь структуру и меняешь текст
+];
+
+function startExam() {
+    document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
+    showScreen('screen-exam-questions');
+    
+    // Генерируем 25 вопросов (или сколько есть в базе, если меньше)
+    currentExamQuestions = [...questionsDB].sort(() => Math.random() - 0.5);
+    // Если в базе меньше 25, просто дублируем для теста (в реальности нужно 25 уникальных)
+    
+    const form = document.getElementById('exam-form');
+    form.innerHTML = '';
+    
+    currentExamQuestions.forEach((q, i) => {
+        let html = `<div style="margin-bottom: 20px; background: var(--card-bg); padding: 20px; border-radius: 12px;">
+            <p style="font-size: 1.2rem; font-weight: bold;">${i + 1}. ${q.q}</p>`;
+        q.o.forEach((opt, optIndex) => {
+            html += `<label style="display: block; margin: 10px 0; font-size: 1.1rem; cursor: pointer;">
+                <input type="radio" name="q${i}" value="${optIndex}" style="transform: scale(1.5); margin-right: 10px;"> ${opt}
+            </label>`;
+        });
+        html += `</div>`;
+        form.innerHTML += html;
+    });
+
+    // Таймер на 20 минут (1200 секунд)
+    let timeLeft = 1200;
+    const timerElement = document.getElementById('timer');
+    
+    examTimerInterval = setInterval(() => {
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60);
+        const s = timeLeft % 60;
+        timerElement.innerText = `Осталось: ${m}:${s < 10 ? '0' : ''}${s}`;
+        
+        if (timeLeft <= 0) {
+            clearInterval(examTimerInterval);
+            alert('Время вышло! Экзамен сдан автоматически.');
+            submitExam();
+        }
+    }, 1000);
+}
+
+function submitExam() {
+    clearInterval(examTimerInterval);
+    let correct = 0;
+    
+    currentExamQuestions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && parseInt(selected.value) === q.c) {
+            correct++;
+        }
+    });
+
+    const total = currentExamQuestions.length;
+    const score = Math.round((correct / total) * 100);
+    
+    document.getElementById('result-score').innerText = score + '%';
+    document.getElementById('result-score').style.color = score >= 90 ? '#16a34a' : '#dc2626';
+    document.getElementById('result-verdict').innerText = score >= 90 ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
+    document.getElementById('result-verdict').style.color = score >= 90 ? '#16a34a' : '#dc2626';
+    
+    // Очищаем заявку
+    requests = requests.filter(r => r.static !== document.getElementById('exam-static').value);
+    localStorage.setItem('okRequests', JSON.stringify(requests));
+    
+    showScreen('screen-result');
+}
+
+// Восстановление сессии при загрузке
+if (currentUser) {
+    loadAdminPanel();
+    showScreen('screen-admin');
+}
+    </script> 
+</body>
+</html>
