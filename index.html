@@ -537,7 +537,7 @@ function renderRequestsFromServer() {
                 <td>${req.static}</td>
                 <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
                 <td>
-                    ${req.status === 'PENDING' ? <button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button> : '-'}
+                    ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
                 </td>
             `;
             tbody.appendChild(tr);
