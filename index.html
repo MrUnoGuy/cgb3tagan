@@ -526,7 +526,7 @@ function renderRequestsFromServer() {
     const tbody = document.getElementById('requests-table');
     tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
 
-    fetch($`{GOOGLE_SCRIPT_URL}?action=getRequests`)
+    fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
     .then(res => res.json())
     .then(requests => {
         tbody.innerHTML = '';
