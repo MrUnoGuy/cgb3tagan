@@ -448,6 +448,7 @@
     <script>
       // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
 // При первом запуске создаем аккаунт Начальства
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9c-7SnQoSno110eRV1P5i7cg7tXksBC3hQsC7yNdvkJKMkYfqs2WoScpyQ_Sme8_Mfw/exec"
 if (!localStorage.getItem('okUsers')) {
     const defaultUsers = [
         { login: 'admin', pass: 'admin1323', role: 'root' }, // Начальство
@@ -517,7 +518,46 @@ function loadAdminPanel() {
     renderRequests();
     if (isRoot) renderAccounts();
     renderHistory();
+    renderRequestsFromServer();
+    renderHistoryFromServer();
 }
+
+function renderRequestsFromServer() {
+    const tbody = document.getElementById('requests-table');
+    tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
+
+    fetch($`{GOOGLE_SCRIPT_URL}?action=getRequests`)
+    .then(res => res.json())
+    .then(requests => {
+        tbody.innerHTML = '';
+        requests.forEach(req => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${req.name}</td>
+                <td>${req.static}</td>
+                <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
+                <td>
+                    ${req.status === 'PENDING' ? <button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button> : '-'}
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+}
+
+function approveRequest(id) {
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            action: 'approve',
+            id: id
+        })
+    }).then(() => {
+        renderRequestsFromServer(); // Обновляем таблицу
+    });
+}
+
 function renderAccounts() {
     const tbody = document.getElementById('accounts-table');
     tbody.innerHTML = '';
@@ -616,38 +656,54 @@ function clearHistory() {
 
 
 // --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
+let currentRequestId = null; // Глобальная переменная для ID заявки
+
 function requestAccess() {
     const name = document.getElementById('exam-name').value;
     const stat = document.getElementById('exam-static').value;
     
     if (!name || !stat) return alert('Заполните ФИО и Статик!');
+    
+    document.getElementById('access-status').innerText = 'Отправка заявки...';
 
-    studentName = name;    // <-- добавить
-    studentStatic = stat;  // <-- добавить
-    
-    // Проверяем, нет ли уже активной заявки
-    const existing = requests.find(r => r.static === stat && r.status === 'pending');
-    if (existing) {
-        document.getElementById('access-status').innerText = 'Заявка уже отправлена, ждите одобрения...';
-        return;
-    }
-
-    requests.push({ name, static: stat, status: 'pending' });
-    localStorage.setItem('okRequests', JSON.stringify(requests));
-    
-    document.getElementById('access-status').innerText = 'Заявка отправлена! Ожидайте одобрения сотрудника ОК.';
-    
-    // Имитация: проверяем каждые 2 секунды, одобрили ли нас (в реальности тут был бы WebSocket)
-    const checkInterval = setInterval(() => {
-        const updatedReqs = JSON.parse(localStorage.getItem('okRequests'));
-        const myReq = updatedReqs.find(r => r.static === stat);
-        if (myReq && myReq.status === 'approved') {
-            clearInterval(checkInterval);
-            startExam();
+    // Отправляем POST запрос
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            action: 'sendRequest',
+            name: name,
+            static: stat
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            currentRequestId = data.id;
+            document.getElementById('access-status').innerText = 'Заявка отправлена! Ожидайте одобрения сотрудника ОК...';
+            
+            // Начинаем проверять статус каждые 3 секунды
+            const checkInterval = setInterval(() => checkAccess(currentRequestId, checkInterval), 3000);
         }
-    }, 2000);
+    })
+    .catch(err => {
+        console.error(err);
+        document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
+    });
 }
 
+function checkAccess(id, interval) {
+    fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`) // GET запрос
+    .then(res => res.json())
+    .then(requests => {
+        const myReq = requests.find(r => r.id == id);
+        if (myReq && myReq.status === 'APPROVED') {
+            clearInterval(interval);
+            document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
+            startExam();
+        }
+    });
+}
 // --- ОДОБРЕНИЕ ЗАЯВКИ (Вызывается в панели ОК) ---
 function approveRequest(index) {
     if (currentUser.role !== 'staff' && currentUser.role !== 'root') return;
@@ -749,23 +805,24 @@ function submitExam() {
     const score = Math.round((correct / total) * 100);
     const passed = score >= 90;
 
-    examHistory.push({
-        name: studentName,
-        static: studentStatic,
-        score: score,
-        passed: passed,
-        date: new Date().toLocaleString('ru-RU')
-    });
-    localStorage.setItem('okHistory', JSON.stringify(examHistory));
-    
+    // Отправляем результат в таблицу
+    if (currentRequestId) {
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                action: 'submitResult',
+                id: currentRequestId,
+                result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
+            })
+        });
+    }
+
+    // Вывод на экран
     document.getElementById('result-score').innerText = score + '%';
-    document.getElementById('result-score').style.color = score >= 90 ? '#16a34a' : '#dc2626';
-    document.getElementById('result-verdict').innerText = score >= 90 ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
-    document.getElementById('result-verdict').style.color = score >= 90 ? '#16a34a' : '#dc2626';
-    
-    // Очищаем заявку
-    requests = requests.filter(r => r.static !== document.getElementById('exam-static').value);
-    localStorage.setItem('okRequests', JSON.stringify(requests));
+    document.getElementById('result-score').style.color = passed ? '#16a34a' : '#dc2626';
+    document.getElementById('result-verdict').innerText = passed ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
+    document.getElementById('result-verdict').style.color = passed ? '#16a34a' : '#dc2626';
     
     showScreen('screen-result');
 }
