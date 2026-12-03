@@ -708,7 +708,7 @@ function checkAccess(id, interval) {
 function approveRequest(index) {
     if (currentUser.role !== 'staff' && currentUser.role !== 'root') return;
     
-    requests[index].status = 'approved';
+    requests[index].status = 'APPROVED';
     localStorage.setItem('okRequests', JSON.stringify(requests));
     renderRequests();
     
