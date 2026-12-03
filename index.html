@@ -351,6 +351,16 @@
         <p id="access-status" style="margin-top: 15px; font-weight: bold; color: var(--accent-yellow);"></p>
         <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
     </div>
+        <!-- ЭКРАН 4.5: ОЖИДАНИЕ ОДОБРЕНИЯ -->
+    <div id="screen-waiting" class="screen">
+        <h2>Заявка отправлена</h2>
+        <p style="font-size: 1.2rem; color: #888;">Ожидайте одобрения сотрудником ОК...</p>
+        <div id="waiting-status" style="font-size: 1.5rem; font-weight: bold; color: var(--accent-yellow); margin: 20px 0;">
+            ⏳ Проверяем статус каждые 3 секунды
+        </div>
+        <p id="waiting-info" style="color: #888;">Не закрывайте страницу — как только ОК одобрит заявку, экзамен запустится автоматически.</p>
+        <button class="btn btn-yellow" onclick="cancelWaiting()">Отменить</button>
+    </div>
 
     <!-- ЭКРАН 5: САМ ЭКЗАМЕН (СЮДА ПОПАДАЕШЬ ПОСЛЕ ОДОБРЕНИЯ) -->
     <div id="screen-exam-questions" class="screen">
@@ -636,17 +646,24 @@ function clearHistory() {
 
 
 // --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
-let currentRequestId = null; // Глобальная переменная для ID заявки
+let currentRequestId = localStorage.getItem('currentRequestId') || null;
+let checkInterval = null;
 
 function requestAccess() {
     const name = document.getElementById('exam-name').value;
     const stat = document.getElementById('exam-static').value;
-    
+
     if (!name || !stat) return alert('Заполните ФИО и Статик!');
-    
+
+    // Защита от спама: если заявка уже висит — не даём отправить новую
+    if (currentRequestId) {
+        showScreen('screen-waiting');
+        startChecking();
+        return;
+    }
+
     document.getElementById('access-status').innerText = 'Отправка заявки...';
 
-    // Отправляем POST запрос
     fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -660,10 +677,11 @@ function requestAccess() {
     .then(data => {
         if (data.status === 'success') {
             currentRequestId = data.id;
-            document.getElementById('access-status').innerText = 'Заявка отправлена! Ожидайте одобрения сотрудника ОК...';
-            
-            // Начинаем проверять статус каждые 3 секунды
-            const checkInterval = setInterval(() => checkAccess(currentRequestId, checkInterval), 3000);
+            localStorage.setItem('currentRequestId', currentRequestId);
+
+            // Прячем форму, показываем экран ожидания
+            showScreen('screen-waiting');
+            startChecking();
         }
     })
     .catch(err => {
@@ -672,17 +690,40 @@ function requestAccess() {
     });
 }
 
-function checkAccess(id, interval) {
-    fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`) // GET запрос
+function startChecking() {
+    // Если проверка уже идёт — не запускаем вторую
+    if (checkInterval) return;
+
+    checkInterval = setInterval(checkAccess, 3000);
+    checkAccess(); // и сразу первая проверка, без ожидания 3 секунд
+}
+
+function checkAccess() {
+    fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
     .then(res => res.json())
     .then(requests => {
-        const myReq = requests.find(r => r.id == id);
+        const myReq = requests.find(r => r.id == currentRequestId);
         if (myReq && myReq.status === 'APPROVED') {
-            clearInterval(interval);
-            document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
+            stopChecking();
+            localStorage.removeItem('currentRequestId');
+            currentRequestId = null;
             startExam();
         }
     });
+}
+
+function cancelWaiting() {
+    stopChecking();
+    localStorage.removeItem('currentRequestId');
+    currentRequestId = null;
+    showScreen('screen-home');
+}
+
+function stopChecking() {
+    if (checkInterval) {
+        clearInterval(checkInterval);
+        checkInterval = null;
+    }
 }
 
 // --- ЛОГИКА ЭКЗАМЕНА ---
