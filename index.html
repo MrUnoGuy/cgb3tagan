@@ -515,11 +515,9 @@ function loadAdminPanel() {
     document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
     document.getElementById('clear-history-btn').style.display = isRoot ? 'inline-block' : 'none';
     
-    renderRequests();
+    renderRequestsFromServer();
     if (isRoot) renderAccounts();
     renderHistory();
-    renderRequestsFromServer();
-    // renderHistoryFromServer(); 
 }
 
 function renderRequestsFromServer() {
@@ -585,24 +583,6 @@ function deleteAccount(loginToDelete) {
     localStorage.setItem('okUsers', JSON.stringify(users));
     
     renderAccounts(); // Перерисовываем таблицу
-}
-
-function renderRequests() {
-    const tbody = document.getElementById('requests-table');
-    tbody.innerHTML = '';
-    
-    requests.forEach((req, index) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>${req.name}</td>
-            <td>${req.static}</td>
-            <td style="color: ${req.status === 'approved' ? '#16a34a' : req.status === 'pending' ? '#ffd700' : '#dc2626'}">${req.status}</td>
-            <td>
-                ${req.status === 'pending' ? `<button onclick="approveRequest(${index})" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
-            </td>
-        `;
-        tbody.appendChild(tr);
-    });
 }
 
 // --- ЛОГИКА СОЗДАНИЯ АККАУНТОВ ---
@@ -704,19 +684,6 @@ function checkAccess(id, interval) {
         }
     });
 }
-// --- ОДОБРЕНИЕ ЗАЯВКИ (Вызывается в панели ОК) ---
-function approveRequest(index) {
-    if (currentUser.role !== 'staff' && currentUser.role !== 'root') return;
-    
-    requests[index].status = 'APPROVED';
-    localStorage.setItem('okRequests', JSON.stringify(requests));
-    renderRequests();
-    
-    // В реальном приложении здесь был бы запрос к серверу.
-    // Примечание: из-за ограничений localStorage, если вы откроете сайт в одной вкладке, 
-    // а панель в другой, авто-переход не сработает. 
-    // Для теста лучше открывать "Экзамен" и "Панель" по очереди в одной вкладке.
-}
 
 // --- ЛОГИКА ЭКЗАМЕНА ---
 const questionsDB = [
@@ -744,7 +711,7 @@ const questionsDB = [
     { q: "Что запрещено во время смены?", o: ["Алкоголь, курение, наркотики", "Ношение оружия и боеприпасов", "Самовольное покидание рабочего места", "Всё вышеперечисленное"], c: 3 },
     { q: "Какие должности НЕ относятся к младшему-среднему составу?", o: ["Ординатор и врач высшей категории", "Водитель скорой помощи, фармацевт, санитар и фельдшер", "Главврач, заместитель главного врача, заведующий отделением и заместитель заведующего отделением"], c: 2 },
     { q: "Если в отчёности по таблеткам последнее сообщение 191-200, то как вы напишите?", o: ["0-10", "201-210", "*статик* 201-210"], c: 1 },
-    { q: "Какой тип счёта в отчёности?", o: ["Общий", "Личный", "Общий + статик"], o: 0 }
+    { q: "Какой тип счёта в отчёности?", o: ["Общий", "Личный", "Общий + статик"], c: 0 }
     // ... Добавь остальные 23 вопроса сюда ...
     // Для примера я добавил только 2, ты просто копируешь структуру и меняешь текст
 ];
