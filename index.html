@@ -714,10 +714,22 @@ function checkAccess() {
 
 function cancelWaiting() {
     stopChecking();
+    if (currentRequestId) {
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                action: 'cancelRequest',
+                id: currentRequestId
+            })
+        })
+        .catch(err => console.error('Ошибка отмены:', err));
+    }
     localStorage.removeItem('currentRequestId');
     currentRequestId = null;
     showScreen('screen-home');
 }
+
 
 function stopChecking() {
     if (checkInterval) {
