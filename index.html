@@ -521,7 +521,6 @@ function loadAdminPanel() {
     // Показываем блок управления аккаунтами и кнопку очистки истории только для ROOT
     const isRoot = currentUser.role === 'root';
     document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
-    document.getElementById('clear-history-btn').style.display = isRoot ? 'inline-block' : 'none';
     
     renderRequestsFromServer();
     if (isRoot) renderAccounts();
