@@ -644,6 +644,7 @@ function renderHistoryFromServer() {
 
 // --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
 let currentRequestId = localStorage.getItem('currentRequestId') || null;
+let examRequestId = null;
 let checkInterval = null;
 
 function requestAccess() {
@@ -703,9 +704,11 @@ function checkAccess() {
         if (myReq && myReq.status === 'APPROVED') {
             stopChecking();
             localStorage.removeItem('currentRequestId');
+            examRequestId = currentRequestId; // ID нужен для отправки результата
             currentRequestId = null;
             startExam();
         }
+
     });
 }
 
@@ -811,17 +814,19 @@ function submitExam() {
     const passed = score >= 90;
 
     // Отправляем результат в таблицу
-    if (currentRequestId) {
+    if (examRequestId) {
         fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams({
                 action: 'submitResult',
-                id: currentRequestId,
+                id: examRequestId,
                 result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
             })
-        });
+        })
+        .then(() => { examRequestId = null; });
     }
+
 
     // Вывод на экран
     document.getElementById('result-score').innerText = score + '%';
