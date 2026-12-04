@@ -616,33 +616,33 @@ function createStaffAccount() {
     renderAccounts();
 }
 
-function renderHistory() {
+function renderHistoryFromServer() {
     const tbody = document.getElementById('history-table');
-    tbody.innerHTML = '';
-    
-    // Показываем последние 20 записей (чтобы не было слишком длинно)
-    const recentHistory = [...examHistory].reverse().slice(0, 20);
+    tbody.innerHTML = '<tr><td colspan="5">Загрузка...</td></tr>';
 
-    recentHistory.forEach(record => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>${record.name}</td>
-            <td>${record.static}</td>
-            <td><b>${record.score}%</b></td>
-            <td style="color: ${record.passed ? '#16a34a' : '#dc2626'}">${record.passed ? 'СДАНО' : 'НЕ СДАНО'}</td>
-            <td>${record.date}</td>
-        `;
-        tbody.appendChild(tr);
+    fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
+    .then(res => res.json())
+    .then(history => {
+        tbody.innerHTML = '';
+        if (!history.length) {
+            tbody.innerHTML = '<tr><td colspan="5">Результатов пока нет</td></tr>';
+            return;
+        }
+        history.forEach(record => {
+            const failed = record.result.includes('НЕ СДАНО');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${record.name}</td>
+                <td>${record.static}</td>
+                <td><b>${record.result}</b></td>
+                <td style="color: ${failed ? '#dc2626' : '#16a34a'}">${failed ? 'НЕ СДАНО' : 'СДАНО'}</td>
+                <td>${record.date}</td>
+            `;
+            tbody.appendChild(tr);
+        });
     });
 }
-function clearHistory() {
-    if (currentUser.role !== 'root') return;
-    if (confirm('Вы уверены, что хотите полностью очистить историю сдачи экзаменов?')) {
-        examHistory = [];
-        localStorage.setItem('okHistory', JSON.stringify(examHistory));
-        renderHistory();
-    }
-}
+
 
 
 // --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
