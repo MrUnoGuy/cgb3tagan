@@ -161,6 +161,32 @@
         <p>*Не является медицинским сервером. Сделан исключительно в рамках проекта RMRP</p>
     </div>
 
+
+    <!-- ЭКРАН: СПИСОК ЭКЗАМЕНОВ ДЛЯ ОТДЕЛОВ -->
+<div id="screen-departments" class="screen">
+    <h2>Экзамены для отделов</h2>
+    <div id="exams-list" style="width: 100%; max-width: 600px;"></div>
+    <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
+</div>
+
+<!-- ЭКРАН: ФОРМА ЗАПРОСА ДОСТУПА К ЭКЗАМЕНУ -->
+    <div id="screen-exam-request" class="screen">
+        <h2 id="exam-request-title">Запрос доступа к экзамену</h2>
+        <p id="exam-request-subtitle" style="color: #888; font-size: 1.1rem;"></p>
+        <div class="input-group">
+            <label>Ваше Имя и Фамилия</label>
+            <input type="text" id="dept-exam-name" placeholder="Иван Иванов">
+        </div>
+        <div class="input-group">
+            <label>Статик (IC)</label>
+            <input type="text" id="dept-exam-static" placeholder="123-456">
+        </div>
+        <button class="btn btn-blue" onclick="requestDeptAccess()">Запросить доступ</button>
+        <button class="btn btn-yellow" onclick="cancelDeptRequest()">Отменить</button>
+        <p id="dept-access-status" style="margin-top: 15px; font-weight: bold; color: var(--accent-yellow);"></p>
+        <button class="btn btn-yellow" onclick="showScreen('screen-departments')">← К списку экзаменов</button>
+    </div>
+    
     <!-- ЭКРАН 2: ЛЕКЦИЯ -->
     <div id="screen-lecture" class="screen">
         <h2>Вступительная лекция</h2>
@@ -708,11 +734,12 @@ function checkAccess() {
         if (myReq && myReq.status === 'APPROVED') {
             stopChecking();
             localStorage.removeItem('currentRequestId');
-            examRequestId = currentRequestId; // ID нужен для отправки результата
+            examRequestId = currentRequestId;
             currentRequestId = null;
-            startExam();
-        }
 
+            const examId = myReq.examId || localStorage.getItem('currentExamId') || 'ok_intro';
+            startExam(examId);
+        }
     });
 }
 
@@ -729,9 +756,11 @@ function cancelWaiting() {
         })
         .catch(err => console.error('Ошибка отмены:', err));
     }
+    const hadExam = !!localStorage.getItem('currentExamId');
     localStorage.removeItem('currentRequestId');
+    localStorage.removeItem('currentExamId');
     currentRequestId = null;
-    showScreen('screen-home');
+    showScreen(hadExam ? 'screen-departments' : 'screen-home');
 }
 
 
@@ -773,17 +802,17 @@ const questionsDB = [
     // Для примера я добавил только 2, ты просто копируешь структуру и меняешь текст
 ];
 
-function startExam() {
+function startExam(examId) {
     document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
     showScreen('screen-exam-questions');
-    
-    // Генерируем 25 вопросов (или сколько есть в базе, если меньше)
+
+    // Пока вопросы одинаковые для всех отделов.
+    // Если позже захочешь разные — сделай EXAM_QUESTIONS[examId] и бери оттуда.
     currentExamQuestions = [...questionsDB].sort(() => Math.random() - 0.5);
-    // Если в базе меньше 25, просто дублируем для теста (в реальности нужно 25 уникальных)
-    
+
     const form = document.getElementById('exam-form');
     form.innerHTML = '';
-    
+
     currentExamQuestions.forEach((q, i) => {
         let html = `<div style="margin-bottom: 20px; background: var(--card-bg); padding: 20px; border-radius: 12px;">
             <p style="font-size: 1.2rem; font-weight: bold;">${i + 1}. ${q.q}</p>`;
@@ -796,16 +825,15 @@ function startExam() {
         form.innerHTML += html;
     });
 
-    // Таймер на 20 минут (1200 секунд)
     let timeLeft = 1200;
     const timerElement = document.getElementById('timer');
-    
+
     examTimerInterval = setInterval(() => {
         timeLeft--;
         const m = Math.floor(timeLeft / 60);
         const s = timeLeft % 60;
         timerElement.innerText = `Осталось: ${m}:${s < 10 ? '0' : ''}${s}`;
-        
+
         if (timeLeft <= 0) {
             clearInterval(examTimerInterval);
             alert('Время вышло! Экзамен сдан автоматически.');
@@ -837,10 +865,14 @@ function submitExam() {
             body: new URLSearchParams({
                 action: 'submitResult',
                 id: examRequestId,
+                examId: localStorage.getItem('currentExamId') || '',
                 result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
             })
         })
-        .then(() => { examRequestId = null; });
+        .then(() => {
+            examRequestId = null;
+            localStorage.removeItem('currentExamId');
+        });
     }
 
 
@@ -852,8 +884,127 @@ function submitExam() {
     
     showScreen('screen-result');
 }
+// --- ЭКЗАМЕНЫ ДЛЯ ОТДЕЛОВ ---
+const EXAMS = [
+    { id: "ok_intro",  title: "Вступительный экзамен | ОК",   dept: "Отдел кадров (ОК)" },
+    { id: "osm_intro", title: "Вступительный экзамен | ОСМП", dept: "Отделение скорой медицинской помощи (ОСМП)" },
+    { id: "omk_intro", title: "Вступительный экзамен | ОМК",  dept: "Отдел медицинской комиссии (ОМК)" },
+    { id: "ab_intro",  title: "Вступительный экзамен | АБ",   dept: "Администрация больницы (АБ)" }
+];
 
+let selectedExam = null;
+
+function renderExamsList() {
+    const container = document.getElementById('exams-list');
+    if (!container) return;
+    container.innerHTML = '';
+
+    EXAMS.forEach(exam => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.width = '100%';
+        card.style.maxWidth = '600px';
+        card.style.margin = '0 auto 12px auto';
+        card.innerHTML = `
+            <h3>${exam.title}</h3>
+            <p>${exam.dept}</p>
+        `;
+        card.onclick = () => openExamRequest(exam);
+        container.appendChild(card);
+    });
+}
+
+function openExamRequest(exam) {
+    selectedExam = exam;
+    document.getElementById('exam-request-title').innerText = `Вы запросили доступ к экзамену: ${exam.title}`;
+    document.getElementById('exam-request-subtitle').innerText = `Отдел: ${exam.dept}`;
+    document.getElementById('dept-access-status').innerText = '';
+    showScreen('screen-exam-request');
+}
+
+function requestDeptAccess() {
+    const name = document.getElementById('dept-exam-name').value.trim();
+    const stat = document.getElementById('dept-exam-static').value.trim();
+
+    if (!name || !stat) return alert('Заполните ФИО и Статик!');
+    if (!selectedExam) return alert('Экзамен не выбран!');
+
+    // Если уже есть активная заявка — отправим на ожидание
+    if (currentRequestId) {
+        showScreen('screen-waiting');
+        startChecking();
+        return;
+    }
+
+    document.getElementById('dept-access-status').innerText = 'Отправка заявки...';
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            action: 'sendRequest',
+            name: name,
+            static: stat,
+            examId: selectedExam.id
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            currentRequestId = data.id;
+            localStorage.setItem('currentRequestId', currentRequestId);
+            localStorage.setItem('currentExamId', selectedExam.id);
+            showScreen('screen-waiting');
+            startChecking();
+        } else {
+            document.getElementById('dept-access-status').innerText = 'Ошибка при отправке заявки.';
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        document.getElementById('dept-access-status').innerText = 'Ошибка соединения с сервером.';
+    });
+}
+
+function cancelDeptRequest() {
+    if (!currentRequestId) {
+        showScreen('screen-departments');
+        return;
+    }
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            action: 'cancelRequest',
+            id: currentRequestId
+        })
+    })
+    .then(() => {
+        localStorage.removeItem('currentRequestId');
+        localStorage.removeItem('currentExamId');
+        currentRequestId = null;
+        stopChecking();
+        showScreen('screen-departments');
+    })
+    .catch(err => {
+        console.error('Ошибка отмены:', err);
+        // даже если сервер не ответил — локально чистим
+        localStorage.removeItem('currentRequestId');
+        localStorage.removeItem('currentExamId');
+        currentRequestId = null;
+        stopChecking();
+        showScreen('screen-departments');
+    });
+}
+
+// Восстановление выбранного экзамена после перезагрузки
+const savedExamId = localStorage.getItem('currentExamId');
+if (savedExamId) {
+    selectedExam = EXAMS.find(e => e.id === savedExamId) || null;
+}
 // Восстановление сессии при загрузке
+renderExamsList();
 if (currentUser) {
     loadAdminPanel();
     showScreen('screen-admin');
