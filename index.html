@@ -484,271 +484,438 @@
 
     <!-- ПОДКЛЮЧЕНИЕ ЛОГИКИ -->
     <script>
-      // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
-// При первом запуске создаем аккаунт Начальства
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz67OlIcWqEY0QZXpEcNpDqYLdh_CeSt8gcVjHLFJueZF_gXERWiEgzywe016n_fT7N/exec"
-if (!localStorage.getItem('okUsers')) {
-    const defaultUsers = [
-        { login: 'admin', pass: 'cgbroot-role3', role: 'root' }, // Начальство
-        { login: 'staff', pass: 'staff123', role: 'staff' }  // Сотрудник
-    ];
-    localStorage.setItem('okUsers', JSON.stringify(defaultUsers));
-}
+    // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz67OlIcWqEY0QZXpEcNpDqYLdh_CeSt8gcVjHLFJueZF_gXERWiEgzywe016n_fT7N/exec";
 
-// Хранилище заявок и текущей сессии
-let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
-let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
-let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
-let examTimerInterval = null;
-let currentExamQuestions = [];
-let studentName = '';    // <-- добавить
-let studentStatic = '';  // <-- добавить
-
-
-// --- ЛОГИКА ТЕМ ---
-function toggleTheme() {
-    document.body.classList.toggle('light-theme');
-}
-
-// --- ЛОГИКА НАВИГАЦИИ ---
-function showScreen(screenId) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(screenId).classList.add('active');
-    
-    // Если уходим с экзамена — очищаем таймер
-    if (screenId !== 'screen-exam-questions' && examTimerInterval) {
-        clearInterval(examTimerInterval);
+    if (!localStorage.getItem('okUsers')) {
+        const defaultUsers = [
+            { login: 'admin', pass: 'cgbroot-role3', role: 'root' }, // Начальство
+            { login: 'staff', pass: 'staff123', role: 'staff' }      // Сотрудник
+        ];
+        localStorage.setItem('okUsers', JSON.stringify(defaultUsers));
     }
-}
 
-// --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
-function login() {
-    const u = document.getElementById('login-user').value;
-    const p = document.getElementById('login-pass').value;
-    
-    const users = JSON.parse(localStorage.getItem('okUsers'));
-    const found = users.find(user => user.login === u && user.pass === p);
+    // Хранилище заявок и текущей сессии
+    let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
+    let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
+    let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
+    let examTimerInterval = null;
+    let currentExamQuestions = [];
 
-    if (found) {
-        currentUser = found;
-        localStorage.setItem('currentSession', JSON.stringify(currentUser));
-        loadAdminPanel();
-        showScreen('screen-admin');
-    } else {
-        alert('Неверный логин или пароль!');
+    // --- ЛОГИКА ТЕМ ---
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
     }
-}
 
-function logout() {
-    currentUser = null;
-    localStorage.removeItem('currentSession');
-    showScreen('screen-home');
-}
+    // --- ЛОГИКА НАВИГАЦИИ ---
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
 
-function loadAdminPanel() {
-    document.getElementById('admin-role-name').innerText = currentUser.login + (currentUser.role === 'root' ? ' (Начальство)' : ' (Сотрудник)');
-    
-    // Показываем блок управления аккаунтами и кнопку очистки истории только для ROOT
-    const isRoot = currentUser.role === 'root';
-    document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
-    
-    renderRequestsFromServer();
-    if (isRoot) renderAccounts();
-    renderHistoryFromServer();
-}
+        // Если уходим с экзамена — очищаем таймер
+        if (screenId !== 'screen-exam-questions' && examTimerInterval) {
+            clearInterval(examTimerInterval);
+            examTimerInterval = null;
+        }
 
-function renderRequestsFromServer() {
-    const tbody = document.getElementById('requests-table');
-    tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
+        // При входе на список экзаменов — отрисовать
+        if (screenId === 'screen-departments') {
+            renderExamsList();
+        }
+    }
 
-    fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
-    .then(res => res.json())
-    .then(requests => {
+    // --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
+    function login() {
+        const u = document.getElementById('login-user').value;
+        const p = document.getElementById('login-pass').value;
+
+        const users = JSON.parse(localStorage.getItem('okUsers'));
+        const found = users.find(user => user.login === u && user.pass === p);
+
+        if (found) {
+            currentUser = found;
+            localStorage.setItem('currentSession', JSON.stringify(currentUser));
+            loadAdminPanel();
+            showScreen('screen-admin');
+        } else {
+            alert('Неверный логин или пароль!');
+        }
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('currentSession');
+        showScreen('screen-home');
+    }
+
+    function loadAdminPanel() {
+        document.getElementById('admin-role-name').innerText = currentUser.login + (currentUser.role === 'root' ? ' (Начальство)' : ' (Сотрудник)');
+
+        const isRoot = currentUser.role === 'root';
+        document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
+
+        renderRequestsFromServer();
+        if (isRoot) renderAccounts();
+        renderHistoryFromServer();
+    }
+
+    function renderRequestsFromServer() {
+        const tbody = document.getElementById('requests-table');
+        tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
+
+        fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
+        .then(res => res.json())
+        .then(requests => {
+            tbody.innerHTML = '';
+            if (!Array.isArray(requests)) {
+                tbody.innerHTML = '<tr><td colspan="4">Ошибка загрузки</td></tr>';
+                return;
+            }
+            requests.forEach(req => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${req.name}</td>
+                    <td>${req.static}</td>
+                    <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
+                    <td>
+                        ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(err => {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="4">Ошибка соединения</td></tr>';
+        });
+    }
+
+    function approveRequest(id) {
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                action: 'approve',
+                id: id
+            })
+        }).then(() => {
+            renderRequestsFromServer();
+        });
+    }
+
+    function renderAccounts() {
+        const tbody = document.getElementById('accounts-table');
         tbody.innerHTML = '';
-        requests.forEach(req => {
+        const users = JSON.parse(localStorage.getItem('okUsers'));
+
+        users.forEach((u, index) => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${req.name}</td>
-                <td>${req.static}</td>
-                <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
+                <td>${u.login}</td>
+                <td>${u.role === 'root' ? 'Начальство' : 'Сотрудник'}</td>
                 <td>
-                    ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
+                    ${u.login !== 'admin' ? `<button onclick="deleteAccount('${u.login}')" style="background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Удалить</button>` : '—'}
                 </td>
             `;
             tbody.appendChild(tr);
         });
-    });
-}
-
-function approveRequest(id) {
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-            action: 'approve',
-            id: id
-        })
-    }).then(() => {
-        renderRequestsFromServer(); // Обновляем таблицу
-    });
-}
-
-function renderAccounts() {
-    const tbody = document.getElementById('accounts-table');
-    tbody.innerHTML = '';
-    const users = JSON.parse(localStorage.getItem('okUsers'));
-
-    users.forEach((u, index) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>${u.login}</td>
-            <td>${u.role === 'root' ? 'Начальство' : 'Сотрудник'}</td>
-            <td>
-                ${u.login !== 'admin' ? `<button onclick="deleteAccount('${u.login}')" style="background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Удалить</button>` : '—'}
-            </td>
-        `;
-        tbody.appendChild(tr);
-    });
-}
-
-function deleteAccount(loginToDelete) {
-    if (currentUser.role !== 'root') return;
-    if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
-
-    let users = JSON.parse(localStorage.getItem('okUsers'));
-    users = users.filter(u => u.login !== loginToDelete);
-    localStorage.setItem('okUsers', JSON.stringify(users));
-    
-    renderAccounts(); // Перерисовываем таблицу
-}
-
-// --- ЛОГИКА СОЗДАНИЯ АККАУНТОВ ---
-function createStaffAccount() {
-    if (currentUser.role !== 'root') return;
-    
-    const login = document.getElementById('new-user').value;
-    const pass = document.getElementById('new-pass').value;
-    
-    if (!login || !pass) return alert('Заполните все поля!');
-    
-    const users = JSON.parse(localStorage.getItem('okUsers'));
-    if (users.find(u => u.login === login)) return alert('Такой логин уже есть!');
-    
-    users.push({ login, pass, role: 'staff' });
-    localStorage.setItem('okUsers', JSON.stringify(users));
-    
-    alert('Аккаунт создан!');
-    document.getElementById('new-user').value = '';
-    document.getElementById('new-pass').value = '';
-    renderAccounts();
-}
-
-function renderHistoryFromServer() {
-    const tbody = document.getElementById('history-table');
-    tbody.innerHTML = '<tr><td colspan="5">Загрузка...</td></tr>';
-
-    fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
-    .then(res => res.json())
-    .then(history => {
-        tbody.innerHTML = '';
-        if (!history.length) {
-            tbody.innerHTML = '<tr><td colspan="5">Результатов пока нет</td></tr>';
-            return;
-        }
-        history.forEach(record => {
-            const failed = record.result.includes('НЕ СДАНО');
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${record.name}</td>
-                <td>${record.static}</td>
-                <td><b>${record.result}</b></td>
-                <td style="color: ${failed ? '#dc2626' : '#16a34a'}">${failed ? 'НЕ СДАНО' : 'СДАНО'}</td>
-                <td>${record.date}</td>
-            `;
-            tbody.appendChild(tr);
-        });
-    });
-}
-
-
-
-// --- ЛОГИКА ЗАПРОСА ДОСТУПА ---
-let currentRequestId = localStorage.getItem('currentRequestId') || null;
-let examRequestId = null;
-let checkInterval = null;
-
-function requestAccess() {
-    localStorage.removeItem('currentExamId');
-    const name = document.getElementById('exam-name').value;
-    const stat = document.getElementById('exam-static').value;
-
-    if (!name || !stat) return alert('Заполните ФИО и Статик!');
-
-    // Защита от спама: если заявка уже висит — не даём отправить новую
-    if (currentRequestId) {
-        showScreen('screen-waiting');
-        startChecking();
-        return;
     }
 
-    document.getElementById('access-status').innerText = 'Отправка заявки...';
+    function deleteAccount(loginToDelete) {
+        if (currentUser.role !== 'root') return;
+        if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
 
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-            action: 'sendRequest',
-            name: name,
-            static: stat
+        let users = JSON.parse(localStorage.getItem('okUsers'));
+        users = users.filter(u => u.login !== loginToDelete);
+        localStorage.setItem('okUsers', JSON.stringify(users));
+
+        renderAccounts();
+    }
+
+    function createStaffAccount() {
+        if (currentUser.role !== 'root') return;
+
+        const login = document.getElementById('new-user').value;
+        const pass = document.getElementById('new-pass').value;
+
+        if (!login || !pass) return alert('Заполните все поля!');
+
+        const users = JSON.parse(localStorage.getItem('okUsers'));
+        if (users.find(u => u.login === login)) return alert('Такой логин уже есть!');
+
+        users.push({ login, pass, role: 'staff' });
+        localStorage.setItem('okUsers', JSON.stringify(users));
+
+        alert('Аккаунт создан!');
+        document.getElementById('new-user').value = '';
+        document.getElementById('new-pass').value = '';
+        renderAccounts();
+    }
+
+    function renderHistoryFromServer() {
+        const tbody = document.getElementById('history-table');
+        tbody.innerHTML = '<tr><td colspan="5">Загрузка...</td></tr>';
+
+        fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
+        .then(res => res.json())
+        .then(history => {
+            tbody.innerHTML = '';
+            if (!Array.isArray(history) || !history.length) {
+                tbody.innerHTML = '<tr><td colspan="5">Результатов пока нет</td></tr>';
+                return;
+            }
+            history.forEach(record => {
+                const failed = record.result.includes('НЕ СДАНО');
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${record.name}</td>
+                    <td>${record.static}</td>
+                    <td><b>${record.result}</b></td>
+                    <td style="color: ${failed ? '#dc2626' : '#16a34a'}">${failed ? 'НЕ СДАНО' : 'СДАНО'}</td>
+                    <td>${record.date}</td>
+                `;
+                tbody.appendChild(tr);
+            });
         })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.status === 'success') {
-            currentRequestId = data.id;
-            localStorage.setItem('currentRequestId', currentRequestId);
+        .catch(err => {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="5">Ошибка соединения</td></tr>';
+        });
+    }
 
-            // Прячем форму, показываем экран ожидания
+    // --- ЗАПРОС ДОСТУПА (СТАРЫЙ ЭКЗАМЕН — ИНТЕРНАТУРА) ---
+    let currentRequestId = localStorage.getItem('currentRequestId') || null;
+    let examRequestId = null;
+    let checkInterval = null;
+
+    function requestAccess() {
+        const name = document.getElementById('exam-name').value;
+        const stat = document.getElementById('exam-static').value;
+
+        if (!name || !stat) return alert('Заполните ФИО и Статик!');
+
+        if (currentRequestId) {
             showScreen('screen-waiting');
             startChecking();
+            return;
         }
-    })
-    .catch(err => {
-        console.error(err);
-        document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
-    });
-}
 
-function startChecking() {
-    // Если проверка уже идёт — не запускаем вторую
-    if (checkInterval) return;
+        // Старый экзамен — examId пустой (итоговый из интернатуры)
+        localStorage.removeItem('currentExamId');
+        selectedExam = null;
 
-    checkInterval = setInterval(checkAccess, 3000);
-    checkAccess(); // и сразу первая проверка, без ожидания 3 секунд
-}
+        document.getElementById('access-status').innerText = 'Отправка заявки...';
 
-function checkAccess() {
-    console.log('MY REQ =', myReq);
-    console.log('examId =', myReq.examId, 'localStorage =', localStorage.getItem('currentExamId'));
-    fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
-    .then(res => res.json())
-    .then(requests => {
-        const myReq = requests.find(r => r.id == currentRequestId);
-        if (myReq && myReq.status === 'APPROVED') {
-            stopChecking();
-            localStorage.removeItem('currentRequestId');
-            examRequestId = currentRequestId;
-            currentRequestId = null;
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                action: 'sendRequest',
+                name: name,
+                static: stat,
+                examId: ''
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                currentRequestId = data.id;
+                localStorage.setItem('currentRequestId', currentRequestId);
+                showScreen('screen-waiting');
+                startChecking();
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
+        });
+    }
 
-            const examId = myReq.examId || localStorage.getItem('currentExamId') || '';
-            startExam(examId);
+    function startChecking() {
+        if (checkInterval) return;
+        checkInterval = setInterval(checkAccess, 3000);
+        checkAccess();
+    }
+
+    function checkAccess() {
+        fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
+        .then(res => res.json())
+        .then(requests => {
+            const myReq = requests.find(r => r.id == currentRequestId);
+            if (myReq && myReq.status === 'APPROVED') {
+                stopChecking();
+                localStorage.removeItem('currentRequestId');
+                examRequestId = currentRequestId;
+                currentRequestId = null;
+
+                const examId = myReq.examId || localStorage.getItem('currentExamId') || '';
+                console.log('Запускаю экзамен, examId =', examId);
+                startExam(examId);
+            }
+        });
+    }
+
+    function cancelWaiting() {
+        stopChecking();
+        if (currentRequestId) {
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    action: 'cancelRequest',
+                    id: currentRequestId
+                })
+            })
+            .catch(err => console.error('Ошибка отмены:', err));
         }
-    });
-}
+        const hadExam = !!localStorage.getItem('currentExamId');
+        localStorage.removeItem('currentRequestId');
+        localStorage.removeItem('currentExamId');
+        currentRequestId = null;
+        showScreen(hadExam ? 'screen-departments' : 'screen-home');
+    }
 
-function cancelWaiting() {
-    stopChecking();
-    if (currentRequestId) {
+    function stopChecking() {
+        if (checkInterval) {
+            clearInterval(checkInterval);
+            checkInterval = null;
+        }
+    }
+
+    // --- ВОПРОСЫ ---
+    // Старый банк — итоговый экзамен из интернатуры
+    const questionsDB = [
+        { q: "Чем оказывается ПМП?", o: ["Дефибриллятором", "Перикисью", "Обезболом"], c: 0 },
+        { q: "Кому приорететнее оказывать ПМП?", o: ["Силовые структуры", "Граждане", "Криминальные структуры"], c: 0 },
+        { q: "При оказании ПМП на вас направляют оружием, вами действия?", o: ["Продолжу оказывать ПМП", "Подчинюсь людям с оружием", "Начну бить кулаком людей с оружием"], c: 1 },
+        { q: "Вы - водитель матовозки. По каким дорогам можно везти матовозку?", o: ["Асфальт и грунт", "Исключительно асфальт", "Без разницы"], c: 0 },
+        { q: "Какие поставки являются основными для ЦГБ3?", o: ["ЦМС, ГСМО", "ВС, ОБ-7", "ЗМХ, МС"], c: 2 },
+        { q: "Сколько минимум сотрудников силовых структур требуется для поставки?", o: ["5 человек", "Без разницы", "20 человек"], c: 2 },
+        { q: "Какие гос.организации проводят поставки?", o: ["ЦГБ№3/7, ВС РФ, ФСО", "УВД, УГИБДД, ЦГБ", "ВС РФ, ЦГБ, ЦОДД"], c: 0 },
+        { q: "Личная безопасность приоритетнее ПМП?", o: ["Нет, если ПМП оказывается гос.структурам", "Личная безопасность приоритетнее", "Нет, ПМП важнее личной безопасности"], c: 1 },
+        { q: "Гражданина сбила машина, и ему требуется ПМП, пациент лежит на дороге, ваши действия?", o: ["Немедленно окажу ПМП на дороге", "Закроюсь машиной и начну оказывать ПМП за автомобилем", "Отнесу пострадавшего на тротуар и оказывать ПМП на нём"], c: 2 },
+        { q: "Что делать, если пострадавший находится в зоне активного огня?", o: ["Оказывать ПМП под пулями", "Отнести в укрытие и оказывать ПМП в нём", "Убежать"], c: 1 },
+        { q: "Сколько минимум машин требуется для перекрытия крайма?", o: ["4 автомобиля", "5 автомобилей", "6 автомобилей"], c: 0 },
+        { q: "Что обозначает тен-код 10-6?", o: ["Принято, понял", "Отмена, отбой", "Общий сбор + место", "Занят, ожидайте"], c: 3 },
+        { q: "Кто является высшим руководством в больнице?", o: ["Главврач и заместитель главного врача", "Заведующий и зам", "Ординатор"], c: 0 },
+        { q: "В какое время проходит обед?", o: ["12:00-13:00", "13:00-14:00", "14:00-15:00"], c: 1 },
+        { q: "Какой отдел занимается собеседованиями и лекциями?", o: ["Отдел Кадров", "Администрация Больницы", "Скорая Медицинская Помощь"], c: 0 },
+        { q: "Какой внешний вид должен быть у сотрудника согласно Уставу?", o: ["Любая удобная одежда", "Служебная форма согласно Уставу и внутренним требованиям", "Только белый халат"], c: 1 },
+        { q: "Куда сотрудник вправе подать жалобу на наложенное взыскание?", o: ["В Профсоюз", "Главврачу и его заместителям", "В министерство соцполитики и труда"], c: 1 },
+        { q: "Что препятствует переводу сотрудника в другое отделение?", o: ["Дисциплинарное взыскание", "Отсутствие медосмотра", "Мнение заведующего"], c: 0 },
+        { q: "Какое подразделение следит за исполнением обязанностей, поддерживает дисциплину и проводит проверки?", o: ["Администрация больницы", "Отдел Кадров", "Никто"], c: 0 },
+        { q: "Какой документ определяет обязанности, права сотрудников и внутренний распорядок?", o: ["Должностная инструкция главврача", "Устав больницы", "Медицинская карта"], c: 1 },
+        { q: "Когда в больнице проходит собеседование?", o: ["16:30 - 17:00, 20:30 - 21:00", "На постоянной основе", "17:00 - 17:30, 21:00 - 21:30"], c: 2 },
+        { q: "Что запрещено во время смены?", o: ["Алкоголь, курение, наркотики", "Ношение оружия и боеприпасов", "Самовольное покидание рабочего места", "Всё вышеперечисленное"], c: 3 },
+        { q: "Какие должности НЕ относятся к младшему-среднему составу?", o: ["Ординатор и врач высшей категории", "Водитель скорой помощи, фармацевт, санитар и фельдшер", "Главврач, заместитель главного врача, заведующий отделением и заместитель заведующего отделением"], c: 2 },
+        { q: "Если в отчёности по таблеткам последнее сообщение 191-200, то как вы напишите?", o: ["0-10", "201-210", "*статик* 201-210"], c: 1 },
+        { q: "Какой тип счёта в отчёности?", o: ["Общий", "Личный", "Общий + статик"], c: 0 }
+    ];
+
+    // Банки вопросов для вступительных экзаменов по отделам.
+    // ЗАГЛУШКИ — замени содержимое на свои вопросы в формате { q, o: [], c }.
+    const EXAM_QUESTIONS = {
+        ok_intro: [
+            { q: "Тестовый вопрос для ОК. Правильный ответ — первый.", o: ["Правильный", "Неправильный", "Тоже неправильный"], c: 0 }
+        ],
+        osm_intro: [
+            { q: "Тестовый вопрос для ОСМП. Правильный ответ — второй.", o: ["Нет", "Да", "Нет"], c: 1 }
+        ],
+        omk_intro: [
+            { q: "Тестовый вопрос для ОМК. Правильный ответ — третий.", o: ["А", "Б", "В"], c: 2 }
+        ],
+        ab_intro: [
+            { q: "Тестовый вопрос для АБ. Правильный ответ — первый.", o: ["Верно", "Неверно"], c: 0 }
+        ]
+    };
+
+    // --- СПИСОК ЭКЗАМЕНОВ ДЛЯ ОТДЕЛОВ ---
+    const EXAMS = [
+        { id: "ok_intro",  title: "Вступительный экзамен | ОК",   dept: "Отдел кадров (ОК)" },
+        { id: "osm_intro", title: "Вступительный экзамен | ОСМП", dept: "Отделение скорой медицинской помощи (ОСМП)" },
+        { id: "omk_intro", title: "Вступительный экзамен | ОМК",  dept: "Отдел медицинской комиссии (ОМК)" },
+        { id: "ab_intro",  title: "Вступительный экзамен | АБ",   dept: "Администрация больницы (АБ)" }
+    ];
+
+    let selectedExam = null;
+
+    function renderExamsList() {
+        const container = document.getElementById('exams-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        EXAMS.forEach(exam => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.width = '100%';
+            card.style.maxWidth = '600px';
+            card.style.margin = '0 auto 12px auto';
+            card.innerHTML = `
+                <h3>${exam.title}</h3>
+                <p>${exam.dept}</p>
+            `;
+            card.onclick = () => openExamRequest(exam);
+            container.appendChild(card);
+        });
+    }
+
+    function openExamRequest(exam) {
+        selectedExam = exam;
+        document.getElementById('exam-request-title').innerText = `Вы запросили доступ к экзамену: ${exam.title}`;
+        document.getElementById('exam-request-subtitle').innerText = `Отдел: ${exam.dept}`;
+        document.getElementById('dept-access-status').innerText = '';
+        showScreen('screen-exam-request');
+    }
+
+    function requestDeptAccess() {
+        const name = document.getElementById('dept-exam-name').value.trim();
+        const stat = document.getElementById('dept-exam-static').value.trim();
+
+        if (!name || !stat) return alert('Заполните ФИО и Статик!');
+        if (!selectedExam) return alert('Экзамен не выбран!');
+
+        if (currentRequestId) {
+            showScreen('screen-waiting');
+            startChecking();
+            return;
+        }
+
+        document.getElementById('dept-access-status').innerText = 'Отправка заявки...';
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                action: 'sendRequest',
+                name: name,
+                static: stat,
+                examId: selectedExam.id
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                currentRequestId = data.id;
+                localStorage.setItem('currentRequestId', currentRequestId);
+                localStorage.setItem('currentExamId', selectedExam.id);
+                showScreen('screen-waiting');
+                startChecking();
+            } else {
+                document.getElementById('dept-access-status').innerText = 'Ошибка при отправке заявки.';
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById('dept-access-status').innerText = 'Ошибка соединения с сервером.';
+        });
+    }
+
+    function cancelDeptRequest() {
+        if (!currentRequestId) {
+            showScreen('screen-departments');
+            return;
+        }
+
         fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -757,283 +924,123 @@ function cancelWaiting() {
                 id: currentRequestId
             })
         })
-        .catch(err => console.error('Ошибка отмены:', err));
-    }
-    const hadExam = !!localStorage.getItem('currentExamId');
-    localStorage.removeItem('currentRequestId');
-    localStorage.removeItem('currentExamId');
-    currentRequestId = null;
-    showScreen(hadExam ? 'screen-departments' : 'screen-home');
-}
-
-
-function stopChecking() {
-    if (checkInterval) {
-        clearInterval(checkInterval);
-        checkInterval = null;
-    }
-}
-
-// --- ЛОГИКА ЭКЗАМЕНА ---
-const questionsDB = [
-    { q: "Чем оказывается ПМП?", o: ["Дефибриллятором", "Перикисью", "Обезболом"], c: 0 },
-    { q: "Кому приорететнее оказывать ПМП?", o: ["Силовые структуры", "Граждане", "Криминальные структуры"], c: 0 },
-    { q: "При оказании ПМП на вас направляют оружием, вами действия?", o: ["Продолжу оказывать ПМП", "Подчинюсь людям с оружием", "Начну бить кулаком людей с оружием"], c: 1 },
-    { q: "Вы - водитель матовозки. По каким дорогам можно везти матовозку?", o: ["Асфальт и грунт", "Исключительно асфальт", "Без разницы"], c: 0 },
-    { q: "Какие поставки являются основными для ЦГБ3?", o: ["ЦМС, ГСМО", "ВС, ОБ-7", "ЗМХ, МС"], c: 2 },
-    { q: "Сколько минимум сотрудников силовых структур требуется для поставки?", o: ["5 человек", "Без разницы", "20 человек"], c: 2 },
-    { q: "Какие гос.организации проводят поставки?", o: ["ЦГБ№3/7, ВС РФ, ФСО", "УВД, УГИБДД, ЦГБ", "ВС РФ, ЦГБ, ЦОДД"], c: 0 },
-    { q: "Личная безопасность приоритетнее ПМП?", o: ["Нет, если ПМП оказывается гос.структурам", "Личная безопасность приоритетнее", "Нет, ПМП важнее личной безопасности"], c: 1 },
-    { q: "Гражданина сбила машина, и ему требуется ПМП, пациент лежит на дороге, ваши действия?", o: ["Немедленно окажу ПМП на дороге", "Закроюсь машиной и начну оказывать ПМП за автомобилем", "Отнесу пострадавшего на тротуар и оказывать ПМП на нём"], c: 2 },
-    { q: "Что делать, если пострадавший находится в зоне активного огня?", o: ["Оказывать ПМП под пулями", "Отнести в укрытие и оказывать ПМП в нём", "Убежать"], c: 1 },
-    { q: "Сколько минимум машин требуется для перекрытия крайма?", o: ["4 автомобиля", "5 автомобилей", "6 автомобилей"], c: 0 },
-    { q: "Что обозначает тен-код 10-6?", o: ["Принято, понял", "Отмена, отбой", "Общий сбор + место", "Занят, ожидайте"], c: 3 },
-    { q: "Кто является высшим руководством в больнице?", o: ["Главврач и заместитель главного врача", "Заведующий и зам", "Ординатор"], c: 0 },
-    { q: "В какое время проходит обед?", o: ["12:00-13:00", "13:00-14:00", "14:00-15:00"], c: 1 },
-    { q: "Какой отдел занимается собеседованиями и лекциями?", o: ["Отдел Кадров", "Администрация Больницы", "Скорая Медицинская Помощь"], c: 0 },
-    { q: "Какой внешний вид должен быть у сотрудника согласно Уставу?", o: ["Любая удобная одежда", "Служебная форма согласно Уставу и внутренним требованиям", "Только белый халат"], c: 1 },
-    { q: "Куда сотрудник вправе подать жалобу на наложенное взыскание?", o: ["В Профсоюз", "Главврачу и его заместителям", "В министерство соцполитики и труда"], c: 1 },
-    { q: "Что препятствует переводу сотрудника в другое отделение?", o: ["Дисциплинарное взыскание", "Отсутствие медосмотра", "Мнение заведующего"], c: 0 },
-    { q: "Какое подразделение следит за исполнением обязанностей, поддерживает дисциплину и проводит проверки?", o: ["Администрация больницы", "Отдел Кадров", "Никто"], c: 0 },
-    { q: "Какой документ определяет обязанности, права сотрудников и внутренний распорядок?", o: ["Должностная инструкция главврача", "Устав больницы", "Медицинская карта"], c: 1 },
-    { q: "Когда в больнице проходит собеседование?", o: ["16:30 - 17:00, 20:30 - 21:00", "На постоянной основе", "17:00 - 17:30, 21:00 - 21:30"], c: 2 },
-    { q: "Что запрещено во время смены?", o: ["Алкоголь, курение, наркотики", "Ношение оружия и боеприпасов", "Самовольное покидание рабочего места", "Всё вышеперечисленное"], c: 3 },
-    { q: "Какие должности НЕ относятся к младшему-среднему составу?", o: ["Ординатор и врач высшей категории", "Водитель скорой помощи, фармацевт, санитар и фельдшер", "Главврач, заместитель главного врача, заведующий отделением и заместитель заведующего отделением"], c: 2 },
-    { q: "Если в отчёности по таблеткам последнее сообщение 191-200, то как вы напишите?", o: ["0-10", "201-210", "*статик* 201-210"], c: 1 },
-    { q: "Какой тип счёта в отчёности?", o: ["Общий", "Личный", "Общий + статик"], c: 0 }
-    // ... Добавь остальные 23 вопроса сюда ...
-    // Для примера я добавил только 2, ты просто копируешь структуру и меняешь текст
-];
-const EXAM_QUESTIONS = {
-    ok_intro: [
-        // { q: "Текст вопроса", o: ["Вариант 1", "Вариант 2", "Вариант 3"], c: 0 },
-        // c — индекс правильного ответа (0, 1 или 2)
-    ],
-    osm_intro: [
-        // сюда вопросы для ОСМП
-    ],
-    omk_intro: [
-        // сюда вопросы для ОМК
-    ],
-    ab_intro: [
-        // сюда вопросы для АБ
-    ]
-};
-
-function startExam(examId) {
-    console.log('startExam получил:', examId, 'есть банк?', !!(examId && EXAM_QUESTIONS[examId]));
-    document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
-    showScreen('screen-exam-questions');
-
-    // Если examId передан и для него есть банк — берём его.
-    // Если examId не передан (старый экзамен) — берём questionsDB.
-    let bank = questionsDB;
-    if (examId && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0) {
-        bank = EXAM_QUESTIONS[examId];
-    }
-
-    currentExamQuestions = [...bank].sort(() => Math.random() - 0.5);
-
-    const form = document.getElementById('exam-form');
-    form.innerHTML = '';
-
-    currentExamQuestions.forEach((q, i) => {
-        let html = `<div style="margin-bottom: 20px; background: var(--card-bg); padding: 20px; border-radius: 12px;">
-            <p style="font-size: 1.2rem; font-weight: bold;">${i + 1}. ${q.q}</p>`;
-        q.o.forEach((opt, optIndex) => {
-            html += `<label style="display: block; margin: 10px 0; font-size: 1.1rem; cursor: pointer;">
-                <input type="radio" name="q${i}" value="${optIndex}" style="transform: scale(1.5); margin-right: 10px;"> ${opt}
-            </label>`;
-        });
-        html += `</div>`;
-        form.innerHTML += html;
-    });
-
-    let timeLeft = 1200;
-    const timerElement = document.getElementById('timer');
-
-    examTimerInterval = setInterval(() => {
-        timeLeft--;
-        const m = Math.floor(timeLeft / 60);
-        const s = timeLeft % 60;
-        timerElement.innerText = `Осталось: ${m}:${s < 10 ? '0' : ''}${s}`;
-
-        if (timeLeft <= 0) {
-            clearInterval(examTimerInterval);
-            alert('Время вышло! Экзамен сдан автоматически.');
-            submitExam();
-        }
-    }, 1000);
-}
-
-function submitExam() {
-    clearInterval(examTimerInterval);
-    let correct = 0;
-    
-    currentExamQuestions.forEach((q, i) => {
-        const selected = document.querySelector(`input[name="q${i}"]:checked`);
-        if (selected && parseInt(selected.value) === q.c) {
-            correct++;
-        }
-    });
-
-    const total = currentExamQuestions.length;
-    const score = Math.round((correct / total) * 100);
-    const passed = score >= 90;
-
-    // Отправляем результат в таблицу
-    if (examRequestId) {
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-                action: 'submitResult',
-                id: examRequestId,
-                examId: localStorage.getItem('currentExamId') || '',
-                result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
-            })
-        })
         .then(() => {
-            examRequestId = null;
+            localStorage.removeItem('currentRequestId');
             localStorage.removeItem('currentExamId');
+            currentRequestId = null;
+            stopChecking();
+            showScreen('screen-departments');
+        })
+        .catch(err => {
+            console.error('Ошибка отмены:', err);
+            localStorage.removeItem('currentRequestId');
+            localStorage.removeItem('currentExamId');
+            currentRequestId = null;
+            stopChecking();
+            showScreen('screen-departments');
         });
     }
 
+    // --- ЗАПУСК ЭКЗАМЕНА ---
+    function startExam(examId) {
+        document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
+        showScreen('screen-exam-questions');
 
-    // Вывод на экран
-    document.getElementById('result-score').innerText = score + '%';
-    document.getElementById('result-score').style.color = passed ? '#16a34a' : '#dc2626';
-    document.getElementById('result-verdict').innerText = passed ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
-    document.getElementById('result-verdict').style.color = passed ? '#16a34a' : '#dc2626';
-    
-    showScreen('screen-result');
-}
-// --- ЭКЗАМЕНЫ ДЛЯ ОТДЕЛОВ ---
-const EXAMS = [
-    { id: "ok_intro",  title: "Вступительный экзамен | ОК",   dept: "Отдел кадров (ОК)" },
-    { id: "osm_intro", title: "Вступительный экзамен | ОСМП", dept: "Отделение скорой медицинской помощи (ОСМП)" },
-    { id: "omk_intro", title: "Вступительный экзамен | ОМК",  dept: "Отдел медицинской комиссии (ОМК)" },
-    { id: "ab_intro",  title: "Вступительный экзамен | АБ",   dept: "Администрация больницы (АБ)" }
-];
-
-let selectedExam = null;
-
-function renderExamsList() {
-    const container = document.getElementById('exams-list');
-    if (!container) return;
-    container.innerHTML = '';
-
-    EXAMS.forEach(exam => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.style.width = '100%';
-        card.style.maxWidth = '600px';
-        card.style.margin = '0 auto 12px auto';
-        card.innerHTML = `
-            <h3>${exam.title}</h3>
-            <p>${exam.dept}</p>
-        `;
-        card.onclick = () => openExamRequest(exam);
-        container.appendChild(card);
-    });
-}
-
-function openExamRequest(exam) {
-    selectedExam = exam;
-    document.getElementById('exam-request-title').innerText = `Вы запросили доступ к экзамену: ${exam.title}`;
-    document.getElementById('exam-request-subtitle').innerText = `Отдел: ${exam.dept}`;
-    document.getElementById('dept-access-status').innerText = '';
-    showScreen('screen-exam-request');
-}
-
-function requestDeptAccess() {
-    console.log('SEND examId =', selectedExam.id);
-    const name = document.getElementById('dept-exam-name').value.trim();
-    const stat = document.getElementById('dept-exam-static').value.trim();
-
-    if (!name || !stat) return alert('Заполните ФИО и Статик!');
-    if (!selectedExam) return alert('Экзамен не выбран!');
-
-    // Если уже есть активная заявка — отправим на ожидание
-    if (currentRequestId) {
-        showScreen('screen-waiting');
-        startChecking();
-        return;
-    }
-
-    document.getElementById('dept-access-status').innerText = 'Отправка заявки...';
-
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-            action: 'sendRequest',
-            name: name,
-            static: stat,
-            examId: selectedExam.id
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.status === 'success') {
-            currentRequestId = data.id;
-            localStorage.setItem('currentRequestId', currentRequestId);
-            localStorage.setItem('currentExamId', selectedExam.id);
-            showScreen('screen-waiting');
-            startChecking();
-        } else {
-            document.getElementById('dept-access-status').innerText = 'Ошибка при отправке заявки.';
+        let bank = questionsDB;
+        if (examId && typeof EXAM_QUESTIONS !== 'undefined' && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0) {
+            bank = EXAM_QUESTIONS[examId];
         }
-    })
-    .catch(err => {
-        console.error(err);
-        document.getElementById('dept-access-status').innerText = 'Ошибка соединения с сервером.';
-    });
-}
 
-function cancelDeptRequest() {
-    if (!currentRequestId) {
-        showScreen('screen-departments');
-        return;
+        currentExamQuestions = [...bank].sort(() => Math.random() - 0.5);
+
+        const form = document.getElementById('exam-form');
+        form.innerHTML = '';
+
+        currentExamQuestions.forEach((q, i) => {
+            let html = `<div style="margin-bottom: 20px; background: var(--card-bg); padding: 20px; border-radius: 12px;">
+                <p style="font-size: 1.2rem; font-weight: bold;">${i + 1}. ${q.q}</p>`;
+            q.o.forEach((opt, optIndex) => {
+                html += `<label style="display: block; margin: 10px 0; font-size: 1.1rem; cursor: pointer;">
+                    <input type="radio" name="q${i}" value="${optIndex}" style="transform: scale(1.5); margin-right: 10px;"> ${opt}
+                </label>`;
+            });
+            html += `</div>`;
+            form.innerHTML += html;
+        });
+
+        let timeLeft = 1200;
+        const timerElement = document.getElementById('timer');
+
+        examTimerInterval = setInterval(() => {
+            timeLeft--;
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            timerElement.innerText = `Осталось: ${m}:${s < 10 ? '0' : ''}${s}`;
+
+            if (timeLeft <= 0) {
+                clearInterval(examTimerInterval);
+                alert('Время вышло! Экзамен сдан автоматически.');
+                submitExam();
+            }
+        }, 1000);
     }
 
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-            action: 'cancelRequest',
-            id: currentRequestId
-        })
-    })
-    .then(() => {
-        localStorage.removeItem('currentRequestId');
-        localStorage.removeItem('currentExamId');
-        currentRequestId = null;
-        stopChecking();
-        showScreen('screen-departments');
-    })
-    .catch(err => {
-        console.error('Ошибка отмены:', err);
-        // даже если сервер не ответил — локально чистим
-        localStorage.removeItem('currentRequestId');
-        localStorage.removeItem('currentExamId');
-        currentRequestId = null;
-        stopChecking();
-        showScreen('screen-departments');
-    });
-}
+    function submitExam() {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
 
-// Восстановление выбранного экзамена после перезагрузки
-const savedExamId = localStorage.getItem('currentExamId');
-if (savedExamId) {
-    selectedExam = EXAMS.find(e => e.id === savedExamId) || null;
-}
-// Восстановление сессии при загрузке
-renderExamsList();
-if (currentUser) {
-    loadAdminPanel();
-    showScreen('screen-admin');
-}
-    </script> 
+        let correct = 0;
+
+        currentExamQuestions.forEach((q, i) => {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selected && parseInt(selected.value) === q.c) {
+                correct++;
+            }
+        });
+
+        const total = currentExamQuestions.length;
+        const score = Math.round((correct / total) * 100);
+        const passed = score >= 90;
+
+        if (examRequestId) {
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    action: 'submitResult',
+                    id: examRequestId,
+                    examId: localStorage.getItem('currentExamId') || '',
+                    result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
+                })
+            })
+            .then(() => {
+                examRequestId = null;
+                localStorage.removeItem('currentExamId');
+            });
+        }
+
+        document.getElementById('result-score').innerText = score + '%';
+        document.getElementById('result-score').style.color = passed ? '#16a34a' : '#dc2626';
+        document.getElementById('result-verdict').innerText = passed ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
+        document.getElementById('result-verdict').style.color = passed ? '#16a34a' : '#dc2626';
+
+        showScreen('screen-result');
+    }
+
+    // --- ВОССТАНОВЛЕНИЕ ---
+    if (currentUser) {
+        loadAdminPanel();
+        showScreen('screen-admin');
+    }
+
+    // Если после перезагрузки остался выбранный экзамен — восстановим объект
+    const savedExamId = localStorage.getItem('currentExamId');
+    if (savedExamId) {
+        selectedExam = EXAMS.find(e => e.id === savedExamId) || null;
+    }
+
+    // Отрисовать список экзаменов заранее (на случай, если экран уже открыт)
+    renderExamsList();
+    </script>
 </body>
 </html>
