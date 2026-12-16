@@ -728,6 +728,8 @@ function startChecking() {
 }
 
 function checkAccess() {
+    console.log('MY REQ =', myReq);
+    console.log('examId =', myReq.examId, 'localStorage =', localStorage.getItem('currentExamId'));
     fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
     .then(res => res.json())
     .then(requests => {
@@ -819,6 +821,7 @@ const EXAM_QUESTIONS = {
 };
 
 function startExam(examId) {
+    console.log('startExam получил:', examId, 'есть банк?', !!(examId && EXAM_QUESTIONS[examId]));
     document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
     showScreen('screen-exam-questions');
 
@@ -944,6 +947,7 @@ function openExamRequest(exam) {
 }
 
 function requestDeptAccess() {
+    console.log('SEND examId =', selectedExam.id);
     const name = document.getElementById('dept-exam-name').value.trim();
     const stat = document.getElementById('dept-exam-static').value.trim();
 
