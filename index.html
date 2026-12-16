@@ -678,6 +678,7 @@ let examRequestId = null;
 let checkInterval = null;
 
 function requestAccess() {
+    localStorage.removeItem('currentExamId');
     const name = document.getElementById('exam-name').value;
     const stat = document.getElementById('exam-static').value;
 
@@ -737,7 +738,7 @@ function checkAccess() {
             examRequestId = currentRequestId;
             currentRequestId = null;
 
-            const examId = myReq.examId || localStorage.getItem('currentExamId') || 'ok_intro';
+            const examId = myReq.examId || localStorage.getItem('currentExamId') || '';
             startExam(examId);
         }
     });
@@ -801,14 +802,34 @@ const questionsDB = [
     // ... Добавь остальные 23 вопроса сюда ...
     // Для примера я добавил только 2, ты просто копируешь структуру и меняешь текст
 ];
+const EXAM_QUESTIONS = {
+    ok_intro: [
+        // { q: "Текст вопроса", o: ["Вариант 1", "Вариант 2", "Вариант 3"], c: 0 },
+        // c — индекс правильного ответа (0, 1 или 2)
+    ],
+    osm_intro: [
+        // сюда вопросы для ОСМП
+    ],
+    omk_intro: [
+        // сюда вопросы для ОМК
+    ],
+    ab_intro: [
+        // сюда вопросы для АБ
+    ]
+};
 
 function startExam(examId) {
     document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
     showScreen('screen-exam-questions');
 
-    // Пока вопросы одинаковые для всех отделов.
-    // Если позже захочешь разные — сделай EXAM_QUESTIONS[examId] и бери оттуда.
-    currentExamQuestions = [...questionsDB].sort(() => Math.random() - 0.5);
+    // Если examId передан и для него есть банк — берём его.
+    // Если examId не передан (старый экзамен) — берём questionsDB.
+    let bank = questionsDB;
+    if (examId && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0) {
+        bank = EXAM_QUESTIONS[examId];
+    }
+
+    currentExamQuestions = [...bank].sort(() => Math.random() - 0.5);
 
     const form = document.getElementById('exam-form');
     form.innerHTML = '';
