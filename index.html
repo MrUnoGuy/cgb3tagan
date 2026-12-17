@@ -471,10 +471,10 @@
         <h3>История сдачи экзаменов</h3>
         <table>
             <thead>
-                <tr><th>Имя</th><th>Статик</th><th>Результат</th><th>Вердикт</th><th>Дата</th></tr>
+                <tr><th>Имя</th><th>Статик</th><th>Экзамен</th><th>Результат</th><th>Вердикт</th><th>Дата</th></tr>
             </thead>
             <tbody id="history-table">
-            <!-- Сюда скрипт добавит историю -->
+        <!-- Сюда скрипт добавит историю -->
             </tbody>
         </table>
     </div>
@@ -652,36 +652,48 @@
         renderAccounts();
     }
 
-    function renderHistoryFromServer() {
-        const tbody = document.getElementById('history-table');
-        tbody.innerHTML = '<tr><td colspan="5">Загрузка...</td></tr>';
+    // Человекочитаемые названия экзаменов
+const EXAM_TITLES = {
+    "": "Интернатура (итоговый)",
+    "ok_intro": "Вступительный | ОК",
+    "osm_intro": "Вступительный | ОСМП",
+    "omk_intro": "Вступительный | ОМК",
+    "ab_intro": "Вступительный | АБ"
+};
 
-        fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
-        .then(res => res.json())
-        .then(history => {
-            tbody.innerHTML = '';
-            if (!Array.isArray(history) || !history.length) {
-                tbody.innerHTML = '<tr><td colspan="5">Результатов пока нет</td></tr>';
-                return;
-            }
-            history.forEach(record => {
-                const failed = record.result.includes('НЕ СДАНО');
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${record.name}</td>
-                    <td>${record.static}</td>
-                    <td><b>${record.result}</b></td>
-                    <td style="color: ${failed ? '#dc2626' : '#16a34a'}">${failed ? 'НЕ СДАНО' : 'СДАНО'}</td>
-                    <td>${record.date}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        })
-        .catch(err => {
-            console.error(err);
-            tbody.innerHTML = '<tr><td colspan="5">Ошибка соединения</td></tr>';
+function renderHistoryFromServer() {
+    const tbody = document.getElementById('history-table');
+    tbody.innerHTML = '<tr><td colspan="6">Загрузка...</td></tr>';
+
+    fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
+    .then(res => res.json())
+    .then(history => {
+        tbody.innerHTML = '';
+        if (!Array.isArray(history) || !history.length) {
+            tbody.innerHTML = '<tr><td colspan="6">Результатов пока нет</td></tr>';
+            return;
+        }
+        history.forEach(record => {
+            const failed = record.result.includes('НЕ СДАНО');
+            const examId = record.examId || '';
+            const examLabel = EXAM_TITLES[examId] || examId;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${record.name}</td>
+                <td>${record.static}</td>
+                <td>${examLabel}</td>
+                <td><b>${record.result}</b></td>
+                <td style="color: ${failed ? '#dc2626' : '#16a34a'}">${failed ? 'НЕ СДАНО' : 'СДАНО'}</td>
+                <td>${record.date}</td>
+            `;
+            tbody.appendChild(tr);
         });
-    }
+    })
+    .catch(err => {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="6">Ошибка соединения</td></tr>';
+    });
+}
 
     // --- ЗАПРОС ДОСТУПА (СТАРЫЙ ЭКЗАМЕН — ИНТЕРНАТУРА) ---
     let currentRequestId = localStorage.getItem('currentRequestId') || null;
