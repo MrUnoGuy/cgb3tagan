@@ -696,36 +696,36 @@ function renderHistoryFromServer() {
     //         return;
     //     }
 
-        // Старый экзамен — examId пустой (итоговый из интернатуры)
-        localStorage.removeItem('currentExamId');
-        selectedExam = null;
+    //     // Старый экзамен — examId пустой (итоговый из интернатуры)
+    //     localStorage.removeItem('currentExamId');
+    //     selectedExam = null;
 
-        document.getElementById('access-status').innerText = 'Отправка заявки...';
+    //     document.getElementById('access-status').innerText = 'Отправка заявки...';
 
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-                action: 'sendRequest',
-                name: name,
-                static: stat,
-                examId: ''
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.status === 'success') {
-                currentRequestId = data.id;
-                localStorage.setItem('currentRequestId', currentRequestId);
-                showScreen('screen-waiting');
-                startChecking();
-            }
-        })
-        .catch(err => {
-            console.error(err);
-            document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
-        });
-    
+    //     fetch(GOOGLE_SCRIPT_URL, {
+    //         method: 'POST',
+    //         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    //         body: new URLSearchParams({
+    //             action: 'sendRequest',
+    //             name: name,
+    //             static: stat,
+    //             examId: ''
+    //         })
+    //     })
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         if (data.status === 'success') {
+    //             currentRequestId = data.id;
+    //             localStorage.setItem('currentRequestId', currentRequestId);
+    //             showScreen('screen-waiting');
+    //             startChecking();
+    //         }
+    //     })
+    //     .catch(err => {
+    //         console.error(err);
+    //         document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
+    //     });
+    // }
 
     function startChecking() {
         if (checkInterval) return;
