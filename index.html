@@ -145,10 +145,6 @@
                 <h3>📋 Памятка</h3>
                 <p>Устав, ЦП и инструкции</p>
             </div>
-            <div class="card" onclick="showScreen('screen-exam-start')">
-                <h3>📝 Экзамен</h3>
-                <p>25 вопросов, итог интернатуры</p>
-            </div>
             <div class="card" onclick="showScreen('screen-login')">
                 <h3>🔐 Панель ОК</h3>
                 <p>Для сотрудников отдела кадров</p>
@@ -367,20 +363,6 @@
         </div>
 
     <!-- ЭКРАН 4: ЭКЗАМЕН (ЗАПРОС ДОСТУПА) -->
-    <div id="screen-exam-start" class="screen">
-        <h2>Запрос доступа к экзамену</h2>
-        <div class="input-group">
-            <label>Ваше Имя и Фамилия</label>
-            <input type="text" id="exam-name" placeholder="Иван Иванов">
-        </div>
-        <div class="input-group">
-            <label>Статик (IC)</label>
-            <input type="text" id="exam-static" placeholder="123-456">
-        </div>
-        <button class="btn btn-blue" onclick="requestAccess()">Запросить доступ</button>
-        <p id="access-status" style="margin-top: 15px; font-weight: bold; color: var(--accent-yellow);"></p>
-        <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
-    </div>
         <!-- ЭКРАН 4.5: ОЖИДАНИЕ ОДОБРЕНИЯ -->
     <div id="screen-waiting" class="screen">
         <h2>Заявка отправлена</h2>
@@ -659,7 +641,8 @@ const EXAM_TITLES = {
     "osm_intro": "Вступительный | ОСМП",
     "omk_intro": "Вступительный | ОМК",
     "ab_intro": "Вступительный | АБ",
-    "vsp_farm": "Промежуточный. Интернатура"
+    "vsp_farm": "Промежуточный | Интернатура",
+    "intern_final": "Итоговый | Интернатура"
 };
 
 function renderHistoryFromServer() {
@@ -701,17 +684,17 @@ function renderHistoryFromServer() {
     let examRequestId = null;
     let checkInterval = null;
 
-    function requestAccess() {
-        const name = document.getElementById('exam-name').value;
-        const stat = document.getElementById('exam-static').value;
+    // function requestAccess() {
+    //     const name = document.getElementById('exam-name').value;
+    //     const stat = document.getElementById('exam-static').value;
 
-        if (!name || !stat) return alert('Заполните ФИО и Статик!');
+    //     if (!name || !stat) return alert('Заполните ФИО и Статик!');
 
-        if (currentRequestId) {
-            showScreen('screen-waiting');
-            startChecking();
-            return;
-        }
+    //     if (currentRequestId) {
+    //         showScreen('screen-waiting');
+    //         startChecking();
+    //         return;
+    //     }
 
         // Старый экзамен — examId пустой (итоговый из интернатуры)
         localStorage.removeItem('currentExamId');
@@ -796,8 +779,11 @@ function renderHistoryFromServer() {
     }
 
     // --- ВОПРОСЫ ---
-    // Старый банк — итоговый экзамен из интернатуры
-    const questionsDB = [
+
+    // Банки вопросов для вступительных экзаменов по отделам.
+    // ЗАГЛУШКИ — замени содержимое на свои вопросы в формате { q, o: [], c }.
+    const EXAM_QUESTIONS = {
+        intern_final: [
         { q: "Чем оказывается ПМП?", o: ["Дефибриллятором", "Перикисью", "Обезболом"], c: 0 },
         { q: "Кому приорететнее оказывать ПМП?", o: ["Силовые структуры", "Граждане", "Криминальные структуры"], c: 0 },
         { q: "При оказании ПМП на вас направляют оружием, вами действия?", o: ["Продолжу оказывать ПМП", "Подчинюсь людям с оружием", "Начну бить кулаком людей с оружием"], c: 1 },
@@ -823,11 +809,7 @@ function renderHistoryFromServer() {
         { q: "Какие должности НЕ относятся к младшему-среднему составу?", o: ["Ординатор и врач высшей категории", "Водитель скорой помощи, фармацевт, санитар и фельдшер", "Главврач, заместитель главного врача, заведующий отделением и заместитель заведующего отделением"], c: 2 },
         { q: "Если в отчёности по таблеткам последнее сообщение 191-200, то как вы напишите?", o: ["0-10", "201-210", "*статик* 201-210"], c: 1 },
         { q: "Какой тип счёта в отчёности?", o: ["Общий", "Личный", "Общий + статик"], c: 0 }
-    ];
-
-    // Банки вопросов для вступительных экзаменов по отделам.
-    // ЗАГЛУШКИ — замени содержимое на свои вопросы в формате { q, o: [], c }.
-    const EXAM_QUESTIONS = {
+    ],
         ok_intro: [
     {
         q: "Чем занимается отдел кадров?",
@@ -1431,6 +1413,7 @@ function renderHistoryFromServer() {
         { id: "osm_intro", title: "Вступительный экзамен | ОСМП", dept: "Отделение скорой медицинской помощи (ОСМП)" },
         { id: "omk_intro", title: "Вступительный экзамен | ОМК",  dept: "Отдел медицинской комиссии (ОМК)" },
         { id: "ab_intro",  title: "Вступительный экзамен | АБ",   dept: "Администрация больницы (АБ)" },
+        { id: "intern_final", title: "Итоговый экзамен | И", dept: "Интернатура" },
         { id: "vsp_farm", title: "Промежуточный экзамен | И", dept: "Интернатура"}
     ];
 
@@ -1543,9 +1526,14 @@ function renderHistoryFromServer() {
         document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
         showScreen('screen-exam-questions');
 
-        let bank = questionsDB;
-        if (examId && typeof EXAM_QUESTIONS !== 'undefined' && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0) {
-            bank = EXAM_QUESTIONS[examId];
+        const bank = (examId && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0)
+            ? EXAM_QUESTIONS[examId]
+            : [];
+
+        if (!bank.length) {
+            alert('Банк вопросов для этого экзамена не найден.');
+            showScreen('screen-departments');
+            return;
         }
 
         currentExamQuestions = [...bank].sort(() => Math.random() - 0.5);
