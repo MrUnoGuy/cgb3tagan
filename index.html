@@ -1523,7 +1523,6 @@ function renderHistoryFromServer() {
 
     // --- ЗАПУСК ЭКЗАМЕНА ---
     function startExam(examId) {
-        document.getElementById('access-status').innerText = 'Доступ получен! Запуск...';
         showScreen('screen-exam-questions');
 
         const bank = (examId && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0)
