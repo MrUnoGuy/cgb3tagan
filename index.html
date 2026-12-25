@@ -474,13 +474,6 @@
     // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz67OlIcWqEY0QZXpEcNpDqYLdh_CeSt8gcVjHLFJueZF_gXERWiEgzywe016n_fT7N/exec";
 
-    if (!localStorage.getItem('okUsers')) {
-        const defaultUsers = [
-            { login: 'admin', pass: 'cgbroot-role3', role: 'root' }, // Начальство
-            { login: 'staff', pass: 'staff123', role: 'staff' }      // Сотрудник
-        ];
-        localStorage.setItem('okUsers', JSON.stringify(defaultUsers));
-    }
 
     // Хранилище заявок и текущей сессии
     let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
@@ -513,22 +506,32 @@
 
     // --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
     function login() {
-        const u = document.getElementById('login-user').value;
-        const p = document.getElementById('login-pass').value;
+    const u = document.getElementById('login-user').value.trim();
+    const p = document.getElementById('login-pass').value;
 
-        const users = JSON.parse(localStorage.getItem('okUsers'));
-        const found = users.find(user => user.login === u && user.pass === p);
+    if (!u || !p) return alert('Заполните логин и пароль!');
 
-        if (found) {
-            currentUser = found;
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ action: 'login', login: u, pass: p })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.status === 'success') {
+            currentUser = { login: data.login, role: data.role };
             localStorage.setItem('currentSession', JSON.stringify(currentUser));
             loadAdminPanel();
             showScreen('screen-admin');
         } else {
-            alert('Неверный логин или пароль!');
+            alert(data.message || 'Неверный логин или пароль!');
         }
-    }
-
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Ошибка соединения с сервером.');
+    });
+}
     function logout() {
         currentUser = null;
         localStorage.removeItem('currentSession');
@@ -591,53 +594,86 @@
     }
 
     function renderAccounts() {
-        const tbody = document.getElementById('accounts-table');
-        tbody.innerHTML = '';
-        const users = JSON.parse(localStorage.getItem('okUsers'));
+    const tbody = document.getElementById('accounts-table');
+    tbody.innerHTML = '<tr><td colspan="3">Загрузка...</td></tr>';
 
-        users.forEach((u, index) => {
+    fetch(`${GOOGLE_SCRIPT_URL}?action=getAccounts`)
+    .then(r => r.json())
+    .then(accounts => {
+        tbody.innerHTML = '';
+        if (!Array.isArray(accounts) || !accounts.length) {
+            tbody.innerHTML = '<tr><td colspan="3">Аккаунтов нет</td></tr>';
+            return;
+        }
+        accounts.forEach(u => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td>${u.login}</td>
                 <td>${u.role === 'root' ? 'Начальство' : 'Сотрудник'}</td>
                 <td>
-                    ${u.login !== 'admin' ? `<button onclick="deleteAccount('${u.login}')" style="background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Удалить</button>` : '—'}
+                    ${u.login !== 'admin'
+                        ? `<button onclick="deleteAccount('${u.login}')" style="background:#dc2626;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;">Удалить</button>`
+                        : '—'}
                 </td>
             `;
             tbody.appendChild(tr);
         });
-    }
+    })
+    .catch(err => {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="3">Ошибка соединения</td></tr>';
+    });
+}
 
     function deleteAccount(loginToDelete) {
-        if (currentUser.role !== 'root') return;
-        if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
+    if (currentUser.role !== 'root') return;
+    if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
 
-        let users = JSON.parse(localStorage.getItem('okUsers'));
-        users = users.filter(u => u.login !== loginToDelete);
-        localStorage.setItem('okUsers', JSON.stringify(users));
-
-        renderAccounts();
-    }
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ action: 'deleteAccount', login: loginToDelete })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.status === 'success') renderAccounts();
+        else alert(data.message || 'Не удалось удалить');
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Ошибка соединения');
+    });
+}
 
     function createStaffAccount() {
-        if (currentUser.role !== 'root') return;
+    if (currentUser.role !== 'root') return;
 
-        const login = document.getElementById('new-user').value;
-        const pass = document.getElementById('new-pass').value;
+    const login = document.getElementById('new-user').value.trim();
+    const pass = document.getElementById('new-pass').value;
 
-        if (!login || !pass) return alert('Заполните все поля!');
+    if (!login || !pass) return alert('Заполните все поля!');
 
-        const users = JSON.parse(localStorage.getItem('okUsers'));
-        if (users.find(u => u.login === login)) return alert('Такой логин уже есть!');
-
-        users.push({ login, pass, role: 'staff' });
-        localStorage.setItem('okUsers', JSON.stringify(users));
-
-        alert('Аккаунт создан!');
-        document.getElementById('new-user').value = '';
-        document.getElementById('new-pass').value = '';
-        renderAccounts();
-    }
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ action: 'createAccount', login: login, pass: pass })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('Аккаунт создан!');
+            document.getElementById('new-user').value = '';
+            document.getElementById('new-pass').value = '';
+            renderAccounts();
+        } else {
+            alert(data.message || 'Не удалось создать');
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Ошибка соединения');
+    });
+}
 
     // Человекочитаемые названия экзаменов
 const EXAM_TITLES = {
