@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,11 +59,28 @@
             box-sizing: border-box;
         }
 
-        .btn-blue { border: 3px solid var(--accent-blue); box-shadow: 0 0 15px rgba(0, 191, 255, 0.3); }
-        .btn-blue:hover { background: rgba(0, 191, 255, 0.2); box-shadow: 0 0 30px rgba(0, 191, 255, 0.8); transform: scale(1.02); }
-        
-        .btn-yellow { border: 3px solid var(--accent-yellow); color: var(--accent-yellow); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
-        .btn-yellow:hover { background: rgba(255, 215, 0, 0.2); box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); transform: scale(1.02); }
+        .btn-blue {
+            border: 3px solid var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+        }
+
+        .btn-blue:hover {
+            background: rgba(0, 191, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.8);
+            transform: scale(1.02);
+        }
+
+        .btn-yellow {
+            border: 3px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-yellow:hover {
+            background: rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            transform: scale(1.02);
+        }
 
         /* --- ЭКРАНЫ --- */
         .screen {
@@ -77,23 +95,59 @@
             animation: fadeIn 0.4s ease-in-out;
         }
 
-        .active { display: flex; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .active {
+            display: flex;
         }
 
-        h1, h2 { text-align: center; color: var(--text-color); }
-        h1 { font-size: 3rem; margin-bottom: 5px; }
-        h2 { font-size: 2rem; margin-bottom: 30px; color: var(--accent-blue); }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-blue);
+        }
 
         /* --- ГЛАВНЫЙ ЭКРАН --- */
-        .main-header { text-align: center; margin-bottom: 50px; }
-        .main-header p { font-size: 1.2rem; color: #888; }
+        .main-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-header p {
+            font-size: 1.2rem;
+            color: #888;
+        }
 
         /* --- КАРТОЧКИ --- */
-        .card-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; }
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -101,31 +155,86 @@
             padding: 20px;
             width: 250px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
             cursor: pointer;
             transition: transform 0.3s;
         }
-        .card:hover { transform: translateY(-5px); }
-        .card h3 { color: var(--accent-blue); margin-top: 0; }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            margin-top: 0;
+        }
 
         /* --- ФОРМЫ И ТАБЛИЦЫ --- */
-        .input-group { display: flex; flex-direction: column; margin-bottom: 15px; width: 100%; max-width: 400px; }
-        .input-group label { font-weight: bold; margin-bottom: 5px; }
-        .input-group input, .input-group select {
-            padding: 12px; border-radius: 8px; border: 2px solid var(--border-color);
-            background: var(--bg-color); color: var(--text-color); font-size: 1rem; font-family: inherit;
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            font-family: inherit;
         }
 
         /* --- ПАНЕЛЬ УПРАВЛЕНИЯ --- */
-        .admin-panel { background: var(--card-bg); padding: 20px; border-radius: 16px; width: 100%; margin-top: 20px; border: 1px solid var(--border-color); }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 10px; border-bottom: 1px solid var(--border-color); text-align: left; }
-        th { color: var(--accent-blue); }
-        
+        .admin-panel {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 16px;
+            width: 100%;
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            color: var(--accent-blue);
+        }
+
         /* Переключатель темы */
-        .theme-toggle { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 1.5rem; background: none; border: none; color: var(--text-color); }
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+        }
     </style>
 </head>
+
 <body>
 
     <!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕМ -->
@@ -154,7 +263,8 @@
                 <h3>🎓 Экзамены</h3>
                 <p>Проверка знаний</p>
             </div>
-            <a class="card" href="https://mrunoguy.github.io/cgb33/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit;">
+            <a class="card" href="https://mrunoguy.github.io/cgb33/" target="_blank" rel="noopener noreferrer"
+                style="text-decoration:none; color:inherit;">
                 <h3>🩺 Пульс | База знаний</h3>
                 <p>Справочник врача для новичков</p>
             </a>
@@ -164,13 +274,13 @@
 
 
     <!-- ЭКРАН: СПИСОК ЭКЗАМЕНОВ ДЛЯ ОТДЕЛОВ -->
-<div id="screen-departments" class="screen">
-    <h2>Экзамены для отделов</h2>
-    <div id="exams-list" style="width: 100%; max-width: 600px;"></div>
-    <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
-</div>
+    <div id="screen-departments" class="screen">
+        <h2>Экзамены для отделов</h2>
+        <div id="exams-list" style="width: 100%; max-width: 600px;"></div>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')">← На главную</button>
+    </div>
 
-<!-- ЭКРАН: ФОРМА ЗАПРОСА ДОСТУПА К ЭКЗАМЕНУ -->
+    <!-- ЭКРАН: ФОРМА ЗАПРОСА ДОСТУПА К ЭКЗАМЕНУ -->
     <div id="screen-exam-request" class="screen">
         <h2 id="exam-request-title">Запрос доступа к экзамену</h2>
         <p id="exam-request-subtitle" style="color: #888; font-size: 1.1rem;"></p>
@@ -187,34 +297,40 @@
         <p id="dept-access-status" style="margin-top: 15px; font-weight: bold; color: var(--accent-yellow);"></p>
         <button class="btn btn-yellow" onclick="showScreen('screen-departments')">← К списку экзаменов</button>
     </div>
-    
+
     <!-- ЭКРАН 2: ЛЕКЦИЯ -->
     <div id="screen-lecture" class="screen">
         <h2>Вступительная лекция</h2>
         <div style="max-width: 800px; text-align: left; font-size: 1.2rem; line-height: 1.6;">
             <h2 id="intro">1. Вступление</h2>
-            <p>Добро пожаловать в Центральную городскую больницу №3! Эта лекция создана для того, чтобы вы понимали, как устроена наша больница, какие здесь правила и как нужно себя вести, чтобы не получить выговор и приносить пользу людям.</p>
-            <p><strong>Зачем это нужно?</strong> Потому что больница — это не просто место, где мы лечим людей. Это сложный механизм, где каждый сотрудник должен четко выполнять свою работу.</p>
-    
-            <strong>Важно:</strong> Незнание Устава не освобождает вас от ответственности. После прочтения этой лекции вы обязаны сдать экзамен.
+            <p>Добро пожаловать в Центральную городскую больницу №3! Эта лекция создана для того, чтобы вы понимали, как
+                устроена наша больница, какие здесь правила и как нужно себя вести, чтобы не получить выговор и
+                приносить пользу людям.</p>
+            <p><strong>Зачем это нужно?</strong> Потому что больница — это не просто место, где мы лечим людей. Это
+                сложный механизм, где каждый сотрудник должен четко выполнять свою работу.</p>
+
+            <strong>Важно:</strong> Незнание Устава не освобождает вас от ответственности. После прочтения этой лекции
+            вы обязаны сдать экзамен.
 
             <h2 id="hierarchy">2. Иерархия и структура</h2>
             <p>В больнице строгая иерархия. Вы обязаны подчиняться тем, кто выше вас по должности.</p>
-    
+
             <h3>Высшее руководство:</h3>
             <ul>
-                <li><strong>Главный врач (ГВ)</strong> — высшее должностное лицо. Ему подчиняются все без исключения.</li>
+                <li><strong>Главный врач (ГВ)</strong> — высшее должностное лицо. Ему подчиняются все без исключения.
+                </li>
                 <li><strong>Заместитель Главного врача (ЗГВ)</strong> — помогает ГВ и замещает его в отсутствие.</li>
             </ul>
-    
+
             <h3>Старший состав:</h3>
             <ul>
                 <li><strong>Заведующий отделением (ЗО)</strong> — руководит отделом.</li>
                 <li><strong>Заместитель заведующего (ЗЗО)</strong> — помогает ЗО.</li>
             </ul>
-    
+
             <h3>Остальные должности:</h3>
-            <p>Врачи (высшей, первой, второй категории), врач-специалист, ординатор, фельдшер, санитар, фармацевт, водитель скорой помощи.</p>
+            <p>Врачи (высшей, первой, второй категории), врач-специалист, ординатор, фельдшер, санитар, фармацевт,
+                водитель скорой помощи.</p>
 
             <h2 id="schedule">3. График работы</h2>
             <p>Наше учреждение работает по следующему графику:</p>
@@ -227,8 +343,9 @@
             </ul>
 
             <h2 id="duties">4. Обязанности и запреты (Кратко)</h2>
-            <p><strong>Вы обязаны:</strong> соблюдать устав, заботиться о репутации больницы, носить форму, иметь медкарту, выполнять поручения руководства.</p>
-    
+            <p><strong>Вы обязаны:</strong> соблюдать устав, заботиться о репутации больницы, носить форму, иметь
+                медкарту, выполнять поручения руководства.</p>
+
             <p><strong>Вам запрещено:</strong></p>
             <ul>
                 <li>Спать в неположенных местах (и в машинах скорой помощи более 5 минут).</li>
@@ -238,156 +355,189 @@
                 <li>Игнорировать рацию и вызовы.</li>
                 <li>Использовать музыкальные колонки на территории больницы.</li>
             </ul>
-            <strong>Важно:</strong> оспорить выданное дисциплинарное взыскание вы можете, обратившись к главврачу и зам. главврачу.
+            <strong>Важно:</strong> оспорить выданное дисциплинарное взыскание вы можете, обратившись к главврачу и зам.
+            главврачу.
             <h2 id="radio">5. Правила связи (Рация)</h2>
-            <p>Рация — это ваш главный рабочий инструмент. Используйте <strong>тен-коды</strong> для передачи информации.</p>
+            <p>Рация — это ваш главный рабочий инструмент. Используйте <strong>тен-коды</strong> для передачи
+                информации.</p>
 
-            <strong>Запрещено в рации:</strong> материться, кричать, засорять эфир, обсуждать политику, религию или личные проблемы. Также запрещена продажа чего-либо через рацию.
+            <strong>Запрещено в рации:</strong> материться, кричать, засорять эфир, обсуждать политику, религию или
+            личные проблемы. Также запрещена продажа чего-либо через рацию.
 
             <h2 id="otdeli">6. Отделы и их обязанности</h2>
             <p>В нашей больнице есть 4 отдела, и у каждого свои обязанности:</p>
             <ul>
-                <li><strong>Администрация больницы(АБ)</strong>:  занимается проверками внутри фракции и смотрит за её порядком</li>
-                <li><strong>Отдел кадров(ОК)</strong>:  занимается собеседованиями, аттестациями и принятием курсантов на работу.</li>
-                <li><strong>Отдел медицинской комиссии (ОМК)</strong>:  оказывает общую медицинскую помощь населению</li>
-                <li><strong>Отделение скорой медицинской помощи(ОСМП)</strong>:  работает по вызовам на автомобилях скорой помощи, с целью оказания медицинской помощи, перевозке лиц, которым требуется госпитализация.</li>
+                <li><strong>Администрация больницы(АБ)</strong>: занимается проверками внутри фракции и смотрит за её
+                    порядком</li>
+                <li><strong>Отдел кадров(ОК)</strong>: занимается собеседованиями, аттестациями и принятием курсантов на
+                    работу.</li>
+                <li><strong>Отдел медицинской комиссии (ОМК)</strong>: оказывает общую медицинскую помощь населению</li>
+                <li><strong>Отделение скорой медицинской помощи(ОСМП)</strong>: работает по вызовам на автомобилях
+                    скорой помощи, с целью оказания медицинской помощи, перевозке лиц, которым требуется госпитализация.
+                </li>
             </ul>
 
 
-            <strong>Перевод:</strong> стажировка при переводе между отделами - три дня. 
-            <strong>Академия:</strong> подразделение отдела кадров. Есть 5 дней для прохождения академии. Срок может быть продлён.
+            <strong>Перевод:</strong> стажировка при переводе между отделами - три дня.
+            <strong>Академия:</strong> подразделение отдела кадров. Есть 5 дней для прохождения академии. Срок может
+            быть продлён.
 
             <h2 id="otchetnost">7. Отчётность</h2>
-            <p> Отчётность - самое важное, что требуется делать при каждом выданном препарате или справке. Правила отчётности:</p>
+            <p> Отчётность - самое важное, что требуется делать при каждом выданном препарате или справке. Правила
+                отчётности:</p>
             <ul>
                 <li>На скрине должна быть <strong>бодикамера</strong>. Её можно купить в любом магазине 24\7</li>
-                <li>Также на скрине должно быть видно плашку о премировании. К примеру, у ПМП есть плашка о премировании 2000 рублей, если пациент был успешно спасён</li>
-                <li>Скрины по отчётности выкладываются в спецсвязи в категорию "Работа". Она находится над документооборотом.</li>
+                <li>Также на скрине должно быть видно плашку о премировании. К примеру, у ПМП есть плашка о премировании
+                    2000 рублей, если пациент был успешно спасён</li>
+                <li>Скрины по отчётности выкладываются в спецсвязи в категорию "Работа". Она находится над
+                    документооборотом.</li>
             </ul>
-            <strong>ВАЖНО:</strong> Счёт в каналах отчётности ОБЩИЙ. Нельзя сбивать счёт. Без правильного счёта рапорт на повышение будет отклонён.
+            <strong>ВАЖНО:</strong> Счёт в каналах отчётности ОБЩИЙ. Нельзя сбивать счёт. Без правильного счёта рапорт
+            на повышение будет отклонён.
             Пример: до вас опубликовали сообщение 191-200. Вы должны отправить, при 10-ти скринах, 201-210.
             <br><br>
 
             <h2 id="pmp">8. Основы ПМП (Первой помощи)</h3>
-            <p>Каждый сотрудник должен уметь оказывать первую помощь до приезда профильных специалистов.</p>
-    
-            <h3>Базовые алгоритмы:</h3>
-            <ul>
-                <li>ПМП оказывается <strong>дефибриллятором</strong>.</li>
-                <li>При ПМП относим пострадавшего в <strong>безопасное место </strong>.</li>
-            </ul>
-            <h3> Порядок оказания ПМП: </h3>
-            <ul>
-                <li> Высший порядок - сотрудники силовых структур. Им ПМП оказывается в первую очередь </li>
-                <li> После оказания ПМП сотрудникам, требуется оказать помощь гражданским лицам </li>
-                <li> Преступники - низший приоритет. Им ПМП оказывается только под надзором и разрешением сотрудников силовых структур</li>
-            </ul>
-            <p><storng>Важно</storng></p>
-            <ul>
-                <li>Системно оказывается ПМП так: Нажимаете "Е" (или другую вашу забинденную кнопку) -> Нажимаете "Предложения" (1) и там будет "Использовать дефибриллятор". Нажимаете, и лечите.</li>
-                <li>Дефибилляторы у ЦГБ№3 системно бесконечные, со склада брать не треубется!</li>
-            </ul>
-            <h2 id="postavki">9. Правила поставок</h2> 
-                <strong>Нельзя на поставках:</strong> Выходить за оранжевую линию, нарушать правило ПГ, рисковать собой, оказывать ПМП в небезопасном месте, использовать транспорт во время поставки. Если на вас направили оружие, подчиняйтесь указаниям людей с оружием.
-            <h3>Матовозки имеют такие фракции, как:</h3>
-            <ul>
-                <li>ЦГБ№3 и ЦГБ№7</li>
-                <li>ФСО</li>
-                <li>ВС РФ</li>
-            </ul>    
-            <p> На поставки, как и на выезды, самостоятельно разрешено ездить с должности "Санитар". Исключение: вместе со старшим составом</p>
-                <strong>Важно:</strong> На поставке должно быть минимум 20 сотрудников от силовых стркутур.
-            <h2 id="postavki-matka">10. Правила для водителей матовозки: </h2> 
-            <ul>
-                <li> При поступлении информации в рации о приближающемся перекрытии, вы не разворачиваетесь, едете дальше</li>
-                <li> Матовозка должна ехать только по асфальтированным или грунтовым дорогам</li>
-                <li> Запрещено останавливать матовозку у крайма при наличии сопровождения. При нём вы ждёте конца перестрелки. Если же вы один, и есть угроза оружием - отдаёте матовозку крайму</li>
-            </ul>
-            <p>Перекрытие: </p>
-            <ul>
-                <li> Состоит не менее чем из 4-х машин</li>
-                <li> Дорожное полотно перекрыто полностью</li>
-            </ul>
+                <p>Каждый сотрудник должен уметь оказывать первую помощь до приезда профильных специалистов.</p>
 
-           <strong>Перекрытием не может быть:</strong> Вертолёт, фура, мототранспорт
-            <h2 id="ten-code">11. Тен-коды: </h2> 
-            <p> Тен-коды нужны для быстрой, чёткой и понятной связи, когда словесный ответ занимает много времени или плохо слышен</p>
-            <ul>
-                <li> 10-0 - Отмена, отбой </li>
-                <li> 10-1 - Врача-терапевта\нарколога в холл </li>
-                <li> 10-4 - Принято, понял </li>
-                <li> 10-5 - Сбор в холле на поставку </li>
-                <li> 10-6 - Занят, ожидайте </li>
-                <li> 10-8 - Общий сбор + место </li>
-                <li> 10-20 - Запрос местоположения </li>
-            </ul>
-    
-    
-            <br><br>
+                <h3>Базовые алгоритмы:</h3>
+                <ul>
+                    <li>ПМП оказывается <strong>дефибриллятором</strong>.</li>
+                    <li>При ПМП относим пострадавшего в <strong>безопасное место </strong>.</li>
+                </ul>
+                <h3> Порядок оказания ПМП: </h3>
+                <ul>
+                    <li> Высший порядок - сотрудники силовых структур. Им ПМП оказывается в первую очередь </li>
+                    <li> После оказания ПМП сотрудникам, требуется оказать помощь гражданским лицам </li>
+                    <li> Преступники - низший приоритет. Им ПМП оказывается только под надзором и разрешением
+                        сотрудников силовых структур</li>
+                </ul>
+                <p>
+                    <storng>Важно</storng>
+                </p>
+                <ul>
+                    <li>Системно оказывается ПМП так: Нажимаете "Е" (или другую вашу забинденную кнопку) -> Нажимаете
+                        "Предложения" (1) и там будет "Использовать дефибриллятор". Нажимаете, и лечите.</li>
+                    <li>Дефибилляторы у ЦГБ№3 системно бесконечные, со склада брать не треубется!</li>
+                </ul>
+                <h2 id="postavki">9. Правила поставок</h2>
+                <strong>Нельзя на поставках:</strong> Выходить за оранжевую линию, нарушать правило ПГ, рисковать собой,
+                оказывать ПМП в небезопасном месте, использовать транспорт во время поставки. Если на вас направили
+                оружие, подчиняйтесь указаниям людей с оружием.
+                <h3>Матовозки имеют такие фракции, как:</h3>
+                <ul>
+                    <li>ЦГБ№3 и ЦГБ№7</li>
+                    <li>ФСО</li>
+                    <li>ВС РФ</li>
+                </ul>
+                <p> На поставки, как и на выезды, самостоятельно разрешено ездить с должности "Санитар". Исключение:
+                    вместе со старшим составом</p>
+                <strong>Важно:</strong> На поставке должно быть минимум 20 сотрудников от силовых стркутур.
+                <h2 id="postavki-matka">10. Правила для водителей матовозки: </h2>
+                <ul>
+                    <li> При поступлении информации в рации о приближающемся перекрытии, вы не разворачиваетесь, едете
+                        дальше</li>
+                    <li> Матовозка должна ехать только по асфальтированным или грунтовым дорогам</li>
+                    <li> Запрещено останавливать матовозку у крайма при наличии сопровождения. При нём вы ждёте конца
+                        перестрелки. Если же вы один, и есть угроза оружием - отдаёте матовозку крайму</li>
+                </ul>
+                <p>Перекрытие: </p>
+                <ul>
+                    <li> Состоит не менее чем из 4-х машин</li>
+                    <li> Дорожное полотно перекрыто полностью</li>
+                </ul>
+
+                <strong>Перекрытием не может быть:</strong> Вертолёт, фура, мототранспорт
+                <h2 id="ten-code">11. Тен-коды: </h2>
+                <p> Тен-коды нужны для быстрой, чёткой и понятной связи, когда словесный ответ занимает много времени
+                    или плохо слышен</p>
+                <ul>
+                    <li> 10-0 - Отмена, отбой </li>
+                    <li> 10-1 - Врача-терапевта\нарколога в холл </li>
+                    <li> 10-4 - Принято, понял </li>
+                    <li> 10-5 - Сбор в холле на поставку </li>
+                    <li> 10-6 - Занят, ожидайте </li>
+                    <li> 10-8 - Общий сбор + место </li>
+                    <li> 10-20 - Запрос местоположения </li>
+                </ul>
+
+
+                <br><br>
         </div>
         <div>
-            <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На главную</button>
+            <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На
+                главную</button>
         </div>
     </div>
 
     <!-- ЭКРАН 3: ПАМЯТКА -->
     <div id="screen-memo" class="screen">
-    <h2 id="sprav">Правила выдачи справок от нарколога</h2>
-            <p>Важно: Пациент обязан сдать анализи через специальные колбочки, расположенных в терапевтических кабинетах</p>
-        
-            <p>При выдаче справки врач обязан задать следующие вопросы:</p>
-            <ul>
-                <li>Употребляли ли вы когда-либо наркотические вещества?</li>
-                <li>Есть ли у вас зависимость от алкоголя?</li>
-                <li>Состоите ли вы на учёте у нарколога?</li>
-                <li>Проходили ли вы лечение от зависимостей?</li>
-                <li>Курите ли вы?</li>
-                <li>Принимаете ли вы психотропные препараты без назначения врача?</li>
-                <li>Бывали ли у вас в семье случаи зависимостей?</li>
-            </ul>
-            <h2 id="medki">Правила выдачи медицинских книжек</h2>
-            <p>При выдаче книжки врач обязан задать следующие вопросы:</p>
-            <ul>
-                <li>Есть ли у вас жалобы на здоровье на данный момент?</li>
-                <li>Состоите ли вы на учёте у врача (хронические заболевания)?</li>
-                <li>Принимаете ли вы сейчас какие-либо лекарства?</li>
-                <li>Были ли у вас за последний год операции или травмы?</li>
-                <li>Есть ли аллергические реакции (на лекарства, продукты)?</li>
-                <li>Проходили ли вы флюорографию за последний год?</li>
-                <li>Курите / употребляете алкоголь?</li>
-                <li>Был ли у вас контакт с инфекционными больными за последние недели?</li>
-            </ul>
-            <h2 id="tabl">Правила выдачи таблеток</h2>
-                <p><strong>Важно</strong>: у гражданских всегда спрашивать противопоказания, у сотрудников силовых структур противопоказания не спрашиваем.</p>
-            <p>Если на вопрос гражданина о противопоказаниях он ответил, что противопоказаний нет, вы даёте <strong>глицин</strong></p>
-            <p>Если гражданин ответил иначе, то уточняем противопоказания и выдаём специализированное лекарство</p>
-            <h2 id="proch">Прочие источники</h2>
-            <ol>
-                <li>Устав: <a href="https://docs.google.com/document/d/11l62ciqP916cm6ZXIftawuJv8IJBDcu0rMdKlllwoIU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Тык</a></li>
-                <li>ФЗ-29 "Об охране здоровья": <a href="https://forum.rmrp.ru/threads/federalnyj-zakon-ob-oxrane-zdorovja-no-29-fz-poslednjaja-redakcija.25070" target="_blank" rel="noopener noreferrer">Тык</a></li>
-            </ol>
-            <br><br>
-            <div>
-                <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На главную</button>
-            </div>
+        <h2 id="sprav">Правила выдачи справок от нарколога</h2>
+        <p>Важно: Пациент обязан сдать анализи через специальные колбочки, расположенных в терапевтических кабинетах</p>
+
+        <p>При выдаче справки врач обязан задать следующие вопросы:</p>
+        <ul>
+            <li>Употребляли ли вы когда-либо наркотические вещества?</li>
+            <li>Есть ли у вас зависимость от алкоголя?</li>
+            <li>Состоите ли вы на учёте у нарколога?</li>
+            <li>Проходили ли вы лечение от зависимостей?</li>
+            <li>Курите ли вы?</li>
+            <li>Принимаете ли вы психотропные препараты без назначения врача?</li>
+            <li>Бывали ли у вас в семье случаи зависимостей?</li>
+        </ul>
+        <h2 id="medki">Правила выдачи медицинских книжек</h2>
+        <p>При выдаче книжки врач обязан задать следующие вопросы:</p>
+        <ul>
+            <li>Есть ли у вас жалобы на здоровье на данный момент?</li>
+            <li>Состоите ли вы на учёте у врача (хронические заболевания)?</li>
+            <li>Принимаете ли вы сейчас какие-либо лекарства?</li>
+            <li>Были ли у вас за последний год операции или травмы?</li>
+            <li>Есть ли аллергические реакции (на лекарства, продукты)?</li>
+            <li>Проходили ли вы флюорографию за последний год?</li>
+            <li>Курите / употребляете алкоголь?</li>
+            <li>Был ли у вас контакт с инфекционными больными за последние недели?</li>
+        </ul>
+        <h2 id="tabl">Правила выдачи таблеток</h2>
+        <p><strong>Важно</strong>: у гражданских всегда спрашивать противопоказания, у сотрудников силовых структур
+            противопоказания не спрашиваем.</p>
+        <p>Если на вопрос гражданина о противопоказаниях он ответил, что противопоказаний нет, вы даёте
+            <strong>глицин</strong></p>
+        <p>Если гражданин ответил иначе, то уточняем противопоказания и выдаём специализированное лекарство</p>
+        <h2 id="proch">Прочие источники</h2>
+        <ol>
+            <li>Устав: <a
+                    href="https://docs.google.com/document/d/11l62ciqP916cm6ZXIftawuJv8IJBDcu0rMdKlllwoIU/edit?usp=sharing"
+                    target="_blank" rel="noopener noreferrer">Тык</a></li>
+            <li>ФЗ-29 "Об охране здоровья": <a
+                    href="https://forum.rmrp.ru/threads/federalnyj-zakon-ob-oxrane-zdorovja-no-29-fz-poslednjaja-redakcija.25070"
+                    target="_blank" rel="noopener noreferrer">Тык</a></li>
+        </ol>
+        <br><br>
+        <div>
+            <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На
+                главную</button>
         </div>
+    </div>
 
     <!-- ЭКРАН 4: ЭКЗАМЕН (ЗАПРОС ДОСТУПА) -->
-        <!-- ЭКРАН 4.5: ОЖИДАНИЕ ОДОБРЕНИЯ -->
+    <!-- ЭКРАН 4.5: ОЖИДАНИЕ ОДОБРЕНИЯ -->
     <div id="screen-waiting" class="screen">
         <h2>Заявка отправлена</h2>
         <p style="font-size: 1.2rem; color: #888;">Ожидайте одобрения соответствующим сотрудником</p>
-        <div id="waiting-status" style="font-size: 1.5rem; font-weight: bold; color: var(--accent-yellow); margin: 20px 0;">
+        <div id="waiting-status"
+            style="font-size: 1.5rem; font-weight: bold; color: var(--accent-yellow); margin: 20px 0;">
             ⏳ Проверяем статус каждые 3 секунды
         </div>
-        <p id="waiting-info" style="color: #888;">Не закрывайте страницу — как только сотрудник одобрит заявку, экзамен запустится автоматически.</p>
+        <p id="waiting-info" style="color: #888;">Не закрывайте страницу — как только сотрудник одобрит заявку, экзамен
+            запустится автоматически.</p>
         <button class="btn btn-yellow" onclick="cancelWaiting()">Отменить</button>
     </div>
 
     <!-- ЭКРАН 5: САМ ЭКЗАМЕН (СЮДА ПОПАДАЕШЬ ПОСЛЕ ОДОБРЕНИЯ) -->
     <div id="screen-exam-questions" class="screen">
         <h2>Экзамен (Порог 90%)</h2>
-        <div id="timer" style="font-size: 1.5rem; color: red; margin-bottom: 20px; font-weight: bold;">Осталось: 20:00</div>
+        <div id="timer" style="font-size: 1.5rem; color: red; margin-bottom: 20px; font-weight: bold;">Осталось: 20:00
+        </div>
         <form id="exam-form" style="width: 100%; max-width: 800px;"></form>
         <button class="btn btn-blue" onclick="submitExam()">Завершить</button>
     </div>
@@ -397,7 +547,8 @@
         <h2>Результат</h2>
         <div id="result-score" style="font-size: 4rem; font-weight: bold; margin: 20px 0;">0%</div>
         <h3 id="result-verdict">НЕ СДАНО</h3>
-        <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На главную</button>
+        <button class="btn btn-yellow" onclick="showScreen('screen-home')" style="margin-top: 30px;">← На
+            главную</button>
     </div>
 
     <!-- ЭКРАН 7: АВТОРИЗАЦИЯ В ПАНЕЛЬ -->
@@ -419,16 +570,22 @@
     <div id="screen-admin" class="screen" style="align-items: flex-start;">
         <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
             <h2>Панель управления ОК</h2>
-            <button class="btn btn-yellow" style="width: auto; padding: 10px 20px; font-size: 1rem;" onclick="logout()">Выйти</button>
+            <button class="btn btn-yellow" style="width: auto; padding: 10px 20px; font-size: 1rem;"
+                onclick="logout()">Выйти</button>
         </div>
-        
+
         <p>Вы вошли как: <b id="admin-role-name">...</b></p>
 
         <div class="admin-panel">
             <h3>Заявки на доступ к экзамену</h3>
             <table>
                 <thead>
-                    <tr><th>Имя</th><th>Статик</th><th>Статус</th><th>Действие</th></tr>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Статик</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                    </tr>
                 </thead>
                 <tbody id="requests-table">
                     <!-- Сюда скрипт добавляет заявки -->
@@ -443,138 +600,153 @@
         </div>
 
         <!-- Блок только для Начальства (Создание и Удаление аккаунтов) -->
-    <div class="admin-panel" id="admin-root-block" style="display: none;">
-        <h3>Управление аккаунтами ОК</h3>
-    
-    <!-- Форма создания -->
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-            <input type="text" id="new-user" placeholder="Логин" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
-            <input type="password" id="new-pass" placeholder="Пароль" style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
-            <button class="btn btn-blue" style="width: auto; margin: 0; padding: 10px 20px;" onclick="createStaffAccount()">Создать</button>
+        <div class="admin-panel" id="admin-root-block" style="display: none;">
+            <h3>Управление аккаунтами ОК</h3>
+
+            <!-- Форма создания -->
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                <input type="text" id="new-user" placeholder="Логин"
+                    style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                <input type="password" id="new-pass" placeholder="Пароль"
+                    style="padding: 10px; border-radius: 8px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                <button class="btn btn-blue" style="width: auto; margin: 0; padding: 10px 20px;"
+                    onclick="createStaffAccount()">Создать</button>
+            </div>
+
+            <!-- Таблица существующих аккаунтов -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Логин</th>
+                        <th>Роль</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="accounts-table">
+                    <!-- Сюда скрипт добавит аккаунты -->
+                </tbody>
+            </table>
         </div>
 
-    <!-- Таблица существующих аккаунтов -->
-        <table>
-            <thead>
-                <tr><th>Логин</th><th>Роль</th><th>Действие</th></tr>
-            </thead>
-            <tbody id="accounts-table">
-            <!-- Сюда скрипт добавит аккаунты -->
-            </tbody>
-        </table>
-    </div>
+        <!-- Блок истории результатов -->
+        <div class="admin-panel">
+            <h3>История сдачи экзаменов</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Статик</th>
+                        <th>Экзамен</th>
+                        <th>Результат</th>
+                        <th>Вердикт</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table">
+                    <!-- Сюда скрипт добавит историю -->
+                </tbody>
+            </table>
+        </div>
 
-<!-- Блок истории результатов -->
-    <div class="admin-panel">
-        <h3>История сдачи экзаменов</h3>
-        <table>
-            <thead>
-                <tr><th>Имя</th><th>Статик</th><th>Экзамен</th><th>Результат</th><th>Вердикт</th><th>Дата</th></tr>
-            </thead>
-            <tbody id="history-table">
-        <!-- Сюда скрипт добавит историю -->
-            </tbody>
-        </table>
-    </div>
-
-        <button class="btn btn-yellow" style="margin-top: 40px;" onclick="showScreen('screen-home')">← На главную</button>
+        <button class="btn btn-yellow" style="margin-top: 40px;" onclick="showScreen('screen-home')">← На
+            главную</button>
     </div>
 
     <!-- ПОДКЛЮЧЕНИЕ ЛОГИКИ -->
     <script>
-    // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz67OlIcWqEY0QZXpEcNpDqYLdh_CeSt8gcVjHLFJueZF_gXERWiEgzywe016n_fT7N/exec";
+        // --- БАЗА ДАННЫХ (Имитация через localStorage) ---
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz67OlIcWqEY0QZXpEcNpDqYLdh_CeSt8gcVjHLFJueZF_gXERWiEgzywe016n_fT7N/exec";
 
 
-    // Хранилище заявок и текущей сессии
-    let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
-    let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
-    let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
-    let examTimerInterval = null;
-    let currentExamQuestions = [];
+        // Хранилище заявок и текущей сессии
+        let requests = JSON.parse(localStorage.getItem('okRequests')) || [];
+        let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
+        let examTimerInterval = null;
+        let currentExamQuestions = [];
 
-    // --- ЛОГИКА ТЕМ ---
-    function toggleTheme() {
-        document.body.classList.toggle('light-theme');
-    }
-
-    // --- ЛОГИКА НАВИГАЦИИ ---
-    function showScreen(screenId) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(screenId).classList.add('active');
-
-        // Если уходим с экзамена — очищаем таймер
-        if (screenId !== 'screen-exam-questions' && examTimerInterval) {
-            clearInterval(examTimerInterval);
-            examTimerInterval = null;
+        // --- ЛОГИКА ТЕМ ---
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
         }
 
-        // При входе на список экзаменов — отрисовать
-        if (screenId === 'screen-departments') {
-            renderExamsList();
-        }
-    }
+        // --- ЛОГИКА НАВИГАЦИИ ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
 
-    // --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
-    function login() {
-    const u = document.getElementById('login-user').value.trim();
-    const p = document.getElementById('login-pass').value;
-
-    if (!u || !p) return alert('Заполните логин и пароль!');
-
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ action: 'login', login: u, pass: p })
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.status === 'success') {
-            currentUser = { login: data.login, role: data.role };
-            localStorage.setItem('currentSession', JSON.stringify(currentUser));
-            loadAdminPanel();
-            showScreen('screen-admin');
-        } else {
-            alert(data.message || 'Неверный логин или пароль!');
-        }
-    })
-    .catch(err => {
-        console.error(err);
-        alert('Ошибка соединения с сервером.');
-    });
-}
-    function logout() {
-        currentUser = null;
-        localStorage.removeItem('currentSession');
-        showScreen('screen-home');
-    }
-
-    function loadAdminPanel() {
-        document.getElementById('admin-role-name').innerText = currentUser.login + (currentUser.role === 'root' ? ' (Начальство)' : ' (Сотрудник)');
-
-        const isRoot = currentUser.role === 'root';
-        document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
-
-        renderRequestsFromServer();
-        if (isRoot) renderAccounts();
-        renderHistoryFromServer();
-    }
-
-    function renderRequestsFromServer() {
-        const tbody = document.getElementById('requests-table');
-        tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
-
-        fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
-        .then(res => res.json())
-        .then(requests => {
-            tbody.innerHTML = '';
-            if (!Array.isArray(requests)) {
-                tbody.innerHTML = '<tr><td colspan="4">Ошибка загрузки</td></tr>';
-                return;
+            // Если уходим с экзамена — очищаем таймер
+            if (screenId !== 'screen-exam-questions' && examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
             }
-            requests.forEach(req => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
+
+            // При входе на список экзаменов — отрисовать
+            if (screenId === 'screen-departments') {
+                renderExamsList();
+            }
+        }
+
+        // --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
+        function login() {
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value;
+
+            if (!u || !p) return alert('Заполните логин и пароль!');
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'login', login: u, pass: p })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        currentUser = { login: data.login, role: data.role };
+                        localStorage.setItem('currentSession', JSON.stringify(currentUser));
+                        loadAdminPanel();
+                        showScreen('screen-admin');
+                    } else {
+                        alert(data.message || 'Неверный логин или пароль!');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Ошибка соединения с сервером.');
+                });
+        }
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentSession');
+            showScreen('screen-home');
+        }
+
+        function loadAdminPanel() {
+            document.getElementById('admin-role-name').innerText = currentUser.login + (currentUser.role === 'root' ? ' (Начальство)' : ' (Сотрудник)');
+
+            const isRoot = currentUser.role === 'root';
+            document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
+
+            renderRequestsFromServer();
+            if (isRoot) renderAccounts();
+            renderHistoryFromServer();
+        }
+
+        function renderRequestsFromServer() {
+            const tbody = document.getElementById('requests-table');
+            tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
+
+            fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
+                .then(res => res.json())
+                .then(requests => {
+                    tbody.innerHTML = '';
+                    if (!Array.isArray(requests)) {
+                        tbody.innerHTML = '<tr><td colspan="4">Ошибка загрузки</td></tr>';
+                        return;
+                    }
+                    requests.forEach(req => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
                     <td>${req.name}</td>
                     <td>${req.static}</td>
                     <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
@@ -582,140 +754,140 @@
                         ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
                     </td>
                 `;
-                tbody.appendChild(tr);
-            });
-        })
-        .catch(err => {
-            console.error(err);
-            tbody.innerHTML = '<tr><td colspan="4">Ошибка соединения</td></tr>';
-        });
-    }
-
-    function approveRequest(id) {
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-                action: 'approve',
-                id: id
-            })
-        }).then(() => {
-            renderRequestsFromServer();
-        });
-    }
-
-    function renderAccounts() {
-    const tbody = document.getElementById('accounts-table');
-    tbody.innerHTML = '<tr><td colspan="3">Загрузка...</td></tr>';
-
-    fetch(`${GOOGLE_SCRIPT_URL}?action=getAccounts`)
-    .then(r => r.json())
-    .then(accounts => {
-        tbody.innerHTML = '';
-        if (!Array.isArray(accounts) || !accounts.length) {
-            tbody.innerHTML = '<tr><td colspan="3">Аккаунтов нет</td></tr>';
-            return;
+                        tbody.appendChild(tr);
+                    });
+                })
+                .catch(err => {
+                    console.error(err);
+                    tbody.innerHTML = '<tr><td colspan="4">Ошибка соединения</td></tr>';
+                });
         }
-        accounts.forEach(u => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
+
+        function approveRequest(id) {
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    action: 'approve',
+                    id: id
+                })
+            }).then(() => {
+                renderRequestsFromServer();
+            });
+        }
+
+        function renderAccounts() {
+            const tbody = document.getElementById('accounts-table');
+            tbody.innerHTML = '<tr><td colspan="3">Загрузка...</td></tr>';
+
+            fetch(`${GOOGLE_SCRIPT_URL}?action=getAccounts`)
+                .then(r => r.json())
+                .then(accounts => {
+                    tbody.innerHTML = '';
+                    if (!Array.isArray(accounts) || !accounts.length) {
+                        tbody.innerHTML = '<tr><td colspan="3">Аккаунтов нет</td></tr>';
+                        return;
+                    }
+                    accounts.forEach(u => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
                 <td>${u.login}</td>
                 <td>${u.role === 'root' ? 'Начальство' : 'Сотрудник'}</td>
                 <td>
                     ${u.login !== 'admin'
-                        ? `<button onclick="deleteAccount('${u.login}')" style="background:#dc2626;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;">Удалить</button>`
-                        : '—'}
+                                ? `<button onclick="deleteAccount('${u.login}')" style="background:#dc2626;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;">Удалить</button>`
+                                : '—'}
                 </td>
             `;
-            tbody.appendChild(tr);
-        });
-    })
-    .catch(err => {
-        console.error(err);
-        tbody.innerHTML = '<tr><td colspan="3">Ошибка соединения</td></tr>';
-    });
-}
-
-    function deleteAccount(loginToDelete) {
-    if (currentUser.role !== 'root') return;
-    if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
-
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ action: 'deleteAccount', login: loginToDelete })
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.status === 'success') renderAccounts();
-        else alert(data.message || 'Не удалось удалить');
-    })
-    .catch(err => {
-        console.error(err);
-        alert('Ошибка соединения');
-    });
-}
-
-    function createStaffAccount() {
-    if (currentUser.role !== 'root') return;
-
-    const login = document.getElementById('new-user').value.trim();
-    const pass = document.getElementById('new-pass').value;
-
-    if (!login || !pass) return alert('Заполните все поля!');
-
-    fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ action: 'createAccount', login: login, pass: pass })
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.status === 'success') {
-            alert('Аккаунт создан!');
-            document.getElementById('new-user').value = '';
-            document.getElementById('new-pass').value = '';
-            renderAccounts();
-        } else {
-            alert(data.message || 'Не удалось создать');
+                        tbody.appendChild(tr);
+                    });
+                })
+                .catch(err => {
+                    console.error(err);
+                    tbody.innerHTML = '<tr><td colspan="3">Ошибка соединения</td></tr>';
+                });
         }
-    })
-    .catch(err => {
-        console.error(err);
-        alert('Ошибка соединения');
-    });
-}
 
-    // Человекочитаемые названия экзаменов
-const EXAM_TITLES = {
-    "": "Интернатура (итоговый)",
-    "ok_intro": "Вступительный | ОК",
-    "osm_intro": "Вступительный | ОСМП",
-    "omk_intro": "Вступительный | ОМК",
-    "ab_intro": "Вступительный | АБ",
-    "vsp_farm": "Промежуточный | Интернатура",
-    "intern_final": "Итоговый | Интернатура",
-    "farm_san": "ПМП | Интернатура"
-};
+        function deleteAccount(loginToDelete) {
+            if (currentUser.role !== 'root') return;
+            if (!confirm(`Удалить аккаунт ${loginToDelete}?`)) return;
 
-function renderHistoryFromServer() {
-    const tbody = document.getElementById('history-table');
-    tbody.innerHTML = '<tr><td colspan="6">Загрузка...</td></tr>';
-
-    fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
-    .then(res => res.json())
-    .then(history => {
-        tbody.innerHTML = '';
-        if (!Array.isArray(history) || !history.length) {
-            tbody.innerHTML = '<tr><td colspan="6">Результатов пока нет</td></tr>';
-            return;
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'deleteAccount', login: loginToDelete })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'success') renderAccounts();
+                    else alert(data.message || 'Не удалось удалить');
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Ошибка соединения');
+                });
         }
-        history.forEach(record => {
-            const failed = record.result.includes('НЕ СДАНО');
-            const examId = record.examId || '';
-            const examLabel = EXAM_TITLES[examId] || examId;
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
+
+        function createStaffAccount() {
+            if (currentUser.role !== 'root') return;
+
+            const login = document.getElementById('new-user').value.trim();
+            const pass = document.getElementById('new-pass').value;
+
+            if (!login || !pass) return alert('Заполните все поля!');
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'createAccount', login: login, pass: pass })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert('Аккаунт создан!');
+                        document.getElementById('new-user').value = '';
+                        document.getElementById('new-pass').value = '';
+                        renderAccounts();
+                    } else {
+                        alert(data.message || 'Не удалось создать');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Ошибка соединения');
+                });
+        }
+
+        // Человекочитаемые названия экзаменов
+        const EXAM_TITLES = {
+            "": "Интернатура (итоговый)",
+            "ok_intro": "Вступительный | ОК",
+            "osm_intro": "Вступительный | ОСМП",
+            "omk_intro": "Вступительный | ОМК",
+            "ab_intro": "Вступительный | АБ",
+            "vsp_farm": "Промежуточный | Интернатура",
+            "intern_final": "Итоговый | Интернатура",
+            "farm_san": "ПМП | Интернатура"
+        };
+
+        function renderHistoryFromServer() {
+            const tbody = document.getElementById('history-table');
+            tbody.innerHTML = '<tr><td colspan="6">Загрузка...</td></tr>';
+
+            fetch(`${GOOGLE_SCRIPT_URL}?action=getHistory`)
+                .then(res => res.json())
+                .then(history => {
+                    tbody.innerHTML = '';
+                    if (!Array.isArray(history) || !history.length) {
+                        tbody.innerHTML = '<tr><td colspan="6">Результатов пока нет</td></tr>';
+                        return;
+                    }
+                    history.forEach(record => {
+                        const failed = record.result.includes('НЕ СДАНО');
+                        const examId = record.examId || '';
+                        const examLabel = EXAM_TITLES[examId] || examId;
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
                 <td>${record.name}</td>
                 <td>${record.static}</td>
                 <td>${examLabel}</td>
@@ -723,90 +895,837 @@ function renderHistoryFromServer() {
                 <td style="color: ${failed ? '#dc2626' : '#16a34a'}">${failed ? 'НЕ СДАНО' : 'СДАНО'}</td>
                 <td>${record.date}</td>
             `;
-            tbody.appendChild(tr);
-        });
-    })
-    .catch(err => {
-        console.error(err);
-        tbody.innerHTML = '<tr><td colspan="6">Ошибка соединения</td></tr>';
-    });
-}
+                        tbody.appendChild(tr);
+                    });
+                })
+                .catch(err => {
+                    console.error(err);
+                    tbody.innerHTML = '<tr><td colspan="6">Ошибка соединения</td></tr>';
+                });
+        }
 
-    // --- ЗАПРОС ДОСТУПА (СТАРЫЙ ЭКЗАМЕН — ИНТЕРНАТУРА) ---
-    let currentRequestId = localStorage.getItem('currentRequestId') || null;
-    let examRequestId = null;
-    let checkInterval = null;
+        // --- ЗАПРОС ДОСТУПА (СТАРЫЙ ЭКЗАМЕН — ИНТЕРНАТУРА) ---
+        let currentRequestId = localStorage.getItem('currentRequestId') || null;
+        let examRequestId = null;
+        let checkInterval = null;
 
-    // function requestAccess() {
-    //     const name = document.getElementById('exam-name').value;
-    //     const stat = document.getElementById('exam-static').value;
+        // function requestAccess() {
+        //     const name = document.getElementById('exam-name').value;
+        //     const stat = document.getElementById('exam-static').value;
 
-    //     if (!name || !stat) return alert('Заполните ФИО и Статик!');
+        //     if (!name || !stat) return alert('Заполните ФИО и Статик!');
 
-    //     if (currentRequestId) {
-    //         showScreen('screen-waiting');
-    //         startChecking();
-    //         return;
-    //     }
+        //     if (currentRequestId) {
+        //         showScreen('screen-waiting');
+        //         startChecking();
+        //         return;
+        //     }
 
-    //     // Старый экзамен — examId пустой (итоговый из интернатуры)
-    //     localStorage.removeItem('currentExamId');
-    //     selectedExam = null;
+        //     // Старый экзамен — examId пустой (итоговый из интернатуры)
+        //     localStorage.removeItem('currentExamId');
+        //     selectedExam = null;
 
-    //     document.getElementById('access-status').innerText = 'Отправка заявки...';
+        //     document.getElementById('access-status').innerText = 'Отправка заявки...';
 
-    //     fetch(GOOGLE_SCRIPT_URL, {
-    //         method: 'POST',
-    //         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    //         body: new URLSearchParams({
-    //             action: 'sendRequest',
-    //             name: name,
-    //             static: stat,
-    //             examId: ''
-    //         })
-    //     })
-    //     .then(response => response.json())
-    //     .then(data => {
-    //         if (data.status === 'success') {
-    //             currentRequestId = data.id;
-    //             localStorage.setItem('currentRequestId', currentRequestId);
-    //             showScreen('screen-waiting');
-    //             startChecking();
-    //         }
-    //     })
-    //     .catch(err => {
-    //         console.error(err);
-    //         document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
-    //     });
-    // }
+        //     fetch(GOOGLE_SCRIPT_URL, {
+        //         method: 'POST',
+        //         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        //         body: new URLSearchParams({
+        //             action: 'sendRequest',
+        //             name: name,
+        //             static: stat,
+        //             examId: ''
+        //         })
+        //     })
+        //     .then(response => response.json())
+        //     .then(data => {
+        //         if (data.status === 'success') {
+        //             currentRequestId = data.id;
+        //             localStorage.setItem('currentRequestId', currentRequestId);
+        //             showScreen('screen-waiting');
+        //             startChecking();
+        //         }
+        //     })
+        //     .catch(err => {
+        //         console.error(err);
+        //         document.getElementById('access-status').innerText = 'Ошибка соединения с сервером.';
+        //     });
+        // }
 
-    function startChecking() {
-        if (checkInterval) return;
-        checkInterval = setInterval(checkAccess, 3000);
-        checkAccess();
-    }
+        function startChecking() {
+            if (checkInterval) return;
+            checkInterval = setInterval(checkAccess, 3000);
+            checkAccess();
+        }
 
-    function checkAccess() {
-        fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
-        .then(res => res.json())
-        .then(requests => {
-            const myReq = requests.find(r => r.id == currentRequestId);
-            if (myReq && myReq.status === 'APPROVED') {
-                stopChecking();
-                localStorage.removeItem('currentRequestId');
-                examRequestId = currentRequestId;
-                currentRequestId = null;
+        function checkAccess() {
+            fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
+                .then(res => res.json())
+                .then(requests => {
+                    const myReq = requests.find(r => r.id == currentRequestId);
+                    if (myReq && myReq.status === 'APPROVED') {
+                        stopChecking();
+                        localStorage.removeItem('currentRequestId');
+                        examRequestId = currentRequestId;
+                        currentRequestId = null;
 
-                const examId = myReq.examId || localStorage.getItem('currentExamId') || '';
-                console.log('Запускаю экзамен, examId =', examId);
-                startExam(examId);
+                        const examId = myReq.examId || localStorage.getItem('currentExamId') || '';
+                        console.log('Запускаю экзамен, examId =', examId);
+                        startExam(examId);
+                    }
+                });
+        }
+
+        function cancelWaiting() {
+            stopChecking();
+            if (currentRequestId) {
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'cancelRequest',
+                        id: currentRequestId
+                    })
+                })
+                    .catch(err => console.error('Ошибка отмены:', err));
             }
-        });
-    }
+            const hadExam = !!localStorage.getItem('currentExamId');
+            localStorage.removeItem('currentRequestId');
+            localStorage.removeItem('currentExamId');
+            currentRequestId = null;
+            showScreen(hadExam ? 'screen-departments' : 'screen-home');
+        }
 
-    function cancelWaiting() {
-        stopChecking();
-        if (currentRequestId) {
+        function stopChecking() {
+            if (checkInterval) {
+                clearInterval(checkInterval);
+                checkInterval = null;
+            }
+        }
+
+        // --- ВОПРОСЫ ---
+
+        // Банки вопросов для вступительных экзаменов по отделам.
+        // ЗАГЛУШКИ — замени содержимое на свои вопросы в формате { q, o: [], c }.
+        const EXAM_QUESTIONS = {
+            intern_final: [
+                { q: "Чем оказывается ПМП?", o: ["Дефибриллятором", "Перикисью", "Обезболом"], c: 0 },
+                { q: "Кому приорететнее оказывать ПМП?", o: ["Силовые структуры", "Граждане", "Криминальные структуры"], c: 0 },
+                { q: "При оказании ПМП на вас направляют оружием, вами действия?", o: ["Продолжу оказывать ПМП", "Подчинюсь людям с оружием", "Начну бить кулаком людей с оружием"], c: 1 },
+                { q: "Вы - водитель матовозки. По каким дорогам можно везти матовозку?", o: ["Асфальт и грунт", "Исключительно асфальт", "Без разницы"], c: 0 },
+                { q: "Какие поставки являются основными для ЦГБ3?", o: ["ЦМС, ГСМО", "ВС, ОБ-7", "ЗМХ, МС"], c: 2 },
+                { q: "Сколько минимум сотрудников силовых структур требуется для поставки?", o: ["5 человек", "Без разницы", "20 человек"], c: 2 },
+                { q: "Какие гос.организации проводят поставки?", o: ["ЦГБ№3/7, ВС РФ, ФСО", "УВД, УГИБДД, ЦГБ", "ВС РФ, ЦГБ, ЦОДД"], c: 0 },
+                { q: "Личная безопасность приоритетнее ПМП?", o: ["Нет, если ПМП оказывается гос.структурам", "Личная безопасность приоритетнее", "Нет, ПМП важнее личной безопасности"], c: 1 },
+                { q: "Что делать, если пострадавший находится в зоне активного огня?", o: ["Оказывать ПМП под пулями", "Отнести в укрытие и оказывать ПМП в нём", "Убежать"], c: 1 },
+                { q: "Сколько минимум машин требуется для перекрытия крайма?", o: ["4 автомобиля", "5 автомобилей", "6 автомобилей"], c: 0 },
+                { q: "Что обозначает тен-код 10-6?", o: ["Принято, понял", "Отмена, отбой", "Общий сбор + место", "Занят, ожидайте"], c: 3 },
+                { q: "Кто является высшим руководством в больнице?", o: ["Главврач и заместитель главного врача", "Заведующий и зам", "Ординатор"], c: 0 },
+                { q: "В какое время проходит обед?", o: ["12:00-13:00", "13:00-14:00", "14:00-15:00"], c: 1 },
+                { q: "Какой отдел занимается собеседованиями и лекциями?", o: ["Отдел Кадров", "Администрация Больницы", "Скорая Медицинская Помощь"], c: 0 },
+                { q: "Какой внешний вид должен быть у сотрудника согласно Уставу?", o: ["Любая удобная одежда", "Служебная форма согласно Уставу и внутренним требованиям", "Только белый халат"], c: 1 },
+                { q: "Куда сотрудник вправе подать жалобу на наложенное взыскание?", o: ["В Профсоюз", "Главврачу и его заместителям", "В министерство соцполитики и труда"], c: 1 },
+                { q: "Что препятствует переводу сотрудника в другое отделение?", o: ["Дисциплинарное взыскание", "Отсутствие медосмотра", "Мнение заведующего"], c: 0 },
+                { q: "Какое подразделение следит за исполнением обязанностей, поддерживает дисциплину и проводит проверки?", o: ["Администрация больницы", "Отдел Кадров", "Никто"], c: 0 },
+                { q: "Какой документ определяет обязанности, права сотрудников и внутренний распорядок?", o: ["Должностная инструкция главврача", "Устав больницы", "Медицинская карта"], c: 1 },
+                { q: "Когда в больнице проходит собеседование?", o: ["16:30 - 17:00, 20:30 - 21:00", "На постоянной основе", "17:00 - 17:30, 21:00 - 21:30"], c: 2 },
+                { q: "Что запрещено во время смены?", o: ["Алкоголь, курение, наркотики", "Ношение оружия и боеприпасов", "Самовольное покидание рабочего места", "Всё вышеперечисленное"], c: 3 },
+                { q: "Какие должности НЕ относятся к младшему-среднему составу?", o: ["Ординатор и врач высшей категории", "Водитель скорой помощи, фармацевт, санитар и фельдшер", "Главврач, заместитель главного врача, заведующий отделением и заместитель заведующего отделением"], c: 2 }
+            ],
+            ok_intro: [
+                {
+                    q: "Чем занимается отдел кадров?",
+                    o: [
+                        "Следит за порядком",
+                        "Выдает справки и медкнижки",
+                        "Проводит лекции, экзамены и собеседования"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Когда проводятся собеседования в больнице?",
+                    o: [
+                        "16:00–16:30 и 22:00–22:30",
+                        "18:00–19:00 и 21:00–22:00",
+                        "17:00–17:30 и 21:00–21:30"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Какой счёт в таблетках?",
+                    o: ["Общий", "Общий + Статик", "Личный"],
+                    c: 0
+                },
+                {
+                    q: "Если человек выйдет во время собеседования, ваши действия?",
+                    o: ["Уйду", "Подожду 5 минут", "Тоже выйду из игры"],
+                    c: 1
+                },
+                {
+                    q: "Кто управляет отделом кадров?",
+                    o: [
+                        "Заместитель заведующего отдела кадров",
+                        "Заведующий отделом кадров",
+                        "Куратор отдела кадров"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Вы проводите лекцию-экзамен, и вдруг вам нужно срочно выйти. Ваши действия?",
+                    o: [
+                        "Выйду и никому ничего не скажу",
+                        "Как можно быстрее сообщу другому сотруднику отдела кадров и напишу, что срочно должен выйти",
+                        "Просто отпишусь, что он прослушал лекцию-экзамен"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Можно ли в больницу с положительным тестом нарколога?",
+                    o: [
+                        "Нельзя",
+                        "Можно",
+                        "Нет, но может аппарат сломался — и принять"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Какие документы кандидат обязан предъявить на собеседовании в больницу на RMRP?",
+                    o: [
+                        "Только паспорт и военный билет",
+                        "Паспорт, медкнижку, справку от нарколога и водительское удостоверение",
+                        "Паспорт и лицензию на оружие"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что запрещает статья 1.15.1 Внутреннего Устава ЦГБ?",
+                    o: [
+                        "Выдавать таблетки без согласия главного врача",
+                        "Принимать на работу лиц без действительных документов, установленных законодательством",
+                        "Проводить собеседования в ночное время"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "В каком случае отдел кадров вправе инициировать увольнение (расторжение трудового договора) стажёра?",
+                    o: [
+                        "Если стажёр попросил отгул на 15 минут",
+                        "За нарушение порядка обучения и прохождения Академии",
+                        "Если стажёр не сдал экзамен с первого раза"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что обязательно должен иметь кандидат для трудоустройства по электронной заявке?",
+                    o: [
+                        "Личный автомобиль среднего класса",
+                        "Подключённую спецсвязь (Discord)",
+                        "Рекомендацию от сотрудника ФСБ или МВД"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Как правильно проверять знание RP-терминов у кандидата на собеседовании?",
+                    o: [
+                        "Задавать вопросы в голосовой чат (IC)",
+                        "Спрашивать термины строго в OOC-чат (/b) или спецсвязь (Discord)",
+                        "Не проверять термины, если у игрока высокий уровень"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Ваши действия, если во время собеседования гражданин в OOC-чат (/b) начинает неадекватно себя вести или оскорблять?",
+                    o: [
+                        "Отвечу ему тем же в голосовом чате",
+                        "Откажу в приёме по причине профнепригодности (неадекватное поведение) и при необходимости вызову охрану / полицию",
+                        "Выдам ему медкарту без очереди, чтобы он ушёл"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что сотрудник отдела кадров обязан сделать после проведения лекции, экзамена или принятия человека?",
+                    o: [
+                        "Сразу закончить смену",
+                        "Зафиксировать процесс (скриншот/откат) и оставить кадровый отчёт / аудит в спецсвязи (Discord)",
+                        "Ничего, данные обновятся сами"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "На какую должность принимается гражданин после успешного прохождения собеседования?",
+                    o: [
+                        "Сразу на должность хирурга или заведующего отделением",
+                        "На должность интерна (начальный ранг Академии / прохождения курсов)",
+                        "На должность нарколога"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Можно ли проводить лекцию сразу для нескольких интернов одновременно?",
+                    o: [
+                        "Нет, лекции читаются строго по одному человеку",
+                        "Да, групповое проведение лекций разрешено, если все слушатели присутствуют от начала до конца",
+                        "Только с личного разрешения Главного врача"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что должен сделать сотрудник отдела кадров, если заметил нарушение устава со стороны стажёра во время обучения?",
+                    o: [
+                        "Проигнорировать, так как стажёр ещё учится",
+                        "Зафиксировать нарушение (откат/скриншот) и передать информацию руководству ОК для вынесения взыскания или увольнения",
+                        "Выдать стажёру премию за активность"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Где кандидат должен оформить электронную заявку, если не успел попасть на ежедневное собеседование?",
+                    o: [
+                        "В личных сообщениях любому врачу",
+                        "На официальном портале Гос.структур в разделе ЦГБ №3 (Таганский)",
+                        "В репорт администрации сервера"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Как должен обратиться сотрудник отдела кадров к гражданину, пришедшему на собеседование (соблюдение субординации)?",
+                    o: [
+                        "На «ты», используя сленг и сокращения",
+                        "Строго на «Вы», вежливо и официально, предварительно представившись",
+                        "Молча кинуть запрос на просмотр документов без приветствия"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что должен сделать сотрудник отдела кадров, если к стойке во время собеседования подошёл гражданин без медкарты или с просроченной справкой от нарколога?",
+                    o: [
+                        "Принять его с условием, что он оформит документы позже",
+                        "Вежливо отказать в приёме и предложить сначала пройти медосмотр у профильного врача больницы",
+                        "Выдать ему медкарту самостоятельно прямо во время собеседования"
+                    ],
+                    c: 1
+                }
+            ],
+            osm_intro: [
+                {
+                    q: "Чем занимается ОСМП?",
+                    o: [
+                        "Вызовы, ПМП, поставки",
+                        "Собеседования и лекции",
+                        "Выдача справок и медкнижек",
+                        "Проверка внешнего вида и дисциплины"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Разрешено ли намеренно удерживать матовозку?",
+                    o: ["Да", "Нет"],
+                    c: 1
+                },
+                {
+                    q: "По каким дорогам должна ехать матовозка?",
+                    o: ["Грунт и асфальт", "Только асфальт", "Только грунт", "Без разницы"],
+                    c: 0
+                },
+                {
+                    q: "Сколько минимум человек должно быть на поставке от силовых структур?",
+                    o: ["20", "30", "5", "15"],
+                    c: 0
+                },
+                {
+                    q: "Сколько машин должно быть на перекрытии от крайма?",
+                    o: ["2", "4", "6", "10"],
+                    c: 1
+                },
+                {
+                    q: "Вы услышали информацию из рации о перекрытии крайма, ваши действия?",
+                    o: [
+                        "Развернусь и поеду по другой дороге",
+                        "Поеду по полям, чтобы объехать",
+                        "Поеду дальше до перекрытия"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Что не может быть частью перекрытия?",
+                    o: [
+                        "Вертолёт, фура, мототранспорт",
+                        "Четыре автомобиля",
+                        "Асфальт и грунт",
+                        "Оранжевая линия"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Сколько маток должно быть?",
+                    o: ["2", "10", "5", "3"],
+                    c: 0
+                },
+                {
+                    q: "Разрешена ли стрельба из автомобилей?",
+                    o: ["Да", "Нет"],
+                    c: 1
+                },
+                {
+                    q: "Разрешено ли намеренно начинать поставки и уезжать с неё?",
+                    o: ["Да", "Нет"],
+                    c: 1
+                },
+                {
+                    q: "Полное название поставок МС и ЗМХ?",
+                    o: [
+                        "ЗМХ — Зарайское, МС — Мед. Хранилище",
+                        "ЗМХ — Завод Мед. Хранилищ, МС — Магистральная Складчина",
+                        "ЗМХ — Зона Мед. Хранения, МС — Мобильный Склад"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Какое полное название отдела ОСМП?",
+                    o: [
+                        "Отдел скорой медицинской помощи",
+                        "Отделение скорой медицинской помощи",
+                        "Отдел срочной медицинской поддержки",
+                        "Отделение медицинской комиссии"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Какие есть виды дисциплинарных взысканий?",
+                    o: [
+                        "Предупреждение, выговор, увольнение",
+                        "Замечание, штраф, арест",
+                        "Только устный выговор",
+                        "Предупреждение, лишение премии, расстрел"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "В какое время обеденный перерыв?",
+                    o: ["С 12:00 до 13:00", "С 13:00 до 14:00", "С 14:00 до 15:00"],
+                    c: 1
+                },
+                {
+                    q: "За какие действия отвечает блок 6 Устава?",
+                    o: ["Запреты", "Права сотрудников", "График работы", "Правила общения в рации"],
+                    c: 0
+                },
+                {
+                    q: "Когда у нас проводятся собеседования?",
+                    o: ["17:00 и 21:00", "16:00 и 20:00", "18:00 и 22:00", "На постоянной основе"],
+                    c: 0
+                },
+                {
+                    q: "Разрешено ли находиться в кабинете Главного врача без его разрешения? Если запрещено — каким пунктом Устава?",
+                    o: [
+                        "Разрешено",
+                        "Запрещено, пунктом 6.21",
+                        "Запрещено, пунктом 6.10",
+                        "Запрещено, пунктом 6.8"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Какой график рабочего дня?",
+                    o: [
+                        "Пн–Пт: 10:00–22:00; Сб, Вс и праздники: 10:00–21:00",
+                        "Пн–Пт: 10:00–21:00; Сб, Вс и праздники: 10:00–22:00",
+                        "Ежедневно с 10:00 до 22:00",
+                        "Пн–Пт: 09:00–21:00; Сб, Вс: 10:00–20:00"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Могут ли водители СМП и фармацевты самостоятельно выезжать на вызовы и оказывать медицинскую помощь?",
+                    o: ["Да", "Нет"],
+                    c: 1
+                },
+                {
+                    q: "Что в рацию запрещено писать?",
+                    o: [
+                        "Запрещены словесные перепалки, мат, бранные слова и создание конфликтных ситуаций",
+                        "Только мат",
+                        "Только обсуждать политику",
+                        "Ничего из перечисленного"
+                    ],
+                    c: 0
+                }
+            ],
+            omk_intro: [
+                {
+                    q: "Какую функцию выполняет Отделение Медицинской Комиссии (ОМК)?",
+                    o: [
+                        "Проводит собеседования и принимает на работу",
+                        "Реагирует на вызовы и транспортирует пациентов",
+                        "Проводит осмотры, обследования, лечение, выдаёт медицинскую документацию и оказывает психологическую помощь"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "К какому типу подразделений относится ОМК?",
+                    o: [
+                        "К оперативным подразделениям",
+                        "К лечебно-осмотровым подразделениям Больницы (осмотры, обследования, лечение, документация)",
+                        "К учебным подразделениям"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Кто в иерархии стоит выше врача ОМК?",
+                    o: [
+                        "Фельдшер",
+                        "Интерн (санитар)",
+                        "Заведующий отделением и его заместитель"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Может ли сотрудник ОМК вступить в отдел при действующем дисциплинарном взыскании?",
+                    o: [
+                        "Да, с разрешения заведующего",
+                        "Нет, при действующем взыскании вступать в отдел запрещено",
+                        "Да, если взыскание — замечание"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Через сколько дней после вступления сотрудник ОМК обязан пройти стажировку, если она предусмотрена?",
+                    o: [
+                        "Не позднее 24 часов",
+                        "Не позднее 14 дней",
+                        "Не позднее 7 дней"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Что из перечисленного входит в работу сотрудника ОМК?",
+                    o: [
+                        "Патрулирование города на вызовах",
+                        "Проведение лекций и экзаменов Интернатуры",
+                        "Выдача медицинской документации по итогам осмотра"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "О чём сотрудник ОМК обязан информировать пациента перед платной услугой?",
+                    o: [
+                        "О стоимости предоставляемых услуг (кроме реанимации и неотложной помощи)",
+                        "О графике работы Руководства",
+                        "О порядке наложения взысканий"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Когда сотруднику ОМК запрещено брать дополнительный перерыв?",
+                    o: [
+                        "Только в обед с 13:00 до 14:00",
+                        "В первый и последний час смены и за час до/после обеда",
+                        "Только в праздничные дни"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Разрешено ли сотруднику ОМК отказывать пациенту в консультации в рамках своих полномочий?",
+                    o: [
+                        "Да, если пациент не по записи",
+                        "Нет, отказ в лечении, помощи или консультации запрещён (п. 6.1)",
+                        "Да, при занятости врача"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что запрещено сотруднику ОМК на рабочем месте в рабочее время?",
+                    o: [
+                        "Выходить на обеденный перерыв",
+                        "Вести медицинскую документацию",
+                        "Спать вне ординаторской/гардероба, заниматься личными делами, работать на сторонних работах"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Что запрещено сотруднику ОМК при посторонних и в холле?",
+                    o: [
+                        "Обсуждать график отпусков",
+                        "Разговаривать с пациентом о лечении",
+                        "Упоминать о поставках в холле больницы или при посторонних"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Может ли сотрудник ОМК применять электрошокер (ЭШУ)?",
+                    o: [
+                        "Да, при конфликтном пациенте",
+                        "Нет, применение ЭШУ и других спецсредств запрещено (кроме бронежилетов по закону)",
+                        "Да, с разрешения заведующего отделением"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Что запрещено сотруднику ОМК на территории больницы?",
+                    o: [
+                        "Носить форму своего подразделения",
+                        "Проводить осмотр пациента",
+                        "Использовать гитары и колонки"
+                    ],
+                    c: 2
+                },
+                {
+                    q: "Где сотруднику ОМК запрещено находиться без разрешения?",
+                    o: [
+                        "В ординаторской своего отделения",
+                        "В кабинете Главного врача",
+                        "В холле больницы в нерабочее время"
+                    ],
+                    c: 1
+                },
+                {
+                    q: "Как насчёт пьяного сотрудника ОМК на рабочем месте — разрешено ли это?",
+                    o: [
+                        "Да, в нерабочее время смены",
+                        "Да, с разрешения Администрации",
+                        "Нет, нахождение в состоянии алкогольного или наркотического опьянения запрещено (п. 6.5)"
+                    ],
+                    c: 2
+                }
+            ],
+            ab_intro: [
+                {
+                    q: "В какое время проводятся собеседования в ЦГБ №3?",
+                    o: ["17:00–17:30 и 21:00–21:30", "16:00–17:00 и 20:00–21:00", "18:00–18:30 и 22:00–22:30"],
+                    c: 0
+                },
+                {
+                    q: "Как называется отдел, в который попадают новые сотрудники?",
+                    o: ["Интернатура", "Отдел кадров", "Администрация больницы", "Отдел медицинской комиссии"],
+                    c: 0
+                },
+                {
+                    q: "На какую должность принимают на дне открытых дверей?",
+                    o: ["Санитар", "Фельдшер", "Врач-специалист", "Ординатор"],
+                    c: 0
+                },
+                {
+                    q: "В какое время проходит обеденный перерыв?",
+                    o: ["12:00–13:00", "13:00–14:00", "14:00–15:00"],
+                    c: 1
+                },
+                {
+                    q: "Выберите действительное утверждение. У вас выпрашивают повышение, поощрение, проверку отчёта или экзамена — запрещено ли это Уставом?",
+                    o: [
+                        "Запрещено, пункт 6.10 ВУ",
+                        "Разрешено, если сотрудник давно работает",
+                        "Запрещено, но только для интернов",
+                        "Устав это не регулирует"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "На какую должность принимают согласно электронной заявке?",
+                    o: ["ВСП", "Санитар", "Фельдшер", "Интерн"],
+                    c: 0
+                },
+                {
+                    q: "Какая дополнительная плата за взнос к повторной выдаче медицинских документов помимо системной?",
+                    o: ["Отсутствует", "500 рублей", "1000 рублей", "Зависит от документа"],
+                    c: 3
+                },
+                {
+                    q: "Какая глава Устава устанавливает правила общения в рации?",
+                    o: ["Глава 6", "Глава 8", "Глава 10", "Глава 4"],
+                    c: 2
+                },
+                {
+                    q: "Что ЗАПРЕЩЕНО делать в рации?",
+                    o: [
+                        "Засорять эфир, маты, словесные перепалки, создание конфликтов",
+                        "Только маты",
+                        "Только обсуждать политику",
+                        "Ничего из перечисленного"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Разрешено ли увольнение без объяснения причин?",
+                    o: ["Да, по решению заведующего", "Нет", "Да, но только для интернов", "Разрешено только с согласия ГВ"],
+                    c: 1
+                },
+                {
+                    q: "Назовите как минимум два основания для отстранения сотрудника.",
+                    o: [
+                        "Досудебное разбирательство и судебное решение",
+                        "Лень и опоздание",
+                        "Нет настроения у заведующего",
+                        "Жалоба пациента"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Спустя какое время снимаются письменные взыскания?",
+                    o: ["Через 3 дня", "Через 7 дней", "Через 14 дней", "Через месяц"],
+                    c: 1
+                },
+                {
+                    q: "Выберите действительное утверждение. Назовите хотя бы три обязанности Администрации Больницы (АБ).",
+                    o: [
+                        "Вести отчётность о нарушениях, проверять внешний вид и документы, контролировать отгулы и отпуска",
+                        "Проводить собеседования, принимать на работу, обучать интернатуру",
+                        "Оказывать общую медицинскую помощь населению",
+                        "Работать по вызовам на автомобилях скорой помощи"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Разрешено ли отказывать пациенту в лечении?",
+                    o: ["Разрешено, если пациент грубит", "Запрещено, пункт 6.1 ВУ", "Разрешено, если нет талонов", "Разрешено по решению заведующего"],
+                    c: 1
+                },
+                {
+                    q: "Какая глава Устава устанавливает запреты для сотрудников?",
+                    o: ["Глава 4", "Глава 6", "Глава 8", "Глава 10"],
+                    c: 1
+                },
+                {
+                    q: "Сколько разрешено отсутствовать на рабочем месте без отпуска?",
+                    o: ["3 дня", "5 дней", "7 дней", "10 дней"],
+                    c: 2
+                },
+                {
+                    q: "С какой должности можно самостоятельно покидать пределы ЦГБ №3?",
+                    o: ["Санитар", "Интерн", "Фельдшер", "Водитель СМП"],
+                    c: 0
+                },
+                {
+                    q: "Разрешено ли находиться в кабинете Главного врача без его разрешения?",
+                    o: ["Да, если срочный вопрос", "Да, если Главный врач отсутствует", "Нет", "Разрешено только старшему составу"],
+                    c: 2
+                },
+                {
+                    q: "Какие есть виды дисциплинарных взысканий?",
+                    o: [
+                        "Предупреждение, выговор, увольнение",
+                        "Замечание, штраф, арест",
+                        "Предупреждение, лишение премии, расстрел",
+                        "Только устный выговор"
+                    ],
+                    c: 0
+                },
+                {
+                    q: "Какой пункт ВУ предусматривает ответственность за прогул рабочего времени и игнорирование рации?",
+                    o: ["6.1 ВУ", "6.4 ВУ", "6.8 ВУ", "6.10 ВУ"],
+                    c: 2
+                }
+            ],
+            vsp_farm: [
+                { q: "Какой тип счёта в отчётности?", o: ["Общий", "Статик", "Общий + статик", "Личный"], c: 0 },
+                { q: "Где можно купить бодикамеру?", o: ["Нигде, она выдаётся только со склада", "Магазин 24/7", "На чёрном рынке"], c: 1 },
+                { q: "Где выкладываются отчёты о проделанной работе?", o: ["На ютуб", "В спецсвязь в аудит", "В спецсвязь в 'Отчёты'", "Никуда, проверяющие смотрят по логам"], c: 2 },
+                { q: "Чего может НЕ быть на скрине в отчётности?", o: ["Чат", "Бодикамера", "Актуальная должность"], c: 0 },
+                { q: "Что запрещено делать со счётом?", o: ["Сбивать", "Продолжать", "Не писать при отсутствии работы"], c: 0 },
+                { q: "Как продолжите счёт, если предыдущее сообщение 191-200?", o: ["Напишу свой статик", "201-210", "201-210, статик"], c: 1 },
+                { q: "Ваши действия, если сотрудник ошибся в отчёте?", o: ["Продолжу с ошибкой", "Напишу ошибшемуся сотруднику, чтобы он исправил, и продолжу с правильным счётом", "Напишу сотруднику, который ошибся, что он тупой"], c: 1 },
+                { q: "Как вы прикрепите вашу отчётность к заявлению?", o: ["Скопирую ссылку на канал с отчётностью и вставлю её", "Никак, пусть сами ищут", "Скопирую ссылку на сообщение с моим отчётом и прикреплю её"], c: 2 },
+                { q: "Как вы будете выдавать таблетку гос.служащему?", o: ["Молча выдам таблетку", "Спрошу противопоказания", "Не выдам, т.к. у них есть военные аптечки", "За 1500 рублей выдам"], c: 0 },
+                { q: "Если в рапорте будет неверный счёт в отчёте, что будет?", o: ["Удалят рапорт ", "Рапорт одобрят", "Рапорт отклонят"], c: 2 }
+            ],
+            farm_san: [
+                { q: "Разрешено ли не приезжать на вызов, если вы его приняли?", o: ["Да, если лень", "Да, если зовёт начальство", "Нельзя, вызов важнее"], c: 2 },
+                { q: "Как принять вызов?", o: ["Через планшет или уведомления", "Через пуш-уведомления и никак иначе", "Через телефон, приложение 'Фракция'"], c: 0 },
+                { q: "Как оказать ПМП лежачему человеку на дороге?", o: ["Оказать на дороге", "Закрыться машиной и оказать на дороге", "Отнести на тротуар и оказать ПМП на тротуаре"], c: 2 },
+                { q: "Как системно оказать ПМП?", o: ["Нажать Е -> Предложения -> Использовать дефибриллятор", "Нажать Е -> Использовать дефибриллятор", "В инвентаре использовать дефибриллятор"], c: 0 },
+                { q: "Какое количество дефибрилляторов у ЦГБ№3 системно?", o: ["Ноль", "Бесконечно", "Двадцать при надевании формы"], c: 1 }
+            ]
+        };
+
+        // --- СПИСОК ЭКЗАМЕНОВ ДЛЯ ОТДЕЛОВ ---
+        const EXAMS = [
+            { id: "ok_intro", title: "Вступительный экзамен | ОК", dept: "Отдел кадров (ОК)" },
+            { id: "osm_intro", title: "Вступительный экзамен | ОСМП", dept: "Отделение скорой медицинской помощи (ОСМП)" },
+            { id: "omk_intro", title: "Вступительный экзамен | ОМК", dept: "Отдел медицинской комиссии (ОМК)" },
+            { id: "ab_intro", title: "Вступительный экзамен | АБ", dept: "Администрация больницы (АБ)" },
+            { id: "intern_final", title: "Итоговый экзамен | И", dept: "Интернатура" },
+            { id: "farm_san", title: "Экзамен по ПМП | И", dept: "Интернатура" },
+            { id: "vsp_farm", title: "Промежуточный экзамен | И", dept: "Интернатура" }
+        ];
+
+        let selectedExam = null;
+
+        function renderExamsList() {
+            const container = document.getElementById('exams-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            EXAMS.forEach(exam => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.width = '100%';
+                card.style.maxWidth = '600px';
+                card.style.margin = '0 auto 12px auto';
+                card.innerHTML = `
+                <h3>${exam.title}</h3>
+                <p>${exam.dept}</p>
+            `;
+                card.onclick = () => openExamRequest(exam);
+                container.appendChild(card);
+            });
+        }
+
+        function openExamRequest(exam) {
+            selectedExam = exam;
+            document.getElementById('exam-request-title').innerText = `Вы запросили доступ к экзамену: ${exam.title}`;
+            document.getElementById('exam-request-subtitle').innerText = `Отдел: ${exam.dept}`;
+            document.getElementById('dept-access-status').innerText = '';
+            showScreen('screen-exam-request');
+        }
+
+        function requestDeptAccess() {
+            const name = document.getElementById('dept-exam-name').value.trim();
+            const stat = document.getElementById('dept-exam-static').value.trim();
+
+            if (!name || !stat) return alert('Заполните ФИО и Статик!');
+            if (!selectedExam) return alert('Экзамен не выбран!');
+
+            if (currentRequestId) {
+                showScreen('screen-waiting');
+                startChecking();
+                return;
+            }
+
+            document.getElementById('dept-access-status').innerText = 'Отправка заявки...';
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    action: 'sendRequest',
+                    name: name,
+                    static: stat,
+                    examId: selectedExam.id
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        currentRequestId = data.id;
+                        localStorage.setItem('currentRequestId', currentRequestId);
+                        localStorage.setItem('currentExamId', selectedExam.id);
+                        showScreen('screen-waiting');
+                        startChecking();
+                    } else {
+                        document.getElementById('dept-access-status').innerText = 'Ошибка при отправке заявки.';
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('dept-access-status').innerText = 'Ошибка соединения с сервером.';
+                });
+        }
+
+        function cancelDeptRequest() {
+            if (!currentRequestId) {
+                showScreen('screen-departments');
+                return;
+            }
+
             fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -815,940 +1734,263 @@ function renderHistoryFromServer() {
                     id: currentRequestId
                 })
             })
-            .catch(err => console.error('Ошибка отмены:', err));
-        }
-        const hadExam = !!localStorage.getItem('currentExamId');
-        localStorage.removeItem('currentRequestId');
-        localStorage.removeItem('currentExamId');
-        currentRequestId = null;
-        showScreen(hadExam ? 'screen-departments' : 'screen-home');
-    }
-
-    function stopChecking() {
-        if (checkInterval) {
-            clearInterval(checkInterval);
-            checkInterval = null;
-        }
-    }
-
-    // --- ВОПРОСЫ ---
-
-    // Банки вопросов для вступительных экзаменов по отделам.
-    // ЗАГЛУШКИ — замени содержимое на свои вопросы в формате { q, o: [], c }.
-    const EXAM_QUESTIONS = {
-        intern_final: [
-        { q: "Чем оказывается ПМП?", o: ["Дефибриллятором", "Перикисью", "Обезболом"], c: 0 },
-        { q: "Кому приорететнее оказывать ПМП?", o: ["Силовые структуры", "Граждане", "Криминальные структуры"], c: 0 },
-        { q: "При оказании ПМП на вас направляют оружием, вами действия?", o: ["Продолжу оказывать ПМП", "Подчинюсь людям с оружием", "Начну бить кулаком людей с оружием"], c: 1 },
-        { q: "Вы - водитель матовозки. По каким дорогам можно везти матовозку?", o: ["Асфальт и грунт", "Исключительно асфальт", "Без разницы"], c: 0 },
-        { q: "Какие поставки являются основными для ЦГБ3?", o: ["ЦМС, ГСМО", "ВС, ОБ-7", "ЗМХ, МС"], c: 2 },
-        { q: "Сколько минимум сотрудников силовых структур требуется для поставки?", o: ["5 человек", "Без разницы", "20 человек"], c: 2 },
-        { q: "Какие гос.организации проводят поставки?", o: ["ЦГБ№3/7, ВС РФ, ФСО", "УВД, УГИБДД, ЦГБ", "ВС РФ, ЦГБ, ЦОДД"], c: 0 },
-        { q: "Личная безопасность приоритетнее ПМП?", o: ["Нет, если ПМП оказывается гос.структурам", "Личная безопасность приоритетнее", "Нет, ПМП важнее личной безопасности"], c: 1 },
-        { q: "Что делать, если пострадавший находится в зоне активного огня?", o: ["Оказывать ПМП под пулями", "Отнести в укрытие и оказывать ПМП в нём", "Убежать"], c: 1 },
-        { q: "Сколько минимум машин требуется для перекрытия крайма?", o: ["4 автомобиля", "5 автомобилей", "6 автомобилей"], c: 0 },
-        { q: "Что обозначает тен-код 10-6?", o: ["Принято, понял", "Отмена, отбой", "Общий сбор + место", "Занят, ожидайте"], c: 3 },
-        { q: "Кто является высшим руководством в больнице?", o: ["Главврач и заместитель главного врача", "Заведующий и зам", "Ординатор"], c: 0 },
-        { q: "В какое время проходит обед?", o: ["12:00-13:00", "13:00-14:00", "14:00-15:00"], c: 1 },
-        { q: "Какой отдел занимается собеседованиями и лекциями?", o: ["Отдел Кадров", "Администрация Больницы", "Скорая Медицинская Помощь"], c: 0 },
-        { q: "Какой внешний вид должен быть у сотрудника согласно Уставу?", o: ["Любая удобная одежда", "Служебная форма согласно Уставу и внутренним требованиям", "Только белый халат"], c: 1 },
-        { q: "Куда сотрудник вправе подать жалобу на наложенное взыскание?", o: ["В Профсоюз", "Главврачу и его заместителям", "В министерство соцполитики и труда"], c: 1 },
-        { q: "Что препятствует переводу сотрудника в другое отделение?", o: ["Дисциплинарное взыскание", "Отсутствие медосмотра", "Мнение заведующего"], c: 0 },
-        { q: "Какое подразделение следит за исполнением обязанностей, поддерживает дисциплину и проводит проверки?", o: ["Администрация больницы", "Отдел Кадров", "Никто"], c: 0 },
-        { q: "Какой документ определяет обязанности, права сотрудников и внутренний распорядок?", o: ["Должностная инструкция главврача", "Устав больницы", "Медицинская карта"], c: 1 },
-        { q: "Когда в больнице проходит собеседование?", o: ["16:30 - 17:00, 20:30 - 21:00", "На постоянной основе", "17:00 - 17:30, 21:00 - 21:30"], c: 2 },
-        { q: "Что запрещено во время смены?", o: ["Алкоголь, курение, наркотики", "Ношение оружия и боеприпасов", "Самовольное покидание рабочего места", "Всё вышеперечисленное"], c: 3 },
-        { q: "Какие должности НЕ относятся к младшему-среднему составу?", o: ["Ординатор и врач высшей категории", "Водитель скорой помощи, фармацевт, санитар и фельдшер", "Главврач, заместитель главного врача, заведующий отделением и заместитель заведующего отделением"], c: 2 }
-    ],
-        ok_intro: [
-    {
-        q: "Чем занимается отдел кадров?",
-        o: [
-            "Следит за порядком",
-            "Выдает справки и медкнижки",
-            "Проводит лекции, экзамены и собеседования"
-        ],
-        c: 2
-    },
-    {
-        q: "Когда проводятся собеседования в больнице?",
-        o: [
-            "16:00–16:30 и 22:00–22:30",
-            "18:00–19:00 и 21:00–22:00",
-            "17:00–17:30 и 21:00–21:30"
-        ],
-        c: 2
-    },
-    {
-        q: "Какой счёт в таблетках?",
-        o: ["Общий", "Общий + Статик", "Личный"],
-        c: 0
-    },
-    {
-        q: "Если человек выйдет во время собеседования, ваши действия?",
-        o: ["Уйду", "Подожду 5 минут", "Тоже выйду из игры"],
-        c: 1
-    },
-    {
-        q: "Кто управляет отделом кадров?",
-        o: [
-            "Заместитель заведующего отдела кадров",
-            "Заведующий отделом кадров",
-            "Куратор отдела кадров"
-        ],
-        c: 1
-    },
-    {
-        q: "Вы проводите лекцию-экзамен, и вдруг вам нужно срочно выйти. Ваши действия?",
-        o: [
-            "Выйду и никому ничего не скажу",
-            "Как можно быстрее сообщу другому сотруднику отдела кадров и напишу, что срочно должен выйти",
-            "Просто отпишусь, что он прослушал лекцию-экзамен"
-        ],
-        c: 1
-    },
-    {
-        q: "Можно ли в больницу с положительным тестом нарколога?",
-        o: [
-            "Нельзя",
-            "Можно",
-            "Нет, но может аппарат сломался — и принять"
-        ],
-        c: 0
-    },
-    {
-        q: "Какие документы кандидат обязан предъявить на собеседовании в больницу на RMRP?",
-        o: [
-            "Только паспорт и военный билет",
-            "Паспорт, медкнижку, справку от нарколога и водительское удостоверение",
-            "Паспорт и лицензию на оружие"
-        ],
-        c: 1
-    },
-    {
-        q: "Что запрещает статья 1.15.1 Внутреннего Устава ЦГБ?",
-        o: [
-            "Выдавать таблетки без согласия главного врача",
-            "Принимать на работу лиц без действительных документов, установленных законодательством",
-            "Проводить собеседования в ночное время"
-        ],
-        c: 1
-    },
-    {
-        q: "В каком случае отдел кадров вправе инициировать увольнение (расторжение трудового договора) стажёра?",
-        o: [
-            "Если стажёр попросил отгул на 15 минут",
-            "За нарушение порядка обучения и прохождения Академии",
-            "Если стажёр не сдал экзамен с первого раза"
-        ],
-        c: 1
-    },
-    {
-        q: "Что обязательно должен иметь кандидат для трудоустройства по электронной заявке?",
-        o: [
-            "Личный автомобиль среднего класса",
-            "Подключённую спецсвязь (Discord)",
-            "Рекомендацию от сотрудника ФСБ или МВД"
-        ],
-        c: 1
-    },
-    {
-        q: "Как правильно проверять знание RP-терминов у кандидата на собеседовании?",
-        o: [
-            "Задавать вопросы в голосовой чат (IC)",
-            "Спрашивать термины строго в OOC-чат (/b) или спецсвязь (Discord)",
-            "Не проверять термины, если у игрока высокий уровень"
-        ],
-        c: 1
-    },
-    {
-        q: "Ваши действия, если во время собеседования гражданин в OOC-чат (/b) начинает неадекватно себя вести или оскорблять?",
-        o: [
-            "Отвечу ему тем же в голосовом чате",
-            "Откажу в приёме по причине профнепригодности (неадекватное поведение) и при необходимости вызову охрану / полицию",
-            "Выдам ему медкарту без очереди, чтобы он ушёл"
-        ],
-        c: 1
-    },
-    {
-        q: "Что сотрудник отдела кадров обязан сделать после проведения лекции, экзамена или принятия человека?",
-        o: [
-            "Сразу закончить смену",
-            "Зафиксировать процесс (скриншот/откат) и оставить кадровый отчёт / аудит в спецсвязи (Discord)",
-            "Ничего, данные обновятся сами"
-        ],
-        c: 1
-    },
-    {
-        q: "На какую должность принимается гражданин после успешного прохождения собеседования?",
-        o: [
-            "Сразу на должность хирурга или заведующего отделением",
-            "На должность интерна (начальный ранг Академии / прохождения курсов)",
-            "На должность нарколога"
-        ],
-        c: 1
-    },
-    {
-        q: "Можно ли проводить лекцию сразу для нескольких интернов одновременно?",
-        o: [
-            "Нет, лекции читаются строго по одному человеку",
-            "Да, групповое проведение лекций разрешено, если все слушатели присутствуют от начала до конца",
-            "Только с личного разрешения Главного врача"
-        ],
-        c: 1
-    },
-    {
-        q: "Что должен сделать сотрудник отдела кадров, если заметил нарушение устава со стороны стажёра во время обучения?",
-        o: [
-            "Проигнорировать, так как стажёр ещё учится",
-            "Зафиксировать нарушение (откат/скриншот) и передать информацию руководству ОК для вынесения взыскания или увольнения",
-            "Выдать стажёру премию за активность"
-        ],
-        c: 1
-    },
-    {
-        q: "Где кандидат должен оформить электронную заявку, если не успел попасть на ежедневное собеседование?",
-        o: [
-            "В личных сообщениях любому врачу",
-            "На официальном портале Гос.структур в разделе ЦГБ №3 (Таганский)",
-            "В репорт администрации сервера"
-        ],
-        c: 1
-    },
-    {
-        q: "Как должен обратиться сотрудник отдела кадров к гражданину, пришедшему на собеседование (соблюдение субординации)?",
-        o: [
-            "На «ты», используя сленг и сокращения",
-            "Строго на «Вы», вежливо и официально, предварительно представившись",
-            "Молча кинуть запрос на просмотр документов без приветствия"
-        ],
-        c: 1
-    },
-    {
-        q: "Что должен сделать сотрудник отдела кадров, если к стойке во время собеседования подошёл гражданин без медкарты или с просроченной справкой от нарколога?",
-        o: [
-            "Принять его с условием, что он оформит документы позже",
-            "Вежливо отказать в приёме и предложить сначала пройти медосмотр у профильного врача больницы",
-            "Выдать ему медкарту самостоятельно прямо во время собеседования"
-        ],
-        c: 1
-    }
-],
-        osm_intro: [
-    {
-        q: "Чем занимается ОСМП?",
-        o: [
-            "Вызовы, ПМП, поставки",
-            "Собеседования и лекции",
-            "Выдача справок и медкнижек",
-            "Проверка внешнего вида и дисциплины"
-        ],
-        c: 0
-    },
-    {
-        q: "Разрешено ли намеренно удерживать матовозку?",
-        o: ["Да", "Нет"],
-        c: 1
-    },
-    {
-        q: "По каким дорогам должна ехать матовозка?",
-        o: ["Грунт и асфальт", "Только асфальт", "Только грунт", "Без разницы"],
-        c: 0
-    },
-    {
-        q: "Сколько минимум человек должно быть на поставке от силовых структур?",
-        o: ["20", "30", "5", "15"],
-        c: 0
-    },
-    {
-        q: "Сколько машин должно быть на перекрытии от крайма?",
-        o: ["2", "4", "6", "10"],
-        c: 1
-    },
-    {
-        q: "Вы услышали информацию из рации о перекрытии крайма, ваши действия?",
-        o: [
-            "Развернусь и поеду по другой дороге",
-            "Поеду по полям, чтобы объехать",
-            "Поеду дальше до перекрытия"
-        ],
-        c: 2
-    },
-    {
-        q: "Что не может быть частью перекрытия?",
-        o: [
-            "Вертолёт, фура, мототранспорт",
-            "Четыре автомобиля",
-            "Асфальт и грунт",
-            "Оранжевая линия"
-        ],
-        c: 0
-    },
-    {
-        q: "Сколько маток должно быть?",
-        o: ["2", "10", "5", "3"],
-        c: 0
-    },
-    {
-        q: "Разрешена ли стрельба из автомобилей?",
-        o: ["Да", "Нет"],
-        c: 1
-    },
-    {
-        q: "Разрешено ли намеренно начинать поставки и уезжать с неё?",
-        o: ["Да", "Нет"],
-        c: 1
-    },
-    {
-        q: "Полное название поставок МС и ЗМХ?",
-        o: [
-            "ЗМХ — Зарайское, МС — Мед. Хранилище",
-            "ЗМХ — Завод Мед. Хранилищ, МС — Магистральная Складчина",
-            "ЗМХ — Зона Мед. Хранения, МС — Мобильный Склад"
-        ],
-        c: 0
-    },
-    {
-        q: "Какое полное название отдела ОСМП?",
-        o: [
-            "Отдел скорой медицинской помощи",
-            "Отделение скорой медицинской помощи",
-            "Отдел срочной медицинской поддержки",
-            "Отделение медицинской комиссии"
-        ],
-        c: 0
-    },
-    {
-        q: "Какие есть виды дисциплинарных взысканий?",
-        o: [
-            "Предупреждение, выговор, увольнение",
-            "Замечание, штраф, арест",
-            "Только устный выговор",
-            "Предупреждение, лишение премии, расстрел"
-        ],
-        c: 0
-    },
-    {
-        q: "В какое время обеденный перерыв?",
-        o: ["С 12:00 до 13:00", "С 13:00 до 14:00", "С 14:00 до 15:00"],
-        c: 1
-    },
-    {
-        q: "За какие действия отвечает блок 6 Устава?",
-        o: ["Запреты", "Права сотрудников", "График работы", "Правила общения в рации"],
-        c: 0
-    },
-    {
-        q: "Когда у нас проводятся собеседования?",
-        o: ["17:00 и 21:00", "16:00 и 20:00", "18:00 и 22:00", "На постоянной основе"],
-        c: 0
-    },
-    {
-        q: "Разрешено ли находиться в кабинете Главного врача без его разрешения? Если запрещено — каким пунктом Устава?",
-        o: [
-            "Разрешено",
-            "Запрещено, пунктом 6.21",
-            "Запрещено, пунктом 6.10",
-            "Запрещено, пунктом 6.8"
-        ],
-        c: 1
-    },
-    {
-        q: "Какой график рабочего дня?",
-        o: [
-            "Пн–Пт: 10:00–22:00; Сб, Вс и праздники: 10:00–21:00",
-            "Пн–Пт: 10:00–21:00; Сб, Вс и праздники: 10:00–22:00",
-            "Ежедневно с 10:00 до 22:00",
-            "Пн–Пт: 09:00–21:00; Сб, Вс: 10:00–20:00"
-        ],
-        c: 0
-    },
-    {
-        q: "Могут ли водители СМП и фармацевты самостоятельно выезжать на вызовы и оказывать медицинскую помощь?",
-        o: ["Да", "Нет"],
-        c: 1
-    },
-    {
-        q: "Что в рацию запрещено писать?",
-        o: [
-            "Запрещены словесные перепалки, мат, бранные слова и создание конфликтных ситуаций",
-            "Только мат",
-            "Только обсуждать политику",
-            "Ничего из перечисленного"
-        ],
-        c: 0
-    }
-],
-        omk_intro: [
-    {
-        q: "Какую функцию выполняет Отделение Медицинской Комиссии (ОМК)?",
-        o: [
-            "Проводит собеседования и принимает на работу",
-            "Реагирует на вызовы и транспортирует пациентов",
-            "Проводит осмотры, обследования, лечение, выдаёт медицинскую документацию и оказывает психологическую помощь"
-        ],
-        c: 2
-    },
-    {
-        q: "К какому типу подразделений относится ОМК?",
-        o: [
-            "К оперативным подразделениям",
-            "К лечебно-осмотровым подразделениям Больницы (осмотры, обследования, лечение, документация)",
-            "К учебным подразделениям"
-        ],
-        c: 1
-    },
-    {
-        q: "Кто в иерархии стоит выше врача ОМК?",
-        o: [
-            "Фельдшер",
-            "Интерн (санитар)",
-            "Заведующий отделением и его заместитель"
-        ],
-        c: 2
-    },
-    {
-        q: "Может ли сотрудник ОМК вступить в отдел при действующем дисциплинарном взыскании?",
-        o: [
-            "Да, с разрешения заведующего",
-            "Нет, при действующем взыскании вступать в отдел запрещено",
-            "Да, если взыскание — замечание"
-        ],
-        c: 1
-    },
-    {
-        q: "Через сколько дней после вступления сотрудник ОМК обязан пройти стажировку, если она предусмотрена?",
-        o: [
-            "Не позднее 24 часов",
-            "Не позднее 14 дней",
-            "Не позднее 7 дней"
-        ],
-        c: 2
-    },
-    {
-        q: "Что из перечисленного входит в работу сотрудника ОМК?",
-        o: [
-            "Патрулирование города на вызовах",
-            "Проведение лекций и экзаменов Интернатуры",
-            "Выдача медицинской документации по итогам осмотра"
-        ],
-        c: 2
-    },
-    {
-        q: "О чём сотрудник ОМК обязан информировать пациента перед платной услугой?",
-        o: [
-            "О стоимости предоставляемых услуг (кроме реанимации и неотложной помощи)",
-            "О графике работы Руководства",
-            "О порядке наложения взысканий"
-        ],
-        c: 0
-    },
-    {
-        q: "Когда сотруднику ОМК запрещено брать дополнительный перерыв?",
-        o: [
-            "Только в обед с 13:00 до 14:00",
-            "В первый и последний час смены и за час до/после обеда",
-            "Только в праздничные дни"
-        ],
-        c: 1
-    },
-    {
-        q: "Разрешено ли сотруднику ОМК отказывать пациенту в консультации в рамках своих полномочий?",
-        o: [
-            "Да, если пациент не по записи",
-            "Нет, отказ в лечении, помощи или консультации запрещён (п. 6.1)",
-            "Да, при занятости врача"
-        ],
-        c: 1
-    },
-    {
-        q: "Что запрещено сотруднику ОМК на рабочем месте в рабочее время?",
-        o: [
-            "Выходить на обеденный перерыв",
-            "Вести медицинскую документацию",
-            "Спать вне ординаторской/гардероба, заниматься личными делами, работать на сторонних работах"
-        ],
-        c: 2
-    },
-    {
-        q: "Что запрещено сотруднику ОМК при посторонних и в холле?",
-        o: [
-            "Обсуждать график отпусков",
-            "Разговаривать с пациентом о лечении",
-            "Упоминать о поставках в холле больницы или при посторонних"
-        ],
-        c: 2
-    },
-    {
-        q: "Может ли сотрудник ОМК применять электрошокер (ЭШУ)?",
-        o: [
-            "Да, при конфликтном пациенте",
-            "Нет, применение ЭШУ и других спецсредств запрещено (кроме бронежилетов по закону)",
-            "Да, с разрешения заведующего отделением"
-        ],
-        c: 1
-    },
-    {
-        q: "Что запрещено сотруднику ОМК на территории больницы?",
-        o: [
-            "Носить форму своего подразделения",
-            "Проводить осмотр пациента",
-            "Использовать гитары и колонки"
-        ],
-        c: 2
-    },
-    {
-        q: "Где сотруднику ОМК запрещено находиться без разрешения?",
-        o: [
-            "В ординаторской своего отделения",
-            "В кабинете Главного врача",
-            "В холле больницы в нерабочее время"
-        ],
-        c: 1
-    },
-    {
-        q: "Как насчёт пьяного сотрудника ОМК на рабочем месте — разрешено ли это?",
-        o: [
-            "Да, в нерабочее время смены",
-            "Да, с разрешения Администрации",
-            "Нет, нахождение в состоянии алкогольного или наркотического опьянения запрещено (п. 6.5)"
-        ],
-        c: 2
-    }
-],
-        ab_intro: [
-    {
-        q: "В какое время проводятся собеседования в ЦГБ №3?",
-        o: ["17:00–17:30 и 21:00–21:30", "16:00–17:00 и 20:00–21:00", "18:00–18:30 и 22:00–22:30"],
-        c: 0
-    },
-    {
-        q: "Как называется отдел, в который попадают новые сотрудники?",
-        o: ["Интернатура", "Отдел кадров", "Администрация больницы", "Отдел медицинской комиссии"],
-        c: 0
-    },
-    {
-        q: "На какую должность принимают на дне открытых дверей?",
-        o: ["Санитар", "Фельдшер", "Врач-специалист", "Ординатор"],
-        c: 0
-    },
-    {
-        q: "В какое время проходит обеденный перерыв?",
-        o: ["12:00–13:00", "13:00–14:00", "14:00–15:00"],
-        c: 1
-    },
-    {
-        q: "Выберите действительное утверждение. У вас выпрашивают повышение, поощрение, проверку отчёта или экзамена — запрещено ли это Уставом?",
-        o: [
-            "Запрещено, пункт 6.10 ВУ",
-            "Разрешено, если сотрудник давно работает",
-            "Запрещено, но только для интернов",
-            "Устав это не регулирует"
-        ],
-        c: 0
-    },
-    {
-        q: "На какую должность принимают согласно электронной заявке?",
-        o: ["ВСП", "Санитар", "Фельдшер", "Интерн"],
-        c: 0
-    },
-    {
-        q: "Какая дополнительная плата за взнос к повторной выдаче медицинских документов помимо системной?",
-        o: ["Отсутствует", "500 рублей", "1000 рублей", "Зависит от документа"],
-        c: 3
-    },
-    {
-        q: "Какая глава Устава устанавливает правила общения в рации?",
-        o: ["Глава 6", "Глава 8", "Глава 10", "Глава 4"],
-        c: 2
-    },
-    {
-        q: "Что ЗАПРЕЩЕНО делать в рации?",
-        o: [
-            "Засорять эфир, маты, словесные перепалки, создание конфликтов",
-            "Только маты",
-            "Только обсуждать политику",
-            "Ничего из перечисленного"
-        ],
-        c: 0
-    },
-    {
-        q: "Разрешено ли увольнение без объяснения причин?",
-        o: ["Да, по решению заведующего", "Нет", "Да, но только для интернов", "Разрешено только с согласия ГВ"],
-        c: 1
-    },
-    {
-        q: "Назовите как минимум два основания для отстранения сотрудника.",
-        o: [
-            "Досудебное разбирательство и судебное решение",
-            "Лень и опоздание",
-            "Нет настроения у заведующего",
-            "Жалоба пациента"
-        ],
-        c: 0
-    },
-    {
-        q: "Спустя какое время снимаются письменные взыскания?",
-        o: ["Через 3 дня", "Через 7 дней", "Через 14 дней", "Через месяц"],
-        c: 1
-    },
-    {
-        q: "Выберите действительное утверждение. Назовите хотя бы три обязанности Администрации Больницы (АБ).",
-        o: [
-            "Вести отчётность о нарушениях, проверять внешний вид и документы, контролировать отгулы и отпуска",
-            "Проводить собеседования, принимать на работу, обучать интернатуру",
-            "Оказывать общую медицинскую помощь населению",
-            "Работать по вызовам на автомобилях скорой помощи"
-        ],
-        c: 0
-    },
-    {
-        q: "Разрешено ли отказывать пациенту в лечении?",
-        o: ["Разрешено, если пациент грубит", "Запрещено, пункт 6.1 ВУ", "Разрешено, если нет талонов", "Разрешено по решению заведующего"],
-        c: 1
-    },
-    {
-        q: "Какая глава Устава устанавливает запреты для сотрудников?",
-        o: ["Глава 4", "Глава 6", "Глава 8", "Глава 10"],
-        c: 1
-    },
-    {
-        q: "Сколько разрешено отсутствовать на рабочем месте без отпуска?",
-        o: ["3 дня", "5 дней", "7 дней", "10 дней"],
-        c: 2
-    },
-    {
-        q: "С какой должности можно самостоятельно покидать пределы ЦГБ №3?",
-        o: ["Санитар", "Интерн", "Фельдшер", "Водитель СМП"],
-        c: 0
-    },
-    {
-        q: "Разрешено ли находиться в кабинете Главного врача без его разрешения?",
-        o: ["Да, если срочный вопрос", "Да, если Главный врач отсутствует", "Нет", "Разрешено только старшему составу"],
-        c: 2
-    },
-    {
-        q: "Какие есть виды дисциплинарных взысканий?",
-        o: [
-            "Предупреждение, выговор, увольнение",
-            "Замечание, штраф, арест",
-            "Предупреждение, лишение премии, расстрел",
-            "Только устный выговор"
-        ],
-        c: 0
-    },
-    {
-        q: "Какой пункт ВУ предусматривает ответственность за прогул рабочего времени и игнорирование рации?",
-        o: ["6.1 ВУ", "6.4 ВУ", "6.8 ВУ", "6.10 ВУ"],
-        c: 2
-    }
-],
-        vsp_farm: [
-            {q: "Какой тип счёта в отчётности?", o: ["Общий", "Статик", "Общий + статик", "Личный"], c: 0 },
-            {q: "Где можно купить бодикамеру?", o: ["Нигде, она выдаётся только со склада", "Магазин 24/7", "На чёрном рынке"], c: 1 },
-            {q: "Где выкладываются отчёты о проделанной работе?", o: ["На ютуб", "В спецсвязь в аудит", "В спецсвязь в 'Отчёты'", "Никуда, проверяющие смотрят по логам"], c: 2 },
-            {q: "Чего может НЕ быть на скрине в отчётности?", o: ["Чат", "Бодикамера", "Актуальная должность"], c: 0 },
-            {q: "Что запрещено делать со счётом?", o: ["Сбивать", "Продолжать", "Не писать при отсутствии работы"], c: 0 },
-            {q: "Как продолжите счёт, если предыдущее сообщение 191-200?", o: ["Напишу свой статик", "201-210", "201-210, статик"], c: 1 },
-            {q: "Ваши действия, если сотрудник ошибся в отчёте?", o: ["Продолжу с ошибкой", "Напишу ошибшемуся сотруднику, чтобы он исправил, и продолжу с правильным счётом", "Напишу сотруднику, который ошибся, что он тупой"], c: 1 },
-            {q: "Как вы прикрепите вашу отчётность к заявлению?", o: ["Скопирую ссылку на канал с отчётностью и вставлю её", "Никак, пусть сами ищут", "Скопирую ссылку на сообщение с моим отчётом и прикреплю её"], c: 2 },
-            {q: "Как вы будете выдавать таблетку гос.служащему?", o: ["Молча выдам таблетку", "Спрошу противопоказания", "Не выдам, т.к. у них есть военные аптечки", "За 1500 рублей выдам"], c: 0 },
-            {q: "Если в рапорте будет неверный счёт в отчёте, что будет?", o: ["Удалят рапорт ", "Рапорт одобрят", "Рапорт отклонят"], c: 2 }
-        ],
-        farm_san: [
-            {q: "Разрешено ли не приезжать на вызов, если вы его приняли?", o: ["Да, если лень", "Да, если зовёт начальство", "Нельзя, вызов важнее"], c: 2 },
-            {q: "Как принять вызов?", o: ["Через планшет или уведомления", "Через пуш-уведомления и никак иначе", "Через телефон, приложение 'Фракция'"], c: 0 },
-            {q: "Как оказать ПМП лежачему человеку на дороге?", o: ["Оказать на дороге", "Закрыться машиной и оказать на дороге", "Отнести на тротуар и оказать ПМП на тротуаре"], c: 2 },
-            {q: "Как системно оказать ПМП?", o: ["Нажать Е -> Предложения -> Использовать дефибриллятор", "Нажать Е -> Использовать дефибриллятор", "В инвентаре использовать дефибриллятор"], c: 0 },
-            {q: "Какое количество дефибрилляторов у ЦГБ№3 системно?", o: ["Ноль", "Бесконечно", "Двадцать при надевании формы"], c: 1 }
-        ]
-    };
-
-    // --- СПИСОК ЭКЗАМЕНОВ ДЛЯ ОТДЕЛОВ ---
-    const EXAMS = [
-        { id: "ok_intro",  title: "Вступительный экзамен | ОК",   dept: "Отдел кадров (ОК)" },
-        { id: "osm_intro", title: "Вступительный экзамен | ОСМП", dept: "Отделение скорой медицинской помощи (ОСМП)" },
-        { id: "omk_intro", title: "Вступительный экзамен | ОМК",  dept: "Отдел медицинской комиссии (ОМК)" },
-        { id: "ab_intro",  title: "Вступительный экзамен | АБ",   dept: "Администрация больницы (АБ)" },
-        { id: "intern_final", title: "Итоговый экзамен | И", dept: "Интернатура" },
-        { id: "farm_san", title: "Экзамен по ПМП | И", dept: "Интернатура" },
-        { id: "vsp_farm", title: "Промежуточный экзамен | И", dept: "Интернатура"}
-    ];
-
-    let selectedExam = null;
-
-    function renderExamsList() {
-        const container = document.getElementById('exams-list');
-        if (!container) return;
-        container.innerHTML = '';
-
-        EXAMS.forEach(exam => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.style.width = '100%';
-            card.style.maxWidth = '600px';
-            card.style.margin = '0 auto 12px auto';
-            card.innerHTML = `
-                <h3>${exam.title}</h3>
-                <p>${exam.dept}</p>
-            `;
-            card.onclick = () => openExamRequest(exam);
-            container.appendChild(card);
-        });
-    }
-
-    function openExamRequest(exam) {
-        selectedExam = exam;
-        document.getElementById('exam-request-title').innerText = `Вы запросили доступ к экзамену: ${exam.title}`;
-        document.getElementById('exam-request-subtitle').innerText = `Отдел: ${exam.dept}`;
-        document.getElementById('dept-access-status').innerText = '';
-        showScreen('screen-exam-request');
-    }
-
-    function requestDeptAccess() {
-        const name = document.getElementById('dept-exam-name').value.trim();
-        const stat = document.getElementById('dept-exam-static').value.trim();
-
-        if (!name || !stat) return alert('Заполните ФИО и Статик!');
-        if (!selectedExam) return alert('Экзамен не выбран!');
-
-        if (currentRequestId) {
-            showScreen('screen-waiting');
-            startChecking();
-            return;
+                .then(() => {
+                    localStorage.removeItem('currentRequestId');
+                    localStorage.removeItem('currentExamId');
+                    currentRequestId = null;
+                    stopChecking();
+                    showScreen('screen-departments');
+                })
+                .catch(err => {
+                    console.error('Ошибка отмены:', err);
+                    localStorage.removeItem('currentRequestId');
+                    localStorage.removeItem('currentExamId');
+                    currentRequestId = null;
+                    stopChecking();
+                    showScreen('screen-departments');
+                });
         }
 
-        document.getElementById('dept-access-status').innerText = 'Отправка заявки...';
+        // --- ЗАПУСК ЭКЗАМЕНА ---
+        function startExam(examId) {
+            showScreen('screen-exam-questions');
 
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-                action: 'sendRequest',
-                name: name,
-                static: stat,
-                examId: selectedExam.id
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.status === 'success') {
-                currentRequestId = data.id;
-                localStorage.setItem('currentRequestId', currentRequestId);
-                localStorage.setItem('currentExamId', selectedExam.id);
-                showScreen('screen-waiting');
-                startChecking();
-            } else {
-                document.getElementById('dept-access-status').innerText = 'Ошибка при отправке заявки.';
+            const bank = (examId && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0)
+                ? EXAM_QUESTIONS[examId]
+                : [];
+
+            if (!bank.length) {
+                alert('Банк вопросов для этого экзамена не найден.');
+                showScreen('screen-departments');
+                return;
             }
-        })
-        .catch(err => {
-            console.error(err);
-            document.getElementById('dept-access-status').innerText = 'Ошибка соединения с сервером.';
-        });
-    }
 
-    function cancelDeptRequest() {
-        if (!currentRequestId) {
-            showScreen('screen-departments');
-            return;
-        }
+            currentExamQuestions = [...bank].sort(() => Math.random() - 0.5);
 
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-                action: 'cancelRequest',
-                id: currentRequestId
-            })
-        })
-        .then(() => {
-            localStorage.removeItem('currentRequestId');
-            localStorage.removeItem('currentExamId');
-            currentRequestId = null;
-            stopChecking();
-            showScreen('screen-departments');
-        })
-        .catch(err => {
-            console.error('Ошибка отмены:', err);
-            localStorage.removeItem('currentRequestId');
-            localStorage.removeItem('currentExamId');
-            currentRequestId = null;
-            stopChecking();
-            showScreen('screen-departments');
-        });
-    }
+            const form = document.getElementById('exam-form');
+            form.innerHTML = '';
 
-    // --- ЗАПУСК ЭКЗАМЕНА ---
-    function startExam(examId) {
-        showScreen('screen-exam-questions');
-
-        const bank = (examId && EXAM_QUESTIONS[examId] && EXAM_QUESTIONS[examId].length > 0)
-            ? EXAM_QUESTIONS[examId]
-            : [];
-
-        if (!bank.length) {
-            alert('Банк вопросов для этого экзамена не найден.');
-            showScreen('screen-departments');
-            return;
-        }
-
-        currentExamQuestions = [...bank].sort(() => Math.random() - 0.5);
-
-        const form = document.getElementById('exam-form');
-        form.innerHTML = '';
-
-        currentExamQuestions.forEach((q, i) => {
-            let html = `<div style="margin-bottom: 20px; background: var(--card-bg); padding: 20px; border-radius: 12px;">
+            currentExamQuestions.forEach((q, i) => {
+                let html = `<div style="margin-bottom: 20px; background: var(--card-bg); padding: 20px; border-radius: 12px;">
                 <p style="font-size: 1.2rem; font-weight: bold;">${i + 1}. ${q.q}</p>`;
-            q.o.forEach((opt, optIndex) => {
-                html += `<label style="display: block; margin: 10px 0; font-size: 1.1rem; cursor: pointer;">
+                q.o.forEach((opt, optIndex) => {
+                    html += `<label style="display: block; margin: 10px 0; font-size: 1.1rem; cursor: pointer;">
                     <input type="radio" name="q${i}" value="${optIndex}" style="transform: scale(1.5); margin-right: 10px;"> ${opt}
                 </label>`;
+                });
+                html += `</div>`;
+                form.innerHTML += html;
             });
-            html += `</div>`;
-            form.innerHTML += html;
-        });
 
-        let timeLeft = 1200;
-        const timerElement = document.getElementById('timer');
+            let timeLeft = 1200;
+            const timerElement = document.getElementById('timer');
 
-        examTimerInterval = setInterval(() => {
-            timeLeft--;
-            const m = Math.floor(timeLeft / 60);
-            const s = timeLeft % 60;
-            timerElement.innerText = `Осталось: ${m}:${s < 10 ? '0' : ''}${s}`;
+            examTimerInterval = setInterval(() => {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                timerElement.innerText = `Осталось: ${m}:${s < 10 ? '0' : ''}${s}`;
 
-            if (timeLeft <= 0) {
-                clearInterval(examTimerInterval);
-                alert('Время вышло! Экзамен сдан автоматически.');
-                submitExam();
-            }
-        }, 1000);
-    }
-
-    function submitExam() {
-        clearInterval(examTimerInterval);
-        examTimerInterval = null;
-
-        let correct = 0;
-
-        currentExamQuestions.forEach((q, i) => {
-            const selected = document.querySelector(`input[name="q${i}"]:checked`);
-            if (selected && parseInt(selected.value) === q.c) {
-                correct++;
-            }
-        });
-
-        const total = currentExamQuestions.length;
-        const score = Math.round((correct / total) * 100);
-        const passed = score >= 90;
-
-        if (examRequestId) {
-            fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({
-                    action: 'submitResult',
-                    id: examRequestId,
-                    examId: localStorage.getItem('currentExamId') || '',
-                    result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
-                })
-            })
-            .then(() => {
-                examRequestId = null;
-                localStorage.removeItem('currentExamId');
-            });
+                if (timeLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    alert('Время вышло! Экзамен сдан автоматически.');
+                    submitExam();
+                }
+            }, 1000);
         }
 
-        document.getElementById('result-score').innerText = score + '%';
-        document.getElementById('result-score').style.color = passed ? '#16a34a' : '#dc2626';
-        document.getElementById('result-verdict').innerText = passed ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
-        document.getElementById('result-verdict').style.color = passed ? '#16a34a' : '#dc2626';
+        function submitExam() {
+            clearInterval(examTimerInterval);
+            examTimerInterval = null;
 
-        showScreen('screen-result');
-    }
+            let correct = 0;
 
-    // --- ВОССТАНОВЛЕНИЕ ---
-    if (currentUser) {
-        loadAdminPanel();
-        showScreen('screen-admin');
-    }
+            currentExamQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.c) {
+                    correct++;
+                }
+            });
 
-    // Если после перезагрузки остался выбранный экзамен — восстановим объект
-    const savedExamId = localStorage.getItem('currentExamId');
-    if (savedExamId) {
-        selectedExam = EXAMS.find(e => e.id === savedExamId) || null;
-    }
+            const total = currentExamQuestions.length;
+            const score = Math.round((correct / total) * 100);
+            const passed = score >= 90;
 
-    // Отрисовать список экзаменов заранее (на случай, если экран уже открыт)
-    renderExamsList();
+            if (examRequestId) {
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'submitResult',
+                        id: examRequestId,
+                        examId: localStorage.getItem('currentExamId') || '',
+                        result: score + "% (" + (passed ? "СДАНО" : "НЕ СДАНО") + ")"
+                    })
+                })
+                    .then(() => {
+                        examRequestId = null;
+                        localStorage.removeItem('currentExamId');
+                    });
+            }
+
+            document.getElementById('result-score').innerText = score + '%';
+            document.getElementById('result-score').style.color = passed ? '#16a34a' : '#dc2626';
+            document.getElementById('result-verdict').innerText = passed ? 'СДАНО' : 'НЕ СДАНО (Нужно 90%+)';
+            document.getElementById('result-verdict').style.color = passed ? '#16a34a' : '#dc2626';
+
+            showScreen('screen-result');
+        }
         function openRegulation() {
-    const dialog = document.getElementById('regulation-dialog');
-    if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-    } else {
-        dialog.setAttribute('open', '');
-    }
-}
+            const dialog = document.getElementById('regulation-dialog');
+            if (typeof dialog.showModal === 'function') dialog.showModal();
+            else dialog.setAttribute('open', '');
+        }
 
-function closeRegulation() {
-    const dialog = document.getElementById('regulation-dialog');
-    if (typeof dialog.close === 'function' && dialog.open) {
-        dialog.close();
-    } else {
-        dialog.removeAttribute('open');
-    }
-}
+        function closeRegulation() {
+            const dialog = document.getElementById('regulation-dialog');
+            if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+            else dialog.removeAttribute('open');
+        }
+
+        // клик по фону — закрыть
         document.getElementById('regulation-dialog').addEventListener('click', (e) => {
             if (e.target === e.currentTarget) closeRegulation();
         });
+
+        // --- ВОССТАНОВЛЕНИЕ ---
+        if (currentUser) {
+            loadAdminPanel();
+            showScreen('screen-admin');
+        }
+
+        // Если после перезагрузки остался выбранный экзамен — восстановим объект
+        const savedExamId = localStorage.getItem('currentExamId');
+        if (savedExamId) {
+            selectedExam = EXAMS.find(e => e.id === savedExamId) || null;
+        }
+
+        // Отрисовать список экзаменов заранее (на случай, если экран уже открыт)
+        renderExamsList();
     </script>
     <dialog id="regulation-dialog" style="
-        background: var(--card-bg);
-        color: var(--text-color);
-        border: 1px solid var(--border-color);
-        border-radius: 16px;
-        padding: 30px;
-        max-width: 800px;
-        width: 90%;
-        max-height: 85vh;
-        overflow-y: auto;
-    ">
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 850px;
+    width: 92%;
+    max-height: 88vh;
+    overflow-y: auto;
+">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:20px;">
-            <h2 style="margin:0; color:var(--accent-blue); font-size:1.6rem;">Регламент проведения собеседований</h2>
+            <h2 style="margin:0; color:var(--accent-blue); font-size:1.6rem;">
+                Регламент проведения собеседования
+            </h2>
             <button onclick="closeRegulation()" style="
-                background:transparent; border:none; color:var(--text-color);
-                font-size:1.8rem; cursor:pointer; line-height:1;
-            " aria-label="Закрыть">×</button>
+            background:transparent; border:none; color:var(--text-color);
+            font-size:1.8rem; cursor:pointer; line-height:1;
+        " aria-label="Закрыть">×</button>
         </div>
 
-        <div style="text-align:left; line-height:1.6;">
-            <p><strong>1. Время проведения.</strong> Собеседования проводятся ежедневно в <strong>17:00–17:30</strong> и <strong>21:00–21:30</strong>.</p>
-            <p><strong>2. Кто проводит.</strong> Сотрудник Отдела Кадров (ОК). Заявитель обязан заранее подготовить документы.</p>
-            <p><strong>3. Обязательные документы.</strong></p>
-            <ul>
-                <li>Паспорт;</li>
-                <li>Медицинская книжка;</li>
-                <li>Справка от врача-нарколога;</li>
-                <li>Водительское удостоверение (при наличии).</li>
-            </ul>
-            <p><strong>4. Порядок.</strong></p>
-            <ol>
-                <li>Сотрудник ОК представляется, называет должность и организацию.</li>
-                <li>Проверяет документы кандидата.</li>
-                <li>Задаёт обязательные вопросы (мед. книжка, справка нарколога).</li>
-                <li>Проводит инструктаж по Уставу и внутренним правилам.</li>
-                <li>Фиксирует результат: принят / отказ / направлен на дообучение.</li>
-            </ol>
-            <p><strong>5. Запрещено.</strong> Клянчить повышение, давить на сотрудника ОК, просить снизить требования, использовать OOC-информацию.</p>
-            <p><strong>6. Отказ.</strong> При несоответствии требованиям кандидату вежливо отказывают и объясняют причину.</p>
-            <p><strong>7. Отчётность.</strong> После собеседования сотрудник ОК обязан оставить кадровый отчёт/аудит в спецсвязи.</p>
-        </div>
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">1. Подготовка (за 5–10 минут до
+                начала)</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Сотрудники собираются в рации (канал 1) и строятся в холле больницы. Собеседование начинается после
+                построения.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">2. Встреча граждан</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Сотрудники ожидают граждан в холле. При приходе граждан их также строят в строй. Каждый сотрудник по
+                очереди подходит, забирает своего гражданина и ведёт в кабинет.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">3. Представление</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Сотрудник обязан представиться по форме:<br>
+                <em>«Здравствуйте, являюсь [должность] [Имя Фамилия]»</em><br>
+                При этом обязательно показать удостоверение.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">4. Документы и осмотр</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Сотрудник берёт пакет документов на рассмотрение и осматривает гражданина на наличие татуировок.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">5. Проверка RP-терминов
+            </summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Термины произносятся в голосовой чат (IC). Примеры:<br>
+                • <b>ДБ</b> — дядя Боря<br>
+                • <b>ДМ</b> — дядя Миша<br><br>
+                Затем сотрудник включает анимацию записи в блокноте/планшете и пишет в NonRP-чат расшифровку:<br>
+                • <b>ДМ</b> — убийство без причины<br>
+                • <b>ДБ</b> — убийство машиной
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">6. Физподготовка и проверка
+                реакции</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Сотрудник даёт указание начать отжиматься. В NonRP-чат пишет: <b>«Вставай, ты прошёл»</b>. Если
+                гражданин встал — даётся вторая попытка. Если не встал — в RP-чат: <b>«Вставайте»</b>.<br><br>
+                Затем гражданин поворачивается к стене. Сотрудник выполняет любое действие и спрашивает: <b>«Что вы
+                    делаете?»</b>.<br>
+                • Ответ «Не знаю, смотрю в стену» — хорошо.<br>
+                • Ответ «то, что вы реально делаете» — отказ.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">7. Диплом об окончании мед.
+                университета</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Сотрудник просит передать диплом об окончании медицинского университета. В игре его не существует —
+                гражданин обязан отыграть, что передал его.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">8. Проверка Discord</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                Если гражданин успешно прошёл проверку, сотрудник спрашивает, есть ли он в Discord ЦГБ. Если нет —
+                кидает ссылку в NonRP-чат. Если есть — отводит на 2-й этаж в учебный кабинет и говорит ждать окончания
+                собеседования.
+            </p>
+        </details>
+
+        <details
+            style="margin-bottom:12px; border:1px solid var(--border-color); border-radius:10px; padding:12px 16px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--accent-blue);">9. Завершение</summary>
+            <p style="margin-top:10px; line-height:1.6;">
+                После окончания собеседования сотрудник идёт в учебный кабинет. Старший состав перепроверяет людей и
+                принимает их. Сотрудники отдела кадров распределяют принятых к себе на лекции и начинают их проводить.
+            </p>
+        </details>
 
         <div style="margin-top:25px; text-align:right;">
             <button class="btn btn-yellow" onclick="closeRegulation()">Закрыть</button>
         </div>
     </dialog>
 </body>
+
 </html>
