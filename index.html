@@ -743,55 +743,51 @@
             // Автообновление каждые 5 секунд
             if (adminRefreshInterval) clearInterval(adminRefreshInterval);
             adminRefreshInterval = setInterval(() => {
-                // обновляем только если мы всё ещё в панели
-                if (document.getElementById('screen-admin').classList.contains('active')) {
-                    renderRequestsFromServer();
-                    renderHistoryFromServer();
-                    if (isRoot) renderAccounts();
-                }
-            }, 5000);
-        }
-        function renderRequestsFromServer() {
-            const tbody = document.getElementById('requests-table');
-            tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
+                if (!document.getElementById('screen-admin').classList.contains('active')) return;
+                renderRequestsFromServer();
+                renderHistoryFromServer();
+                if (isRoot) renderAccounts();
+            }, 4000);
+        let lastRequestsJson = '';
+        let isBusy = false;
 
+        function renderRequestsFromServer(force = false) {
+            if (isBusy && !force) return;
+            const tbody = document.getElementById('requests-table');
             fetch(`${GOOGLE_SCRIPT_URL}?action=getRequests`)
-                .then(res => res.json())
-                .then(requests => {
-                    tbody.innerHTML = '';
-                    if (!Array.isArray(requests)) {
-                        tbody.innerHTML = '<tr><td colspan="4">Ошибка загрузки</td></tr>';
-                        return;
-                    }
-                    requests.forEach(req => {
-                        const tr = document.createElement('tr');
-                        tr.innerHTML = `
-                    <td>${req.name}</td>
-                    <td>${req.static}</td>
-                    <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
-                    <td>
-                        ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
-                    </td>
-                `;
-                        tbody.appendChild(tr);
-                    });
-                })
-                .catch(err => {
-                    console.error(err);
-                    tbody.innerHTML = '<tr><td colspan="4">Ошибка соединения</td></tr>';
+            .then(res => res.json())
+            .then(requests => {
+                const json = JSON.stringify(requests);
+                if (!force && json === lastRequestsJson) return;
+                lastRequestsJson = json;
+
+                tbody.innerHTML = '';
+                if (!Array.isArray(requests)) {
+                    tbody.innerHTML = '<tr><td colspan="4">Ошибка загрузки</td></tr>';
+                    return;
+                }
+                requests.forEach(req => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `...`;
+                    tbody.appendChild(tr);
                 });
+            })
+            .catch(err => {
+                console.error(err);
+            });
         }
 
         function approveRequest(id) {
+            isBusy = true;
             fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({
-                    action: 'approve',
-                    id: id
-                })
+                body: new URLSearchParams({ action: 'approve', id: id })
             }).then(() => {
-                renderRequestsFromServer();
+                isBusy = false;
+                renderRequestsFromServer(true); // force = true, чтобы точно обновить
+            }).catch(() => {
+                isBusy = false;
             });
         }
 
