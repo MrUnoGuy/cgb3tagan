@@ -663,6 +663,7 @@
         let examHistory = JSON.parse(localStorage.getItem('okHistory')) || [];
         let currentUser = JSON.parse(localStorage.getItem('currentSession')) || null;
         let examTimerInterval = null;
+        let adminRefreshInterval = null;
         let currentExamQuestions = [];
 
         // --- ЛОГИКА ТЕМ ---
@@ -673,6 +674,10 @@
         // --- ЛОГИКА НАВИГАЦИИ ---
         function showScreen(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            if (screenId !== 'screen-admin' && adminRefreshInterval) {
+                clearInterval(adminRefreshInterval);
+                adminRefreshInterval = null;
+            }
             document.getElementById(screenId).classList.add('active');
 
             // Если уходим с экзамена — очищаем таймер
@@ -716,6 +721,10 @@
                 });
         }
         function logout() {
+            if (adminRefreshInterval) {
+                clearInterval(adminRefreshInterval);
+                adminRefreshInterval = null;
+            }
             currentUser = null;
             localStorage.removeItem('currentSession');
             showScreen('screen-home');
@@ -730,8 +739,18 @@
             renderRequestsFromServer();
             if (isRoot) renderAccounts();
             renderHistoryFromServer();
-        }
 
+            // Автообновление каждые 5 секунд
+            if (adminRefreshInterval) clearInterval(adminRefreshInterval);
+            adminRefreshInterval = setInterval(() => {
+                // обновляем только если мы всё ещё в панели
+                if (document.getElementById('screen-admin').classList.contains('active')) {
+                    renderRequestsFromServer();
+                    renderHistoryFromServer();
+                    if (isRoot) renderAccounts();
+                }
+            }, 5000);
+        }
         function renderRequestsFromServer() {
             const tbody = document.getElementById('requests-table');
             tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
