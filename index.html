@@ -626,6 +626,17 @@
                     <!-- Сюда скрипт добавит аккаунты -->
                 </tbody>
             </table>
+            <div class="admin-panel" id="admin-logs-block" style="display:none;">
+                <h3>Логи действий</h3>
+                <table>
+                    <thead>
+                        <tr><th>Время</th><th>Действие</th><th>Кто</th><th>Кого/что</th><th>Доп.</th></tr>
+                    </thead>
+                    <tbody id="logs-table">
+                        <tr><td colspan="5">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- Блок истории результатов -->
@@ -743,7 +754,7 @@
         renderRequestsFromServer(true);
         if (isRoot) renderAccounts(true);
         renderHistoryFromServer(true);
-        renderLogsFromServer();
+        renderLogsFromServer(true);
 
         if (adminRefreshInterval) clearInterval(adminRefreshInterval);
         adminRefreshInterval = setInterval(() => {
