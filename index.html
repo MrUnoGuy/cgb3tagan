@@ -678,14 +678,13 @@
     let lastRequestsJson = '';
     let lastHistoryJson = '';
     let lastAccountsJson = '';
+    let lastLogsJson = '';
     let isBusy = false;
 
-    // --- ЛОГИКА ТЕМ ---
     function toggleTheme() {
         document.body.classList.toggle('light-theme');
     }
 
-    // --- ЛОГИКА НАВИГАЦИИ ---
     function showScreen(screenId) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
 
@@ -706,7 +705,6 @@
         }
     }
 
-    // --- ЛОГИКА АВТОРИЗАЦИИ В ПАНЕЛЬ ---
     function login() {
         const u = document.getElementById('login-user').value.trim();
         const p = document.getElementById('login-pass').value;
@@ -750,54 +748,25 @@
 
         const isRoot = currentUser.role === 'root';
         document.getElementById('admin-root-block').style.display = isRoot ? 'block' : 'none';
+        document.getElementById('admin-logs-block').style.display = isRoot ? 'block' : 'none';
 
         renderRequestsFromServer(true);
-        if (isRoot) renderAccounts(true);
+        if (isRoot) {
+            renderAccounts(true);
+            renderLogsFromServer(true);
+        }
         renderHistoryFromServer(true);
-        renderLogsFromServer(true);
 
         if (adminRefreshInterval) clearInterval(adminRefreshInterval);
         adminRefreshInterval = setInterval(() => {
             if (!document.getElementById('screen-admin').classList.contains('active')) return;
             renderRequestsFromServer();
             renderHistoryFromServer();
-            renderLogsFromServer();
-            if (isRoot) renderAccounts();
-        }, 4000);
-    }
-    let lastLogsJson = '';
-
-    function renderLogsFromServer(force = false) {
-        const tbody = document.getElementById('logs-table');
-    
-        fetch(`${GOOGLE_SCRIPT_URL}?action=getLogs`)
-        .then(res => res.json())
-        .then(logs => {
-            const json = JSON.stringify(logs);
-            if (!force && json === lastLogsJson) return;
-            lastLogsJson = json;
-    
-            tbody.innerHTML = '';
-            if (!Array.isArray(logs) || !logs.length) {
-                tbody.innerHTML = '<tr><td colspan="5">Логов пока нет</td></tr>';
-                return;
+            if (isRoot) {
+                renderAccounts();
+                renderLogsFromServer();
             }
-            logs.forEach(log => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${log.timestamp}</td>
-                    <td>${log.action}</td>
-                    <td>${log.actor}</td>
-                    <td>${log.target}</td>
-                    <td>${log.extra || ''}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        })
-        .catch(err => {
-            console.error(err);
-            tbody.innerHTML = '<tr><td colspan="5">Ошибка соединения</td></tr>';
-        });
+        }, 4000);
     }
 
     function renderRequestsFromServer(force = false) {
@@ -823,7 +792,7 @@
                     <td>${req.static}</td>
                     <td style="color: ${req.status === 'APPROVED' ? '#16a34a' : '#ffd700'}">${req.status}</td>
                     <td>
-                        ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
+                        ${req.status === 'PENDING' ? `<button onclick="approveRequest('${req.id}', '${req.examId || ''}')" class="btn btn-blue" style="padding: 5px 10px; margin: 0; width:auto; font-size: 0.9rem;">Одобрить</button>` : '-'}
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -835,7 +804,7 @@
         });
     }
 
-    function approveRequest(id) {
+    function approveRequest(id, examId) {
         isBusy = true;
         fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
@@ -843,7 +812,8 @@
             body: new URLSearchParams({
                 action: 'approve',
                 id: id,
-                actor: currentUser ? currentUser.login : 'unknown'
+                actor: currentUser ? currentUser.login : 'unknown',
+                examId: examId || ''
             })
         })
         .then(() => {
@@ -854,6 +824,7 @@
             isBusy = false;
         });
     }
+
     function renderAccounts(force = false) {
         const tbody = document.getElementById('accounts-table');
 
@@ -896,7 +867,11 @@
         fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ action: 'deleteAccount', login: loginToDelete })
+            body: new URLSearchParams({
+                action: 'deleteAccount',
+                login: loginToDelete,
+                actor: currentUser.login
+            })
         })
         .then(r => r.json())
         .then(data => {
@@ -920,7 +895,12 @@
         fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ action: 'createAccount', login: login, pass: pass })
+            body: new URLSearchParams({
+                action: 'createAccount',
+                login: login,
+                pass: pass,
+                actor: currentUser.login
+            })
         })
         .then(r => r.json())
         .then(data => {
@@ -939,7 +919,6 @@
         });
     }
 
-    // Человекочитаемые названия экзаменов
     const EXAM_TITLES = {
         "": "Интернатура (итоговый)",
         "ok_intro": "Вступительный | ОК",
@@ -988,7 +967,40 @@
         });
     }
 
-    // --- ЗАПРОС ДОСТУПА ---
+    function renderLogsFromServer(force = false) {
+        if (!currentUser || currentUser.role !== 'root') return;
+        const tbody = document.getElementById('logs-table');
+
+        fetch(`${GOOGLE_SCRIPT_URL}?action=getLogs&role=${encodeURIComponent(currentUser.role)}`)
+        .then(res => res.json())
+        .then(logs => {
+            const json = JSON.stringify(logs);
+            if (!force && json === lastLogsJson) return;
+            lastLogsJson = json;
+
+            tbody.innerHTML = '';
+            if (!Array.isArray(logs) || !logs.length) {
+                tbody.innerHTML = '<tr><td colspan="5">Логов пока нет</td></tr>';
+                return;
+            }
+            logs.forEach(log => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${log.timestamp}</td>
+                    <td>${log.action}</td>
+                    <td>${log.actor}</td>
+                    <td>${log.target}</td>
+                    <td>${log.extra || ''}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(err => {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="5">Ошибка соединения</td></tr>';
+        });
+    }
+
     let currentRequestId = localStorage.getItem('currentRequestId') || null;
     let examRequestId = null;
     let checkInterval = null;
@@ -1185,7 +1197,7 @@
         { id: "vsp_farm", title: "Промежуточный экзамен | И", dept: "Интернатура" }
     ];
 
-    let selectedExam = null;
+        let selectedExam = null;
 
     function renderExamsList() {
         const container = document.getElementById('exams-list');
@@ -1289,7 +1301,6 @@
         });
     }
 
-    // --- ЗАПУСК ЭКЗАМЕНА ---
     function startExam(examId) {
         showScreen('screen-exam-questions');
 
@@ -1379,7 +1390,6 @@
         showScreen('screen-result');
     }
 
-    // --- РЕГЛАМЕНТ ---
     function openRegulation() {
         const dialog = document.getElementById('regulation-dialog');
         if (typeof dialog.showModal === 'function') dialog.showModal();
@@ -1396,7 +1406,6 @@
         if (e.target === e.currentTarget) closeRegulation();
     });
 
-    // --- ВОССТАНОВЛЕНИЕ ---
     if (currentUser) {
         loadAdminPanel();
         showScreen('screen-admin');
